@@ -1,0 +1,10 @@
+{
+  "repository": "https://github.com/LuaJIT/LuaJIT",
+  "commit": "acb223497d84c65139a7eaaac395b42f112249ac",
+  "commitTimestamp": 1783415239,
+  "version": "LuaJIT 2.1.1783415239",
+  "archiveSha256": "63e9e8d31c438ae3eefb2361bfff29a64f1d0a4ad9a8bacf2a778a94bb5ba420",
+  "reference": "IGCN/_dumps/IGC_dump.dll: version string at 10E9AEC4; Lua 5.1 at 10E992B0",
+  "license": "MIT; see COPYRIGHT and src/luajit.h",
+  "integration": "Original upstream sources unchanged. BuildLuaJIT.ps1 adapts only intermediate copies for the ClientDLL CRT, static linking and embedded debug info. No server Lua changes."
+}

@@ -1,0 +1,211 @@
+// Microsoft Visual C++ generated resource script.
+// S22: same resources as the DataServer dump (version 22.1.1.0 / "22.1.1.0 T2", language 0x409)
+//
+#include "resource.h"
+
+#define APSTUDIO_READONLY_SYMBOLS
+/////////////////////////////////////////////////////////////////////////////
+//
+// Generated from the TEXTINCLUDE 2 resource.
+//
+#define APSTUDIO_HIDDEN_SYMBOLS
+#include "windows.h"
+#undef APSTUDIO_HIDDEN_SYMBOLS
+
+/////////////////////////////////////////////////////////////////////////////
+#undef APSTUDIO_READONLY_SYMBOLS
+
+/////////////////////////////////////////////////////////////////////////////
+// English (Neutral) resources
+
+#if !defined(AFX_RESOURCE_DLL) || defined(AFX_TARG_ENU)
+LANGUAGE LANG_ENGLISH, SUBLANG_NEUTRAL
+#pragma code_page(1252)
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Dialog
+//
+
+IDD_ABOUTBOX DIALOGEX 0, 0, 193, 63
+STYLE DS_SETFONT | DS_MODALFRAME | WS_CAPTION | WS_SYSMENU
+CAPTION "About"
+FONT 8, "MS Shell Dlg", 0, 0, 0x1
+BEGIN
+    ICON            IDI_ICON1,IDC_STATIC,14,14,20,20
+    LTEXT           "Developed by IGC-Network (C) 2010-2026",IDC_STATIC,49,29,148,8
+    LTEXT           "For more visit: : www.igcn.mu",IDC_STATIC,49,19,148,8
+    DEFPUSHBUTTON   "OK",IDOK,136,43,50,14,WS_GROUP
+END
+
+IDD_JSDC_DIALOG DIALOG 0, 0, 153, 47
+STYLE DS_SETFONT | DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "JoinServer Disconnect"
+FONT 8, "System"
+BEGIN
+    LTEXT           "Account:",IDC_STATIC,14,11,31,9
+    EDITTEXT        IDC_JSDC_ACCOUNT,47,10,81,12,ES_AUTOHSCROLL
+    PUSHBUTTON      "Disconnect",IDC_JSDC_BUTTON,15,29,123,9,BS_FLAT
+END
+
+IDD_DIALOGBAR DIALOGEX 0, 0, 330, 89
+STYLE DS_SETFONT | DS_3DLOOK | DS_FIXEDSYS | WS_CAPTION | WS_SYSMENU
+EXSTYLE WS_EX_TOOLWINDOW
+FONT 8, "MS Shell Dlg", 400, 0, 0x0
+BEGIN
+    LTEXT           "No active license found. Please activate this software using IGC.GameServer",IDC_STATIC,48,19,260,8
+    EDITTEXT        IDC_EDIT1,80,38,234,14,ES_AUTOHSCROLL | ES_READONLY
+    LTEXT           "Hardware ID",IDC_STATIC,33,41,44,12
+    PUSHBUTTON      "OK",IDOK,116,60,96,19,0,WS_EX_CLIENTEDGE
+END
+
+IDD_DIALOG1 DIALOGEX 0, 0, 309, 177
+STYLE DS_SETFONT | DS_MODALFRAME | DS_FIXEDSYS | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Dialog"
+FONT 8, "MS Shell Dlg", 400, 0, 0x1
+BEGIN
+    DEFPUSHBUTTON   "OK",IDOK,252,156,50,14
+END
+
+IDD_SENDMESSAGEALL DIALOGEX 0, 0, 331, 58
+STYLE DS_SETFONT | WS_CHILD | WS_VISIBLE | WS_CAPTION | WS_SYSMENU
+CAPTION "Send Message to All Servers"
+FONT 8, "MS Shell Dlg", 700, 0, 0xEE
+BEGIN
+    LTEXT           "Message:",IDC_STATIC,13,23,34,12
+    EDITTEXT        IDC_EDIT1,51,22,270,16,ES_AUTOHSCROLL
+END
+
+IDD_SENDMESSAGE_GS DIALOGEX 0, 0, 263, 121
+STYLE DS_SETFONT | DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Send Message to All GameServers"
+FONT 8, "System", 0, 0, 0x0
+BEGIN
+    LTEXT           "Message (max 60 symbols):",IDC_SENDMSG_STATIC,14,45,44,27
+    EDITTEXT        IDC_SENDMSG_EDIT,64,10,184,81,ES_AUTOHSCROLL
+    PUSHBUTTON      "Send",IDC_SENDMSG_BUTTON,70,96,123,9,BS_FLAT
+END
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// AFX_DIALOG_LAYOUT
+//
+
+IDD_SENDMESSAGE_GS AFX_DIALOG_LAYOUT
+BEGIN
+    0
+END
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Icon
+//
+
+// Icon with lowest ID value placed first to ensure application icon
+// remains consistent on all systems.
+IDI_ICON1               ICON                    "DataServer.ico"
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Menu
+//
+
+IDC_EDATASERVER MENU
+BEGIN
+    POPUP "&File"
+    BEGIN
+        MENUITEM "&Exit",                       IDM_EXIT
+    END
+    POPUP "Options"
+    BEGIN
+        MENUITEM "SQLState Error Status Reset", ID_OPTIONS_RESETERROR
+        MENUITEM "Join Server Disconnect",      ID_JSDC_MENU
+        MENUITEM "Join Server Module Reload",   ID_OPTIONS_JSRELOAD
+        MENUITEM "Data Server Module Reload",   ID_OPTIONS_DSRELOAD
+        MENUITEM "ExData Server Module Reload", ID_OPTIONS_EXDSRELOAD
+        MENUITEM "Send Message to All Servers", ID_OPTIONS_SENDMESSAGE
+        MENUITEM "Reload External Files",       ID_OPTIONS_RELOADEXTERNAL
+        MENUITEM "Fix Quest Monster Kill ",     ID_OPTIONS_FIXQUESTMONSTERKILL
+        MENUITEM "EventMapEnterLimit Reset",    ID_OPTIONS_EVENTMAPLIMITRESET
+        MENUITEM "ItemDrop_Realm Reset",        ID_OPTIONS_REALMITEMDROPRESET
+        MENUITEM "Fix Giant Quest",             ID_OPTIONS_FIXGIANTQUEST
+    END
+    POPUP "Gens"
+    BEGIN
+        MENUITEM "Refresh Ranking",             ID_GENS_REFRESHRANKING
+    END
+    POPUP "&Help"
+    BEGIN
+        MENUITEM "&About ...",                  IDM_ABOUT
+    END
+END
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Accelerator
+//
+
+IDC_EDATASERVER ACCELERATORS
+BEGIN
+    "?",            IDM_ABOUT,              ASCII,  ALT
+    "/",            IDM_ABOUT,              ASCII,  ALT
+END
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// String Table
+//
+
+STRINGTABLE
+BEGIN
+    IDS_APP_TITLE           "IGC DataServer"
+    IDS_HELLO               "Hello World!"
+    IDC_EDATASERVER         "EDATASERVER"
+END
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Version
+//
+
+VS_VERSION_INFO VERSIONINFO
+ FILEVERSION 22,1,1,0
+ PRODUCTVERSION 22,1,1,0
+ FILEFLAGSMASK 0x3fL
+#ifdef _DEBUG
+ FILEFLAGS 0x1L
+#else
+ FILEFLAGS 0x0L
+#endif
+ FILEOS 0x40004L
+ FILETYPE 0x1L
+ FILESUBTYPE 0x0L
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904e4"
+        BEGIN
+            VALUE "CompanyName", "IGC-Network Inc"
+            VALUE "FileDescription", "x22 Series Data Server"
+            VALUE "FileVersion", "22.1.1.0"
+            VALUE "InternalName", "IGC.DataServer.exe"
+            VALUE "LegalCopyright", "Copyright (C) 2010-2026"
+            VALUE "OriginalFilename", "IGC.DataServer.exe"
+            VALUE "ProductName", "x22 Series Data Server"
+            VALUE "ProductVersion", "22.1.1.0 T2"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x409, 1252
+    END
+END
+
+#endif    // English (Neutral) resources
+/////////////////////////////////////////////////////////////////////////////

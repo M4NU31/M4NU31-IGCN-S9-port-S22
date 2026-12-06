@@ -1,0 +1,39 @@
+# Whitelist: only sources, tools and repo docs. Clients, server data, database and builds stay local.
+/*
+!/src/
+!/tools/
+!/build.bat
+!/build-*.bat
+!/*.md
+!/LICENSE
+!/.gitignore
+!/.gitattributes
+
+# not needed to build (analysis data of the original binaries)
+_port/
+
+# machine-specific helper
+/tools/client_sync.py
+
+# build output and IDE files
+src/*/Debug/
+src/*/Release/
+src/*/x64/
+.vs/
+*.user
+*.VC.db
+*.VC.opendb
+*.aps
+*.pdb
+*.ipch
+*.ilk
+*.obj
+*.tlog
+*.log
+tools/ClientConfig/bin/
+tools/ClientConfig/obj/
+__pycache__/
+
+# local backups
+*.bak
+*.bak-*

@@ -1,0 +1,281 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="14.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <SccProjectName />
+    <SccLocalPath />
+    <ProjectName>IGC.DataServer</ProjectName>
+    <ProjectGuid>{A8E578CC-0477-F4F6-F42A-8E8A7A61B1EB}</ProjectGuid>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseOfMfc>false</UseOfMfc>
+    <CharacterSet>MultiByte</CharacterSet>
+    <PlatformToolset>v143</PlatformToolset>
+    <UseOfAtl>false</UseOfAtl>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseOfMfc>false</UseOfMfc>
+    <CharacterSet>MultiByte</CharacterSet>
+    <PlatformToolset>v143</PlatformToolset>
+    <UseOfAtl>false</UseOfAtl>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+    <Import Project="$(VCTargetsPath)Microsoft.Cpp.UpgradeFromVC60.props" />
+  </ImportGroup>
+  <ImportGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+    <Import Project="$(VCTargetsPath)Microsoft.Cpp.UpgradeFromVC60.props" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <OutDir>$(ProjectDir)..\..\bin\</OutDir>
+    <IntDir>$(ProjectDir)$(Configuration)\</IntDir>
+    <LinkIncremental>false</LinkIncremental>
+    <IncludePath>..\Library\;..\Library\Boost\;..\Library\Pugixml\src\;$(ProjectDir);$(IncludePath)</IncludePath>
+    <LibraryPath>..\Library\Boost\lib\;..\Library\Pugixml\src\;..\Library\Cryptopp\$(Platform)\Output\$(Configuration)\;$(LibraryPath)</LibraryPath>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <OutDir>$(ProjectDir)..\..\bin\</OutDir>
+    <IntDir>$(ProjectDir)$(Configuration)\</IntDir>
+    <LinkIncremental>false</LinkIncremental>
+    <IncludePath>..\Library\;..\Library\Boost\;..\Library\Pugixml\src\;$(ProjectDir);$(IncludePath)</IncludePath>
+    <LibraryPath>..\Library\Boost\lib\;..\Library\Pugixml\src\;..\Library\Cryptopp\$(Platform)\Output\$(Configuration)\;$(LibraryPath)</LibraryPath>
+    <EmbedManifest>true</EmbedManifest>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+      <InlineFunctionExpansion>AnySuitable</InlineFunctionExpansion>
+      <StringPooling>true</StringPooling>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <Optimization>Disabled</Optimization>
+      <SuppressStartupBanner>true</SuppressStartupBanner>
+      <WarningLevel>Level3</WarningLevel>
+      <PreprocessorDefinitions>X64;NDEBUG;_WINDOWS;EF;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AssemblerListingLocation>$(ProjectDir)$(Configuration)\</AssemblerListingLocation>
+      <BrowseInformation>true</BrowseInformation>
+      <PrecompiledHeaderOutputFile>$(ProjectDir)$(Configuration)\$(TargetName).pch</PrecompiledHeaderOutputFile>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <PrecompiledHeaderFile>stdafx.h</PrecompiledHeaderFile>
+      <ObjectFileName>$(ProjectDir)$(Configuration)\</ObjectFileName>
+      <ProgramDataBaseFileName>$(ProjectDir)$(Configuration)\</ProgramDataBaseFileName>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <FavorSizeOrSpeed>Neither</FavorSizeOrSpeed>
+      <EnableFiberSafeOptimizations>true</EnableFiberSafeOptimizations>
+      <WholeProgramOptimization>false</WholeProgramOptimization>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+    </ClCompile>
+    <Midl>
+      <SuppressStartupBanner>true</SuppressStartupBanner>
+      <PreprocessorDefinitions>NDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <TypeLibraryName>.\Release\DataServer.tlb</TypeLibraryName>
+      <MkTypLibCompatible>true</MkTypLibCompatible>
+    </Midl>
+    <ResourceCompile>
+      <Culture>0x0c0a</Culture>
+      <PreprocessorDefinitions>NDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ResourceCompile>
+    <Bscmake>
+      <SuppressStartupBanner>true</SuppressStartupBanner>
+      <OutputFile>$(ProjectDir)$(Configuration)\IGC.DataServer.bsc</OutputFile>
+    </Bscmake>
+    <Link>
+      <AdditionalLibraryDirectories>..\Library\Cryptopp\x64\Output\Release\;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <SuppressStartupBanner>true</SuppressStartupBanner>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <SubSystem>Windows</SubSystem>
+      <OutputFile>$(OutDir)$(TargetName).exe</OutputFile>
+      <AdditionalDependencies>odbc32.lib;odbccp32.lib;comctl32.lib;ws2_32.lib;cryptlib.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <ProgramDatabaseFile>$(ProjectDir)$(Configuration)\$(TargetName).pdb</ProgramDatabaseFile>
+      <GenerateMapFile>true</GenerateMapFile>
+      <MapFileName>$(ProjectDir)$(Configuration)\$(TargetName).map</MapFileName>
+      <UACExecutionLevel>RequireAdministrator</UACExecutionLevel>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <RuntimeLibrary>MultiThreadedDebug</RuntimeLibrary>
+      <InlineFunctionExpansion>Default</InlineFunctionExpansion>
+      <FunctionLevelLinking>false</FunctionLevelLinking>
+      <Optimization>Disabled</Optimization>
+      <SuppressStartupBanner>true</SuppressStartupBanner>
+      <WarningLevel>Level3</WarningLevel>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+      <PreprocessorDefinitions>_WIN64;_DEBUG;_WINDOWS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AssemblerListingLocation>$(ProjectDir)$(Configuration)\</AssemblerListingLocation>
+      <PrecompiledHeaderOutputFile>$(ProjectDir)$(Configuration)\$(TargetName).pch</PrecompiledHeaderOutputFile>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <PrecompiledHeaderFile>stdafx.h</PrecompiledHeaderFile>
+      <ObjectFileName>$(ProjectDir)$(Configuration)\</ObjectFileName>
+      <ProgramDataBaseFileName>$(ProjectDir)$(Configuration)\</ProgramDataBaseFileName>
+    </ClCompile>
+    <Midl>
+      <SuppressStartupBanner>true</SuppressStartupBanner>
+      <PreprocessorDefinitions>_DEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <TypeLibraryName>$(ProjectDir)$(Configuration)\$(TargetName).tlb</TypeLibraryName>
+      <MkTypLibCompatible>true</MkTypLibCompatible>
+    </Midl>
+    <ResourceCompile>
+      <Culture>0x0409</Culture>
+      <PreprocessorDefinitions>_DEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ResourceCompile>
+    <Bscmake>
+      <SuppressStartupBanner>true</SuppressStartupBanner>
+      <OutputFile>$(ProjectDir)$(Configuration)\$(TargetName).bsc</OutputFile>
+    </Bscmake>
+    <Link>
+      <AdditionalLibraryDirectories>..\Library\Cryptopp\x64\Output\Release\;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <SuppressStartupBanner>true</SuppressStartupBanner>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <SubSystem>Windows</SubSystem>
+      <OutputFile>$(OutDir)$(TargetName).exe</OutputFile>
+      <AdditionalDependencies>odbc32.lib;odbccp32.lib;comctl32.lib;ws2_32.lib;cryptlib.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <UACExecutionLevel>RequireAdministrator</UACExecutionLevel>
+      <ProgramDatabaseFile>$(ProjectDir)$(Configuration)\$(TargetName).pdb</ProgramDatabaseFile>
+      <GenerateMapFile>true</GenerateMapFile>
+      <MapFileName>$(ProjectDir)$(Configuration)\$(TargetName).map</MapFileName>
+      <IgnoreSpecificDefaultLibraries>
+      </IgnoreSpecificDefaultLibraries>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="..\Library\Pugixml\src\pugixml.cpp" />
+    <ClCompile Include="AllowedIPList.cpp" />
+    <ClCompile Include="AuthData.cpp" />
+    <ClCompile Include="Base.cpp" />
+    <ClCompile Include="CQueue.cpp" />
+    <ClCompile Include="CharacterItemDropDS.cpp" />
+    <ClCompile Include="Config.cpp" />
+    <ClCompile Include="CrashDump.cpp" />
+    <ClCompile Include="DSprotocol.cpp" />
+    <ClCompile Include="DSprotocol2.cpp" />
+    <ClCompile Include="DSprotocol2_C3.cpp" />
+    <ClCompile Include="DSprotocolExt.cpp" />
+    <ClCompile Include="DSprotocolExt_Event.cpp" />
+    <ClCompile Include="DSprotocolExt_Item.cpp" />
+    <ClCompile Include="DataServer.cpp" />
+    <ClCompile Include="DelayHandler.cpp" />
+    <ClCompile Include="EDSprotocol.cpp" />
+    <ClCompile Include="EventMapPointIntegrationDS.cpp" />
+    <ClCompile Include="ExDBSubsystems.cpp" />
+    <ClCompile Include="Fprotocol.cpp" />
+    <ClCompile Include="FriendClass.cpp" />
+    <ClCompile Include="FriendDB.cpp" />
+    <ClCompile Include="GensSystemDS.cpp" />
+    <ClCompile Include="GuildClass.cpp" />
+    <ClCompile Include="GuildDB.cpp" />
+    <ClCompile Include="ItemBankDS.cpp" />
+    <ClCompile Include="ItemSerial.cpp" />
+    <ClCompile Include="Labyrinth_DS.cpp" />
+    <ClCompile Include="MD5.cpp" />
+    <ClCompile Include="MapServerManager.cpp" />
+    <ClCompile Include="MonsterSoulDB.cpp" />
+    <ClCompile Include="MonsterSoul_DS.cpp" />
+    <ClCompile Include="MuHelperPlusDS.cpp" />
+    <ClCompile Include="PartyMatching.cpp" />
+    <ClCompile Include="PersonalStoreDS.cpp" />
+    <ClCompile Include="PlayerTop100_DS.cpp" />
+    <ClCompile Include="ProtocolCore.cpp" />
+    <ClCompile Include="Query.cpp" />
+    <ClCompile Include="RankingDB.cpp" />
+    <ClCompile Include="RealmItemDropDS.cpp" />
+    <ClCompile Include="ServerEngine.cpp" />
+    <ClCompile Include="Sprotocol.cpp" />
+    <ClCompile Include="StdAfx.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Create</PrecompiledHeader>
+      <PrecompiledHeaderFile Condition="'$(Configuration)|$(Platform)'=='Release|x64'">stdafx.h</PrecompiledHeaderFile>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Create</PrecompiledHeader>
+      <PrecompiledHeaderFile Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">stdafx.h</PrecompiledHeaderFile>
+    </ClCompile>
+    <ClCompile Include="TLog.cpp" />
+    <ClCompile Include="TServerInfoDisplayer.cpp" />
+    <ClCompile Include="TUnionEx.cpp" />
+    <ClCompile Include="giocp.cpp" />
+    <ClCompile Include="md5_hash.cpp" />
+    <ClCompile Include="winutil.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="DataServer.rc" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="AllowedIPList.h" />
+    <ClInclude Include="AuthData.h" />
+    <ClInclude Include="Base.h" />
+    <ClInclude Include="CQueue.h" />
+    <ClInclude Include="CharacterItemDropDS.h" />
+    <ClInclude Include="Config.h" />
+    <ClInclude Include="CrashDump.h" />
+    <ClInclude Include="DSprotocol.h" />
+    <ClInclude Include="DSprotocol2.h" />
+    <ClInclude Include="DSprotocol2.inl" />
+    <ClInclude Include="DSprotocol2_Util.h" />
+    <ClInclude Include="DSprotocolExt.h" />
+    <ClInclude Include="DSprotocolExt_Internal.h" />
+    <ClInclude Include="DSprotocolExt_Packets.h" />
+    <ClInclude Include="DataServer.h" />
+    <ClInclude Include="DbgHelp.h" />
+    <ClInclude Include="DelayHandler.h" />
+    <ClInclude Include="EDSprotocol.h" />
+    <ClInclude Include="EventMapPointIntegrationDS.h" />
+    <ClInclude Include="ExDBSubsystems.h" />
+    <ClInclude Include="Fprotocol.h" />
+    <ClInclude Include="FriendClass.h" />
+    <ClInclude Include="FriendDB.h" />
+    <ClInclude Include="GensSystemDS.h" />
+    <ClInclude Include="GensSystemProtocol.h" />
+    <ClInclude Include="GuildClass.h" />
+    <ClInclude Include="GuildDB.h" />
+    <ClInclude Include="Hooks.h" />
+    <ClInclude Include="ItemBankDS.h" />
+    <ClInclude Include="ItemSerial.h" />
+    <ClInclude Include="Labyrinth_DS.h" />
+    <ClInclude Include="MD5.h" />
+    <ClInclude Include="MD5_KEYVAL.H" />
+    <ClInclude Include="MapServerManager.h" />
+    <ClInclude Include="MonsterSoulDB.h" />
+    <ClInclude Include="MonsterSoul_DS.h" />
+    <ClInclude Include="MuHelperPlusDS.h" />
+    <ClInclude Include="PartyMatching.h" />
+    <ClInclude Include="PersonalStoreDS.h" />
+    <ClInclude Include="PlayerTop100_DS.h" />
+    <ClInclude Include="Query.h" />
+    <ClInclude Include="RankingDB.h" />
+    <ClInclude Include="RealmItemDropDS.h" />
+    <ClInclude Include="ServerEngine.h" />
+    <ClInclude Include="Sprotocol.h" />
+    <ClInclude Include="StdAfx.h" />
+    <ClInclude Include="TColor.h" />
+    <ClInclude Include="TLog.h" />
+    <ClInclude Include="TServerInfoDisplayer.h" />
+    <ClInclude Include="TUnionEx.h" />
+    <ClInclude Include="giocp.h" />
+    <ClInclude Include="md5_hash.h" />
+    <ClInclude Include="prodef.h" />
+    <ClInclude Include="resource.h" />
+    <ClInclude Include="winutil.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <Image Include="DataServer.ico" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>

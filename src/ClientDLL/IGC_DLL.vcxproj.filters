@@ -1,0 +1,1499 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <ClCompile Include="CameraNew.cpp">
+      <Filter>Game\In-Game Systems</Filter>
+    </ClCompile>
+    <ClCompile Include="MuCrypto.cpp">
+      <Filter>Game\Security\Encryption</Filter>
+    </ClCompile>
+    <ClCompile Include="DllConsole.cpp">
+      <Filter>Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="LangExtension.cpp">
+      <Filter>Game\Graphics\Text</Filter>
+    </ClCompile>
+    <ClCompile Include="MapFog.cpp">
+      <Filter>Game\Graphics</Filter>
+    </ClCompile>
+    <ClCompile Include="CustomMonster.cpp">
+      <Filter>Game\In-Game Systems</Filter>
+    </ClCompile>
+    <ClCompile Include="ItemBankMng.cpp">
+      <Filter>Game\S22 UI</Filter>
+    </ClCompile>
+    <ClCompile Include="UIItemBank.cpp">
+      <Filter>Game\S22 UI</Filter>
+    </ClCompile>
+    <ClCompile Include="DailyReward.cpp">
+      <Filter>Game\S22 UI</Filter>
+    </ClCompile>
+    <ClCompile Include="UIDailyReward.cpp">
+      <Filter>Game\S22 UI</Filter>
+    </ClCompile>
+    <ClCompile Include="UIAddStats.cpp">
+      <Filter>Game\S22 UI</Filter>
+    </ClCompile>
+    <ClCompile Include="UIRankingPanelV2.cpp">
+      <Filter>Game\S22 UI</Filter>
+    </ClCompile>
+    <ClCompile Include="UICommandWindow.cpp">
+      <Filter>Game\S22 UI</Filter>
+    </ClCompile>
+    <ClCompile Include="NewUIManager.cpp">
+      <Filter>Game\S22 UI</Filter>
+    </ClCompile>
+    <ClCompile Include="UIElement.cpp">
+      <Filter>Game\S22 UI</Filter>
+    </ClCompile>
+    <ClCompile Include="UIRender.cpp">
+      <Filter>Game\S22 UI</Filter>
+    </ClCompile>
+    <ClCompile Include="BuffToolTip.cpp">
+      <Filter>Game\In-Game Systems</Filter>
+    </ClCompile>
+    <ClCompile Include="ModelView.cpp">
+      <Filter>Game\In-Game Systems</Filter>
+    </ClCompile>
+    <ClCompile Include="SpecialShop.cpp">
+      <Filter>Game\In-Game Systems</Filter>
+    </ClCompile>
+    <ClCompile Include="UIItemRender.cpp">
+      <Filter>Game\In-Game Systems</Filter>
+    </ClCompile>
+    <ClCompile Include="ServerListDisplay.cpp">
+      <Filter>Game\In-Game Systems</Filter>
+    </ClCompile>
+    <ClCompile Include="EventManagerEx.cpp">
+      <Filter>Game\In-Game Systems</Filter>
+    </ClCompile>
+    <ClCompile Include="MapAttrExt.cpp">
+      <Filter>Game\In-Game Systems</Filter>
+    </ClCompile>
+    <ClCompile Include="ViewportExt.cpp">
+      <Filter>Game\In-Game Systems</Filter>
+    </ClCompile>
+    <ClCompile Include="FlagSystem.cpp">
+      <Filter>Game\In-Game Systems</Filter>
+    </ClCompile>
+    <ClCompile Include="ItemSellSystem.cpp">
+      <Filter>Game\Custom Items</Filter>
+    </ClCompile>
+    <ClCompile Include="ExpToolTip.cpp">
+      <Filter>Game\In-Game Systems</Filter>
+    </ClCompile>
+    <ClCompile Include="ExtendedOption.cpp">
+      <Filter>Game\Custom Items</Filter>
+    </ClCompile>
+    <ClCompile Include="ItemStaticOption.cpp">
+      <Filter>Game\Custom Items</Filter>
+    </ClCompile>
+    <ClCompile Include="CustomJewels.cpp">
+      <Filter>Game\Custom Items</Filter>
+    </ClCompile>
+    <ClCompile Include="ItemExt.cpp">
+      <Filter>Game\Custom Items</Filter>
+    </ClCompile>
+    <ClCompile Include="CustomOptions.cpp">
+      <Filter>Game\Custom Items</Filter>
+    </ClCompile>
+    <ClCompile Include="CharacterSelect.cpp">
+      <Filter>Game\In-Game Systems</Filter>
+    </ClCompile>
+    <ClCompile Include="RankBar.cpp">
+      <Filter>Game\In-Game Systems</Filter>
+    </ClCompile>
+    <ClCompile Include="CustomRank.cpp">
+      <Filter>Game\In-Game Systems</Filter>
+    </ClCompile>
+    <ClCompile Include="FontWatch.cpp">
+      <Filter>Game\Graphics\Text</Filter>
+    </ClCompile>
+    <ClCompile Include="FontRenderer.cpp">
+      <Filter>Game\Graphics\Text</Filter>
+    </ClCompile>
+    <ClCompile Include="CharacterInfo.cpp">
+      <Filter>Game\In-Game Systems</Filter>
+    </ClCompile>
+    <ClCompile Include="PathSystem.cpp">
+      <Filter>Game\In-Game Systems</Filter>
+    </ClCompile>
+    <ClCompile Include="ShadowRenderer.cpp">
+      <Filter>Game\Graphics\Performance</Filter>
+    </ClCompile>
+    <ClCompile Include="FrameLimiter.cpp">
+      <Filter>Game\Graphics\Performance</Filter>
+    </ClCompile>
+    <ClCompile Include="DecalRenderer.cpp">
+      <Filter>Game\Graphics\Performance</Filter>
+    </ClCompile>
+    <ClCompile Include="MathOptimizer.cpp">
+      <Filter>Game\Graphics\Performance</Filter>
+    </ClCompile>
+    <ClCompile Include="ModelTransform.cpp">
+      <Filter>Game\Graphics\Performance</Filter>
+    </ClCompile>
+    <ClCompile Include="GrassRenderer.cpp">
+      <Filter>Game\Graphics\Performance</Filter>
+    </ClCompile>
+    <ClCompile Include="ModelLookup.cpp">
+      <Filter>Game\Graphics\Performance</Filter>
+    </ClCompile>
+    <ClCompile Include="ModelAnimation.cpp">
+      <Filter>Game\Graphics\Performance</Filter>
+    </ClCompile>
+    <ClCompile Include="SpriteRenderer.cpp">
+      <Filter>Game\Graphics\Performance</Filter>
+    </ClCompile>
+    <ClCompile Include="MeshGeometry.cpp">
+      <Filter>Game\Graphics\Performance</Filter>
+    </ClCompile>
+    <ClCompile Include="MeshBuffer.cpp">
+      <Filter>Game\Graphics\Performance</Filter>
+    </ClCompile>
+    <ClCompile Include="MeshLayout.cpp">
+      <Filter>Game\Graphics\Performance</Filter>
+    </ClCompile>
+    <ClCompile Include="MeshShading.cpp">
+      <Filter>Game\Graphics\Performance</Filter>
+    </ClCompile>
+    <ClCompile Include="MeshRenderer.cpp">
+      <Filter>Game\Graphics\Performance</Filter>
+    </ClCompile>
+    <ClCompile Include="Engine.cpp">
+      <Filter>Game\Graphics\Performance</Filter>
+    </ClCompile>
+    <ClCompile Include="Language.cpp">
+      <Filter>General</Filter>
+    </ClCompile>
+    <ClCompile Include="WindowProc.cpp">
+      <Filter>System Hooks</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Library\Pugixml\src\pugixml.cpp">
+      <Filter>Library</Filter>
+    </ClCompile>
+    <ClCompile Include="Config.cpp">
+      <Filter>General</Filter>
+    </ClCompile>
+    <ClCompile Include="MainPatch.cpp">
+      <Filter>System Hooks</Filter>
+    </ClCompile>
+    <ClCompile Include="SessionCryptor.cpp">
+      <Filter>Network\Encryption</Filter>
+    </ClCompile>
+    <ClCompile Include="GameProtocol.cpp">
+      <Filter>Network\Protocol</Filter>
+    </ClCompile>
+    <ClCompile Include="ProtocolParse.cpp">
+      <Filter>Network\Protocol</Filter>
+    </ClCompile>
+    <ClCompile Include="EncDec.cpp">
+      <Filter>Game\Security\Encryption</Filter>
+    </ClCompile>
+    <ClCompile Include="dllmain.cpp">
+      <Filter>General</Filter>
+    </ClCompile>
+    <ClCompile Include="stdafx.cpp">
+      <Filter>General</Filter>
+    </ClCompile>
+    <ClCompile Include="HookManager.cpp">
+      <Filter>Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="ReconnectSystem.cpp">
+      <Filter>Game\ReconnectSystem</Filter>
+    </ClCompile>
+    <ClCompile Include="AntiHack.cpp">
+      <Filter>Game\Security</Filter>
+    </ClCompile>
+    <ClCompile Include="ServerInfo.cpp">
+      <Filter>IOCP\Connection</Filter>
+    </ClCompile>
+    <ClCompile Include="GensExt.cpp" />
+    <ClCompile Include="Controller.cpp">
+      <Filter>Utilities</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="CameraNew.h">
+      <Filter>Game\In-Game Systems</Filter>
+    </ClInclude>
+    <ClInclude Include="MuCrypto.h">
+      <Filter>Game\Security\Encryption</Filter>
+    </ClInclude>
+    <ClInclude Include="DllConsole.h">
+      <Filter>Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="LangExtension.h">
+      <Filter>Game\Graphics\Text</Filter>
+    </ClInclude>
+    <ClInclude Include="MapFog.h">
+      <Filter>Game\Graphics</Filter>
+    </ClInclude>
+    <ClInclude Include="CustomMonster.h">
+      <Filter>Game\In-Game Systems</Filter>
+    </ClInclude>
+    <ClInclude Include="ItemBankMng.h">
+      <Filter>Game\S22 UI</Filter>
+    </ClInclude>
+    <ClInclude Include="UIItemBank.h">
+      <Filter>Game\S22 UI</Filter>
+    </ClInclude>
+    <ClInclude Include="DailyReward.h">
+      <Filter>Game\S22 UI</Filter>
+    </ClInclude>
+    <ClInclude Include="UIDailyReward.h">
+      <Filter>Game\S22 UI</Filter>
+    </ClInclude>
+    <ClInclude Include="UIAddStats.h">
+      <Filter>Game\S22 UI</Filter>
+    </ClInclude>
+    <ClInclude Include="UIRankingPanelV2.h">
+      <Filter>Game\S22 UI</Filter>
+    </ClInclude>
+    <ClInclude Include="UICommandWindow.h">
+      <Filter>Game\S22 UI</Filter>
+    </ClInclude>
+    <ClInclude Include="NewUIManager.h">
+      <Filter>Game\S22 UI</Filter>
+    </ClInclude>
+    <ClInclude Include="NewUIBase.h">
+      <Filter>Game\S22 UI</Filter>
+    </ClInclude>
+    <ClInclude Include="UIElement.h">
+      <Filter>Game\S22 UI</Filter>
+    </ClInclude>
+    <ClInclude Include="UIRender.h">
+      <Filter>Game\S22 UI</Filter>
+    </ClInclude>
+    <ClInclude Include="BuffToolTip.h">
+      <Filter>Game\In-Game Systems</Filter>
+    </ClInclude>
+    <ClInclude Include="ModelView.h">
+      <Filter>Game\In-Game Systems</Filter>
+    </ClInclude>
+    <ClInclude Include="SpecialShop.h">
+      <Filter>Game\In-Game Systems</Filter>
+    </ClInclude>
+    <ClInclude Include="UIItemRender.h">
+      <Filter>Game\In-Game Systems</Filter>
+    </ClInclude>
+    <ClInclude Include="ServerListDisplay.h">
+      <Filter>Game\In-Game Systems</Filter>
+    </ClInclude>
+    <ClInclude Include="EventManagerEx.h">
+      <Filter>Game\In-Game Systems</Filter>
+    </ClInclude>
+    <ClInclude Include="MapAttrExt.h">
+      <Filter>Game\In-Game Systems</Filter>
+    </ClInclude>
+    <ClInclude Include="ViewportExt.h">
+      <Filter>Game\In-Game Systems</Filter>
+    </ClInclude>
+    <ClInclude Include="FlagSystem.h">
+      <Filter>Game\In-Game Systems</Filter>
+    </ClInclude>
+    <ClInclude Include="ItemSellSystem.h">
+      <Filter>Game\Custom Items</Filter>
+    </ClInclude>
+    <ClInclude Include="ExpToolTip.h">
+      <Filter>Game\In-Game Systems</Filter>
+    </ClInclude>
+    <ClInclude Include="ExtendedOption.h">
+      <Filter>Game\Custom Items</Filter>
+    </ClInclude>
+    <ClInclude Include="ItemStaticOption.h">
+      <Filter>Game\Custom Items</Filter>
+    </ClInclude>
+    <ClInclude Include="CustomJewels.h">
+      <Filter>Game\Custom Items</Filter>
+    </ClInclude>
+    <ClInclude Include="ItemExt.h">
+      <Filter>Game\Custom Items</Filter>
+    </ClInclude>
+    <ClInclude Include="CustomOptions.h">
+      <Filter>Game\Custom Items</Filter>
+    </ClInclude>
+    <ClInclude Include="CharacterSelect.h">
+      <Filter>Game\In-Game Systems</Filter>
+    </ClInclude>
+    <ClInclude Include="RankBar.h">
+      <Filter>Game\In-Game Systems</Filter>
+    </ClInclude>
+    <ClInclude Include="CustomRank.h">
+      <Filter>Game\In-Game Systems</Filter>
+    </ClInclude>
+    <ClInclude Include="FontWatch.h">
+      <Filter>Game\Graphics\Text</Filter>
+    </ClInclude>
+    <ClInclude Include="FontRenderer.h">
+      <Filter>Game\Graphics\Text</Filter>
+    </ClInclude>
+    <ClInclude Include="CharacterInfo.h">
+      <Filter>Game\In-Game Systems</Filter>
+    </ClInclude>
+    <ClInclude Include="PathSystem.h">
+      <Filter>Game\In-Game Systems</Filter>
+    </ClInclude>
+    <ClInclude Include="ShadowRenderer.h">
+      <Filter>Game\Graphics\Performance</Filter>
+    </ClInclude>
+    <ClInclude Include="FrameLimiter.h">
+      <Filter>Game\Graphics\Performance</Filter>
+    </ClInclude>
+    <ClInclude Include="DecalRenderer.h">
+      <Filter>Game\Graphics\Performance</Filter>
+    </ClInclude>
+    <ClInclude Include="MathOptimizer.h">
+      <Filter>Game\Graphics\Performance</Filter>
+    </ClInclude>
+    <ClInclude Include="ModelTransform.h">
+      <Filter>Game\Graphics\Performance</Filter>
+    </ClInclude>
+    <ClInclude Include="GrassRenderer.h">
+      <Filter>Game\Graphics\Performance</Filter>
+    </ClInclude>
+    <ClInclude Include="ModelLookup.h">
+      <Filter>Game\Graphics\Performance</Filter>
+    </ClInclude>
+    <ClInclude Include="ModelAnimation.h">
+      <Filter>Game\Graphics\Performance</Filter>
+    </ClInclude>
+    <ClInclude Include="SpriteRenderer.h">
+      <Filter>Game\Graphics\Performance</Filter>
+    </ClInclude>
+    <ClInclude Include="MeshGeometry.h">
+      <Filter>Game\Graphics\Performance</Filter>
+    </ClInclude>
+    <ClInclude Include="MeshBuffer.h">
+      <Filter>Game\Graphics\Performance</Filter>
+    </ClInclude>
+    <ClInclude Include="MeshLayout.h">
+      <Filter>Game\Graphics\Performance</Filter>
+    </ClInclude>
+    <ClInclude Include="MeshShading.h">
+      <Filter>Game\Graphics\Performance</Filter>
+    </ClInclude>
+    <ClInclude Include="MeshRenderer.h">
+      <Filter>Game\Graphics\Performance</Filter>
+    </ClInclude>
+    <ClInclude Include="Engine.h">
+      <Filter>Game\Graphics\Performance</Filter>
+    </ClInclude>
+    <ClInclude Include="Language.h">
+      <Filter>General</Filter>
+    </ClInclude>
+    <ClInclude Include="WindowProc.h">
+      <Filter>System Hooks</Filter>
+    </ClInclude>
+    <ClInclude Include="Config.h">
+      <Filter>General</Filter>
+    </ClInclude>
+    <ClInclude Include="MainPatch.h">
+      <Filter>System Hooks</Filter>
+    </ClInclude>
+    <ClInclude Include="SessionCryptor.h">
+      <Filter>Network\Encryption</Filter>
+    </ClInclude>
+    <ClInclude Include="GameProtocol.h">
+      <Filter>Network\Protocol</Filter>
+    </ClInclude>
+    <ClInclude Include="ProtocolParse.h">
+      <Filter>Network\Protocol</Filter>
+    </ClInclude>
+    <ClInclude Include="EncDec.h">
+      <Filter>Game\Security\Encryption</Filter>
+    </ClInclude>
+    <ClInclude Include="resource.h">
+      <Filter>General</Filter>
+    </ClInclude>
+    <ClInclude Include="stdafx.h">
+      <Filter>General</Filter>
+    </ClInclude>
+    <ClInclude Include="targetver.h">
+      <Filter>General</Filter>
+    </ClInclude>
+    <ClInclude Include="HookManager.h">
+      <Filter>Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="ReconnectSystem.h">
+      <Filter>Game\ReconnectSystem</Filter>
+    </ClInclude>
+    <ClInclude Include="AntiHack.h">
+      <Filter>Game\Security</Filter>
+    </ClInclude>
+    <ClInclude Include="ServerInfo.h">
+      <Filter>IOCP\Connection</Filter>
+    </ClInclude>
+    <ClInclude Include="protocol.h">
+      <Filter>Network\Protocol</Filter>
+    </ClInclude>
+    <ClInclude Include="GensExt.h" />
+    <ClInclude Include="Controller.h">
+      <Filter>Utilities</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="Game\S22 UI">
+      <UniqueIdentifier>{97ca14da-46f2-48c3-ac30-f9b09583356b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Library">
+      <UniqueIdentifier>{a3ee3543-5007-4816-bf31-3294e905de58}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="IOCP">
+      <UniqueIdentifier>{f15a7593-a0b2-442d-8d87-1b3b15cfc014}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Utilities">
+      <UniqueIdentifier>{88dc7991-30c8-45d9-89ac-6ab42b23a565}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Game">
+      <UniqueIdentifier>{ef23bc94-2467-4832-aa5e-a964a098dbf7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Game\Graphics">
+      <UniqueIdentifier>{1bc274a7-87d4-450b-ac5f-e3e4fb3fdd8d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Game\Security">
+      <UniqueIdentifier>{28d58fb1-6da6-4293-b46b-901282fc81a2}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Game\Security\Encryption">
+      <UniqueIdentifier>{508d6542-576c-468e-b667-2cdcf3110f5b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Game\Graphics\Text">
+      <UniqueIdentifier>{24fcb0e6-ff1e-41ac-b648-a95733894b40}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Game\In-Game Systems">
+      <UniqueIdentifier>{e303bfe0-c61d-434b-9c15-5df6fb07c1b9}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="General">
+      <UniqueIdentifier>{9ab3bd98-b472-46d9-808b-b0f12660138f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="System Hooks">
+      <UniqueIdentifier>{cc0a0f48-719e-4b27-87ff-047f847903b8}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="IOCP\Connection">
+      <UniqueIdentifier>{fa9c7eec-5938-47e2-979e-8896de89312b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Game\Custom Items">
+      <UniqueIdentifier>{b776643f-0b61-4c27-91fa-774eae25d3e4}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Network">
+      <UniqueIdentifier>{525b39a3-16b1-4b8f-9515-e0c0d8435709}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Network\Encryption">
+      <UniqueIdentifier>{79100c47-e072-4f35-965f-fdcd0803c584}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Network\Protocol">
+      <UniqueIdentifier>{c0511889-cfc3-4654-be03-02c238a36b3e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Game\ReconnectSystem">
+      <UniqueIdentifier>{794009de-c7eb-45f7-b474-0a154b943a99}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="Resource.rc">
+      <Filter>General</Filter>
+    </ResourceCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="MuLua.cpp">
+      <Filter>Game\Scripting</Filter>
+    </ClCompile>
+    <ClCompile Include="LuaManager.cpp">
+      <Filter>Game\Scripting</Filter>
+    </ClCompile>
+    <ClInclude Include="MuLua.h">
+      <Filter>Game\Scripting</Filter>
+    </ClInclude>
+    <ClInclude Include="LuaManager.h">
+      <Filter>Game\Scripting</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="..\Library\LuaJIT\.gitattributes">
+      <Filter>Library\LuaJIT\Documentation</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\.gitignore">
+      <Filter>Library\LuaJIT\Documentation</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\.relver">
+      <Filter>Library\LuaJIT\Build</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\COPYRIGHT">
+      <Filter>Library\LuaJIT\Documentation</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\doc\bluequad-print.css">
+      <Filter>Library\LuaJIT\Documentation</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\doc\bluequad.css">
+      <Filter>Library\LuaJIT\Documentation</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\doc\contact.html">
+      <Filter>Library\LuaJIT\Documentation</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\doc\ext_buffer.html">
+      <Filter>Library\LuaJIT\Documentation</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\doc\ext_c_api.html">
+      <Filter>Library\LuaJIT\Documentation</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\doc\ext_ffi.html">
+      <Filter>Library\LuaJIT\Documentation</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\doc\ext_ffi_api.html">
+      <Filter>Library\LuaJIT\Documentation</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\doc\ext_ffi_semantics.html">
+      <Filter>Library\LuaJIT\Documentation</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\doc\ext_ffi_tutorial.html">
+      <Filter>Library\LuaJIT\Documentation</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\doc\ext_jit.html">
+      <Filter>Library\LuaJIT\Documentation</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\doc\ext_profiler.html">
+      <Filter>Library\LuaJIT\Documentation</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\doc\extensions.html">
+      <Filter>Library\LuaJIT\Documentation</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\doc\img\contact.png">
+      <Filter>Library\LuaJIT\Documentation</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\doc\install.html">
+      <Filter>Library\LuaJIT\Documentation</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\doc\luajit.html">
+      <Filter>Library\LuaJIT\Documentation</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\doc\running.html">
+      <Filter>Library\LuaJIT\Documentation</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\dynasm\dasm_arm.h">
+      <Filter>Library\LuaJIT\Headers</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\dynasm\dasm_arm.lua">
+      <Filter>Library\LuaJIT\Sources</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\dynasm\dasm_arm64.h">
+      <Filter>Library\LuaJIT\Headers</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\dynasm\dasm_arm64.lua">
+      <Filter>Library\LuaJIT\Sources</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\dynasm\dasm_mips.h">
+      <Filter>Library\LuaJIT\Headers</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\dynasm\dasm_mips.lua">
+      <Filter>Library\LuaJIT\Sources</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\dynasm\dasm_mips64.lua">
+      <Filter>Library\LuaJIT\Sources</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\dynasm\dasm_ppc.h">
+      <Filter>Library\LuaJIT\Headers</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\dynasm\dasm_ppc.lua">
+      <Filter>Library\LuaJIT\Sources</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\dynasm\dasm_proto.h">
+      <Filter>Library\LuaJIT\Headers</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\dynasm\dasm_x64.lua">
+      <Filter>Library\LuaJIT\Sources</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\dynasm\dasm_x86.h">
+      <Filter>Library\LuaJIT\Headers</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\dynasm\dasm_x86.lua">
+      <Filter>Library\LuaJIT\Sources</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\dynasm\dynasm.lua">
+      <Filter>Library\LuaJIT\Sources</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\etc\luajit.1">
+      <Filter>Library\LuaJIT\Documentation</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\etc\luajit.pc">
+      <Filter>Library\LuaJIT\Documentation</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\Makefile">
+      <Filter>Library\LuaJIT\Build</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\README">
+      <Filter>Library\LuaJIT\Documentation</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\.gitignore">
+      <Filter>Library\LuaJIT\Documentation</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\host\.gitignore">
+      <Filter>Library\LuaJIT\Documentation</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\host\buildvm.c">
+      <Filter>Library\LuaJIT\Sources</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\host\buildvm.h">
+      <Filter>Library\LuaJIT\Headers</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\host\buildvm_asm.c">
+      <Filter>Library\LuaJIT\Sources</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\host\buildvm_fold.c">
+      <Filter>Library\LuaJIT\Sources</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\host\buildvm_lib.c">
+      <Filter>Library\LuaJIT\Sources</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\host\buildvm_libbc.h">
+      <Filter>Library\LuaJIT\Headers</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\host\buildvm_peobj.c">
+      <Filter>Library\LuaJIT\Sources</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\host\genlibbc.lua">
+      <Filter>Library\LuaJIT\Sources</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\host\genminilua.lua">
+      <Filter>Library\LuaJIT\Sources</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\host\genversion.lua">
+      <Filter>Library\LuaJIT\Sources</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\host\minilua.c">
+      <Filter>Library\LuaJIT\Sources</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\host\README">
+      <Filter>Library\LuaJIT\Documentation</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\jit\.gitignore">
+      <Filter>Library\LuaJIT\Documentation</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\jit\bc.lua">
+      <Filter>Library\LuaJIT\Sources</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\jit\bcsave.lua">
+      <Filter>Library\LuaJIT\Sources</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\jit\dis_arm.lua">
+      <Filter>Library\LuaJIT\Sources</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\jit\dis_arm64.lua">
+      <Filter>Library\LuaJIT\Sources</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\jit\dis_arm64be.lua">
+      <Filter>Library\LuaJIT\Sources</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\jit\dis_mips.lua">
+      <Filter>Library\LuaJIT\Sources</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\jit\dis_mips64.lua">
+      <Filter>Library\LuaJIT\Sources</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\jit\dis_mips64el.lua">
+      <Filter>Library\LuaJIT\Sources</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\jit\dis_mips64r6.lua">
+      <Filter>Library\LuaJIT\Sources</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\jit\dis_mips64r6el.lua">
+      <Filter>Library\LuaJIT\Sources</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\jit\dis_mipsel.lua">
+      <Filter>Library\LuaJIT\Sources</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\jit\dis_ppc.lua">
+      <Filter>Library\LuaJIT\Sources</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\jit\dis_x64.lua">
+      <Filter>Library\LuaJIT\Sources</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\jit\dis_x86.lua">
+      <Filter>Library\LuaJIT\Sources</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\jit\dump.lua">
+      <Filter>Library\LuaJIT\Sources</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\jit\p.lua">
+      <Filter>Library\LuaJIT\Sources</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\jit\v.lua">
+      <Filter>Library\LuaJIT\Sources</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\jit\zone.lua">
+      <Filter>Library\LuaJIT\Sources</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\lauxlib.h">
+      <Filter>Library\LuaJIT\Headers</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\lib_aux.c">
+      <Filter>Library\LuaJIT\Sources</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\lib_base.c">
+      <Filter>Library\LuaJIT\Sources</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\lib_bit.c">
+      <Filter>Library\LuaJIT\Sources</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\lib_buffer.c">
+      <Filter>Library\LuaJIT\Sources</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\lib_debug.c">
+      <Filter>Library\LuaJIT\Sources</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\lib_ffi.c">
+      <Filter>Library\LuaJIT\Sources</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\lib_init.c">
+      <Filter>Library\LuaJIT\Sources</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\lib_io.c">
+      <Filter>Library\LuaJIT\Sources</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\lib_jit.c">
+      <Filter>Library\LuaJIT\Sources</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\lib_math.c">
+      <Filter>Library\LuaJIT\Sources</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\lib_os.c">
+      <Filter>Library\LuaJIT\Sources</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\lib_package.c">
+      <Filter>Library\LuaJIT\Sources</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\lib_string.c">
+      <Filter>Library\LuaJIT\Sources</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\lib_table.c">
+      <Filter>Library\LuaJIT\Sources</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\lj_alloc.c">
+      <Filter>Library\LuaJIT\Sources</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\lj_alloc.h">
+      <Filter>Library\LuaJIT\Headers</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\lj_api.c">
+      <Filter>Library\LuaJIT\Sources</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\lj_arch.h">
+      <Filter>Library\LuaJIT\Headers</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\lj_asm.c">
+      <Filter>Library\LuaJIT\Sources</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\lj_asm.h">
+      <Filter>Library\LuaJIT\Headers</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\lj_asm_arm.h">
+      <Filter>Library\LuaJIT\Headers</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\lj_asm_arm64.h">
+      <Filter>Library\LuaJIT\Headers</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\lj_asm_mips.h">
+      <Filter>Library\LuaJIT\Headers</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\lj_asm_ppc.h">
+      <Filter>Library\LuaJIT\Headers</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\lj_asm_x86.h">
+      <Filter>Library\LuaJIT\Headers</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\lj_assert.c">
+      <Filter>Library\LuaJIT\Sources</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\lj_bc.c">
+      <Filter>Library\LuaJIT\Sources</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\lj_bc.h">
+      <Filter>Library\LuaJIT\Headers</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\lj_bcdump.h">
+      <Filter>Library\LuaJIT\Headers</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\lj_bcread.c">
+      <Filter>Library\LuaJIT\Sources</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\lj_bcwrite.c">
+      <Filter>Library\LuaJIT\Sources</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\lj_buf.c">
+      <Filter>Library\LuaJIT\Sources</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\lj_buf.h">
+      <Filter>Library\LuaJIT\Headers</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\lj_carith.c">
+      <Filter>Library\LuaJIT\Sources</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\lj_carith.h">
+      <Filter>Library\LuaJIT\Headers</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\lj_ccall.c">
+      <Filter>Library\LuaJIT\Sources</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\lj_ccall.h">
+      <Filter>Library\LuaJIT\Headers</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\lj_ccallback.c">
+      <Filter>Library\LuaJIT\Sources</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\lj_ccallback.h">
+      <Filter>Library\LuaJIT\Headers</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\lj_cconv.c">
+      <Filter>Library\LuaJIT\Sources</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\lj_cconv.h">
+      <Filter>Library\LuaJIT\Headers</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\lj_cdata.c">
+      <Filter>Library\LuaJIT\Sources</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\lj_cdata.h">
+      <Filter>Library\LuaJIT\Headers</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\lj_char.c">
+      <Filter>Library\LuaJIT\Sources</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\lj_char.h">
+      <Filter>Library\LuaJIT\Headers</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\lj_clib.c">
+      <Filter>Library\LuaJIT\Sources</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\lj_clib.h">
+      <Filter>Library\LuaJIT\Headers</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\lj_cparse.c">
+      <Filter>Library\LuaJIT\Sources</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\lj_cparse.h">
+      <Filter>Library\LuaJIT\Headers</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\lj_crecord.c">
+      <Filter>Library\LuaJIT\Sources</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\lj_crecord.h">
+      <Filter>Library\LuaJIT\Headers</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\lj_ctype.c">
+      <Filter>Library\LuaJIT\Sources</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\lj_ctype.h">
+      <Filter>Library\LuaJIT\Headers</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\lj_debug.c">
+      <Filter>Library\LuaJIT\Sources</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\lj_debug.h">
+      <Filter>Library\LuaJIT\Headers</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\lj_def.h">
+      <Filter>Library\LuaJIT\Headers</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\lj_dispatch.c">
+      <Filter>Library\LuaJIT\Sources</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\lj_dispatch.h">
+      <Filter>Library\LuaJIT\Headers</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\lj_emit_arm.h">
+      <Filter>Library\LuaJIT\Headers</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\lj_emit_arm64.h">
+      <Filter>Library\LuaJIT\Headers</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\lj_emit_mips.h">
+      <Filter>Library\LuaJIT\Headers</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\lj_emit_ppc.h">
+      <Filter>Library\LuaJIT\Headers</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\lj_emit_x86.h">
+      <Filter>Library\LuaJIT\Headers</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\lj_err.c">
+      <Filter>Library\LuaJIT\Sources</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\lj_err.h">
+      <Filter>Library\LuaJIT\Headers</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\lj_errmsg.h">
+      <Filter>Library\LuaJIT\Headers</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\lj_ff.h">
+      <Filter>Library\LuaJIT\Headers</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\lj_ffrecord.c">
+      <Filter>Library\LuaJIT\Sources</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\lj_ffrecord.h">
+      <Filter>Library\LuaJIT\Headers</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\lj_frame.h">
+      <Filter>Library\LuaJIT\Headers</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\lj_func.c">
+      <Filter>Library\LuaJIT\Sources</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\lj_func.h">
+      <Filter>Library\LuaJIT\Headers</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\lj_gc.c">
+      <Filter>Library\LuaJIT\Sources</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\lj_gc.h">
+      <Filter>Library\LuaJIT\Headers</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\lj_gdbjit.c">
+      <Filter>Library\LuaJIT\Sources</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\lj_gdbjit.h">
+      <Filter>Library\LuaJIT\Headers</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\lj_ir.c">
+      <Filter>Library\LuaJIT\Sources</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\lj_ir.h">
+      <Filter>Library\LuaJIT\Headers</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\lj_ircall.h">
+      <Filter>Library\LuaJIT\Headers</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\lj_iropt.h">
+      <Filter>Library\LuaJIT\Headers</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\lj_jit.h">
+      <Filter>Library\LuaJIT\Headers</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\lj_lex.c">
+      <Filter>Library\LuaJIT\Sources</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\lj_lex.h">
+      <Filter>Library\LuaJIT\Headers</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\lj_lib.c">
+      <Filter>Library\LuaJIT\Sources</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\lj_lib.h">
+      <Filter>Library\LuaJIT\Headers</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\lj_load.c">
+      <Filter>Library\LuaJIT\Sources</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\lj_mcode.c">
+      <Filter>Library\LuaJIT\Sources</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\lj_mcode.h">
+      <Filter>Library\LuaJIT\Headers</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\lj_meta.c">
+      <Filter>Library\LuaJIT\Sources</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\lj_meta.h">
+      <Filter>Library\LuaJIT\Headers</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\lj_obj.c">
+      <Filter>Library\LuaJIT\Sources</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\lj_obj.h">
+      <Filter>Library\LuaJIT\Headers</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\lj_opt_dce.c">
+      <Filter>Library\LuaJIT\Sources</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\lj_opt_fold.c">
+      <Filter>Library\LuaJIT\Sources</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\lj_opt_loop.c">
+      <Filter>Library\LuaJIT\Sources</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\lj_opt_mem.c">
+      <Filter>Library\LuaJIT\Sources</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\lj_opt_narrow.c">
+      <Filter>Library\LuaJIT\Sources</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\lj_opt_sink.c">
+      <Filter>Library\LuaJIT\Sources</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\lj_opt_split.c">
+      <Filter>Library\LuaJIT\Sources</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\lj_parse.c">
+      <Filter>Library\LuaJIT\Sources</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\lj_parse.h">
+      <Filter>Library\LuaJIT\Headers</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\lj_prng.c">
+      <Filter>Library\LuaJIT\Sources</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\lj_prng.h">
+      <Filter>Library\LuaJIT\Headers</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\lj_profile.c">
+      <Filter>Library\LuaJIT\Sources</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\lj_profile.h">
+      <Filter>Library\LuaJIT\Headers</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\lj_record.c">
+      <Filter>Library\LuaJIT\Sources</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\lj_record.h">
+      <Filter>Library\LuaJIT\Headers</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\lj_serialize.c">
+      <Filter>Library\LuaJIT\Sources</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\lj_serialize.h">
+      <Filter>Library\LuaJIT\Headers</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\lj_snap.c">
+      <Filter>Library\LuaJIT\Sources</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\lj_snap.h">
+      <Filter>Library\LuaJIT\Headers</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\lj_state.c">
+      <Filter>Library\LuaJIT\Sources</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\lj_state.h">
+      <Filter>Library\LuaJIT\Headers</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\lj_str.c">
+      <Filter>Library\LuaJIT\Sources</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\lj_str.h">
+      <Filter>Library\LuaJIT\Headers</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\lj_strfmt.c">
+      <Filter>Library\LuaJIT\Sources</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\lj_strfmt.h">
+      <Filter>Library\LuaJIT\Headers</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\lj_strfmt_num.c">
+      <Filter>Library\LuaJIT\Sources</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\lj_strscan.c">
+      <Filter>Library\LuaJIT\Sources</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\lj_strscan.h">
+      <Filter>Library\LuaJIT\Headers</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\lj_tab.c">
+      <Filter>Library\LuaJIT\Sources</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\lj_tab.h">
+      <Filter>Library\LuaJIT\Headers</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\lj_target.h">
+      <Filter>Library\LuaJIT\Headers</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\lj_target_arm.h">
+      <Filter>Library\LuaJIT\Headers</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\lj_target_arm64.h">
+      <Filter>Library\LuaJIT\Headers</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\lj_target_mips.h">
+      <Filter>Library\LuaJIT\Headers</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\lj_target_ppc.h">
+      <Filter>Library\LuaJIT\Headers</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\lj_target_x86.h">
+      <Filter>Library\LuaJIT\Headers</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\lj_trace.c">
+      <Filter>Library\LuaJIT\Sources</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\lj_trace.h">
+      <Filter>Library\LuaJIT\Headers</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\lj_traceerr.h">
+      <Filter>Library\LuaJIT\Headers</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\lj_udata.c">
+      <Filter>Library\LuaJIT\Sources</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\lj_udata.h">
+      <Filter>Library\LuaJIT\Headers</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\lj_vm.h">
+      <Filter>Library\LuaJIT\Headers</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\lj_vmevent.c">
+      <Filter>Library\LuaJIT\Sources</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\lj_vmevent.h">
+      <Filter>Library\LuaJIT\Headers</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\lj_vmmath.c">
+      <Filter>Library\LuaJIT\Sources</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\ljamalg.c">
+      <Filter>Library\LuaJIT\Sources</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\lua.h">
+      <Filter>Library\LuaJIT\Headers</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\lua.hpp">
+      <Filter>Library\LuaJIT\Headers</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\luaconf.h">
+      <Filter>Library\LuaJIT\Headers</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\luajit.c">
+      <Filter>Library\LuaJIT\Sources</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\luajit_rolling.h">
+      <Filter>Library\LuaJIT\Headers</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\lualib.h">
+      <Filter>Library\LuaJIT\Headers</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\Makefile">
+      <Filter>Library\LuaJIT\Build</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\Makefile.dep">
+      <Filter>Library\LuaJIT\Documentation</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\msvcbuild.bat">
+      <Filter>Library\LuaJIT\Build</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\nxbuild.bat">
+      <Filter>Library\LuaJIT\Build</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\ps4build.bat">
+      <Filter>Library\LuaJIT\Build</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\ps5build.bat">
+      <Filter>Library\LuaJIT\Build</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\psvitabuild.bat">
+      <Filter>Library\LuaJIT\Build</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\vm_arm.dasc">
+      <Filter>Library\LuaJIT\Sources</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\vm_arm64.dasc">
+      <Filter>Library\LuaJIT\Sources</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\vm_mips.dasc">
+      <Filter>Library\LuaJIT\Sources</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\vm_mips64.dasc">
+      <Filter>Library\LuaJIT\Sources</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\vm_ppc.dasc">
+      <Filter>Library\LuaJIT\Sources</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\vm_x64.dasc">
+      <Filter>Library\LuaJIT\Sources</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\vm_x86.dasc">
+      <Filter>Library\LuaJIT\Sources</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\xb1build.bat">
+      <Filter>Library\LuaJIT\Build</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\src\xedkbuild.bat">
+      <Filter>Library\LuaJIT\Build</Filter>
+    </None>
+    <None Include="..\Library\LuaJIT\UPSTREAM.json">
+      <Filter>Library\LuaJIT\Documentation</Filter>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <CustomBuild Include="..\Library\LuaJIT\BuildLuaJIT.ps1">
+      <Filter>Library\LuaJIT\Build</Filter>
+    </CustomBuild>
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="Game\Scripting">
+      <UniqueIdentifier>{212C4BA0-B881-520B-B8FC-FA797326982C}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Library\LuaJIT">
+      <UniqueIdentifier>{62289D77-D678-5342-B9DC-CA629581A9F5}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Library\LuaJIT\Build">
+      <UniqueIdentifier>{73422D5C-3C58-508F-BEFE-83E2CC618A0F}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Library\LuaJIT\Documentation">
+      <UniqueIdentifier>{053B3EF9-A29B-5DCE-9958-E7E7FC353C9B}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Library\LuaJIT\Headers">
+      <UniqueIdentifier>{22F525CA-D1B5-54BD-94B2-021852AB8195}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Library\LuaJIT\Sources">
+      <UniqueIdentifier>{6FDEBF4B-7FE9-58E9-8534-547FF474EE59}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="LuaUIWindow.cpp">
+      <Filter>Game\Scripting\Windows</Filter>
+    </ClCompile>
+    <ClInclude Include="LuaUIWindow.h">
+      <Filter>Game\Scripting\Windows</Filter>
+    </ClInclude>
+    <ClCompile Include="LuaUIManager.cpp">
+      <Filter>Game\Scripting\Windows</Filter>
+    </ClCompile>
+    <ClInclude Include="LuaUIManager.h">
+      <Filter>Game\Scripting\Windows</Filter>
+    </ClInclude>
+    <ClInclude Include="LuaUIControl.h">
+      <Filter>Game\Scripting\Windows\Controls</Filter>
+    </ClInclude>
+    <ClCompile Include="LuaInput.cpp">
+      <Filter>Game\Scripting\Input</Filter>
+    </ClCompile>
+    <ClInclude Include="LuaInput.h">
+      <Filter>Game\Scripting\Input</Filter>
+    </ClInclude>
+    <ClCompile Include="LuaEvent.cpp">
+      <Filter>Game\Scripting\Events</Filter>
+    </ClCompile>
+    <ClInclude Include="LuaEvent.h">
+      <Filter>Game\Scripting\Events</Filter>
+    </ClInclude>
+    <ClCompile Include="LuaNet.cpp">
+      <Filter>Game\Scripting\Network</Filter>
+    </ClCompile>
+    <ClInclude Include="LuaNet.h">
+      <Filter>Game\Scripting\Network</Filter>
+    </ClInclude>
+    <Filter Include="Game\Scripting\Windows">
+      <UniqueIdentifier>{FFFF9B16-DA61-45B7-9D3C-6CB3014FA8CB}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Game\Scripting\Input">
+      <UniqueIdentifier>{E88797D8-3F73-4268-9ADD-CA0E0CFFD266}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Game\Scripting\Events">
+      <UniqueIdentifier>{E5DD3619-6219-4F7E-B5D5-5D784F3156F0}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Game\Scripting\Network">
+      <UniqueIdentifier>{428A26B6-032F-5F64-8B64-7E7FC936027E}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="LuaUITextInput.cpp">
+      <Filter>Game\Scripting\Windows\Controls</Filter>
+    </ClCompile>
+    <ClInclude Include="LuaUITextInput.h">
+      <Filter>Game\Scripting\Windows\Controls</Filter>
+    </ClInclude>
+    <ClCompile Include="LuaUIControl.cpp">
+      <Filter>Game\Scripting\Windows\Controls</Filter>
+    </ClCompile>
+    <ClCompile Include="LuaUIButton.cpp">
+      <Filter>Game\Scripting\Windows\Controls</Filter>
+    </ClCompile>
+    <ClInclude Include="LuaUIButton.h">
+      <Filter>Game\Scripting\Windows\Controls</Filter>
+    </ClInclude>
+    <ClCompile Include="LuaUIImage.cpp">
+      <Filter>Game\Scripting\Windows\Controls</Filter>
+    </ClCompile>
+    <ClInclude Include="LuaUIImage.h">
+      <Filter>Game\Scripting\Windows\Controls</Filter>
+    </ClInclude>
+    <ClCompile Include="LuaUILabel.cpp">
+      <Filter>Game\Scripting\Windows\Controls</Filter>
+    </ClCompile>
+    <ClInclude Include="LuaUILabel.h">
+      <Filter>Game\Scripting\Windows\Controls</Filter>
+    </ClInclude>
+    <ClCompile Include="LuaUIBindings.cpp">
+      <Filter>Game\Scripting\Windows</Filter>
+    </ClCompile>
+    <Filter Include="Game\Scripting\Windows\Controls">
+      <UniqueIdentifier>{EC027280-90E1-5D55-8AA9-7D08C6635170}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="LuaUIScrollPanel.cpp">
+      <Filter>Game\Scripting\Windows\Controls</Filter>
+    </ClCompile>
+    <ClInclude Include="LuaUIScrollPanel.h">
+      <Filter>Game\Scripting\Windows\Controls</Filter>
+    </ClInclude>
+    <ClCompile Include="LuaUIPanelBindings.cpp">
+      <Filter>Game\Scripting\Windows\Controls</Filter>
+    </ClCompile>
+    <ClCompile Include="LuaUIModelView.cpp">
+      <Filter>Game\Scripting\Windows\Controls</Filter>
+    </ClCompile>
+    <ClInclude Include="LuaUIModelView.h">
+      <Filter>Game\Scripting\Windows\Controls</Filter>
+    </ClInclude>
+    <ClCompile Include="LuaUIModelBindings.cpp">
+      <Filter>Game\Scripting\Windows\Controls</Filter>
+    </ClCompile>
+    <ClInclude Include="MainModel.h">
+      <Filter>Game\Graphics</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="LuaUIDrawing.cpp">
+      <Filter>Game\Scripting\Windows</Filter>
+    </ClCompile>
+    <ClCompile Include="LuaUIUtilityBindings.cpp">
+      <Filter>Game\Scripting\Windows</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="LuaUIGameWindow.cpp">
+      <Filter>Game\Scripting\Windows</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="LuaUIGameInvoke.cpp">
+      <Filter>Game\Scripting\Windows</Filter>
+    </ClCompile>
+    <ClInclude Include="MainGFx.h">
+      <Filter>Game\Graphics</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="Game\Scripting\World">
+      <UniqueIdentifier>{165EE316-8B7F-4CD2-93D7-783E77A6DB3B}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="LuaGameScript.cpp">
+      <Filter>Game\Scripting\World</Filter>
+    </ClCompile>
+    <ClCompile Include="LuaGameBindings.cpp">
+      <Filter>Game\Scripting\World</Filter>
+    </ClCompile>
+    <ClCompile Include="LuaGameProperties.cpp">
+      <Filter>Game\Scripting\World</Filter>
+    </ClCompile>
+    <ClInclude Include="LuaGameScript.h">
+      <Filter>Game\Scripting\World</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="Game\Engine">
+      <UniqueIdentifier>{F44FE203-1423-47FE-B2D7-4508C46A70EC}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="LuaGameWorld.cpp">
+      <Filter>Game\Scripting\World</Filter>
+    </ClCompile>
+    <ClCompile Include="LuaGameEffects.cpp">
+      <Filter>Game\Scripting\World</Filter>
+    </ClCompile>
+    <ClCompile Include="LuaGameMonster.cpp">
+      <Filter>Game\Scripting\World</Filter>
+    </ClCompile>
+    <ClCompile Include="LuaGameDrawing.cpp">
+      <Filter>Game\Scripting\World</Filter>
+    </ClCompile>
+    <ClInclude Include="MainGame.h">
+      <Filter>Game\Engine</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="MapEffects.cpp">
+      <Filter>Game\Scripting\World</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="MapEffects.h">
+      <Filter>Game\Scripting\World</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="ClientModelRegistry.cpp">
+      <Filter>Game\Engine</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="ClientModelRegistry.h">
+      <Filter>Game\Engine</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="CustomMap.cpp">
+      <Filter>Game\Scripting\World</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="CustomMap.h">
+      <Filter>Game\Scripting\World</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="LuaConsole.cpp">
+      <Filter>Game\Scripting</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="LuaConsole.h">
+      <Filter>Game\Scripting</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="Game\Graphics\Performance">
+      <UniqueIdentifier>{D6E78D2A-B19C-577F-8C79-3D6C9BA7B188}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="Game\Dashboard">
+      <UniqueIdentifier>{03532B6B-6C8E-4293-AE63-2173752D3EBD}</UniqueIdentifier>
+    </Filter>
+    <ClCompile Include="IGCDashboard.cpp">
+      <Filter>Game\Dashboard</Filter>
+    </ClCompile>
+    <ClInclude Include="IGCDashboard.h">
+      <Filter>Game\Dashboard</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="Library\MinHook">
+      <UniqueIdentifier>{8CD239A6-065D-4505-9E1E-C2DB5048C237}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="..\Library\MinHook\src\buffer.c">
+      <Filter>Library\MinHook</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Library\MinHook\src\hook.c">
+      <Filter>Library\MinHook</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Library\MinHook\src\trampoline.c">
+      <Filter>Library\MinHook</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Library\MinHook\src\hde\hde32.c">
+      <Filter>Library\MinHook</Filter>
+    </ClCompile>
+    <ClInclude Include="..\Library\MinHook\include\MinHook.h">
+      <Filter>Library\MinHook</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Library\MinHook\src\buffer.h">
+      <Filter>Library\MinHook</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Library\MinHook\src\trampoline.h">
+      <Filter>Library\MinHook</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Library\MinHook\src\hde\hde32.h">
+      <Filter>Library\MinHook</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Library\MinHook\src\hde\pstdint.h">
+      <Filter>Library\MinHook</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Library\MinHook\src\hde\table32.h">
+      <Filter>Library\MinHook</Filter>
+    </ClInclude>
+    <None Include="..\Library\MinHook\LICENSE.txt">
+      <Filter>Library\MinHook</Filter>
+    </None>
+  </ItemGroup>
+</Project>
