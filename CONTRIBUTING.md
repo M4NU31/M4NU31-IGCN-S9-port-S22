@@ -18,6 +18,7 @@ A useful report has:
 - **No branding.** No server names, IPs, Discord IDs or other values of one particular server in the code or the defaults.
 - Keep the existing style and line endings (CRLF for the C++ sources and `.bat` files).
 - Make sure `build.bat` still builds all four projects (see [BUILD.md](BUILD.md)).
+- Add a line to [CHANGELOG.md](CHANGELOG.md) under **Unreleased**: what was wrong, the cause, and any new setting.
 - Explain in the pull request what changed and how you tested it in game.
 
 ## Terms

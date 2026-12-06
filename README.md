@@ -25,6 +25,14 @@ build.bat
 
 Details and troubleshooting in [BUILD.md](BUILD.md).
 
+## Running
+
+A full server is the DataServer, the ConnectServer and four GameServers (Regular, Siege, Market, Instance), all built from this repository. Siege, Market and Instance are the same `IGC.GameServer.exe` with a different `GameServer.ini`. See [SERVERS.md](SERVERS.md).
+
+## Changes
+
+Everything fixed or added compared with the original suite is in [CHANGELOG.md](CHANGELOG.md).
+
 ## Contributing
 
 Fixes are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) first: check whether a problem is a configuration issue before treating it as a bug, and keep new behavior configurable instead of hardcoded.
