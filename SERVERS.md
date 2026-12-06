@@ -6,6 +6,7 @@ A Season 22 server needs these programs running. All of them are built from this
 |---|---|---|
 | DataServer | `IGC.DataServer.exe` | Database access (SQL Server) and login. Start it first. |
 | ConnectServer | `IGC.ConnectServer.exe` | The server list the client connects to first. |
+| ChatServer | `IGC.ChatServer.exe` | Friend chat rooms (the messenger windows opened from the friend list). Friend list, friend requests and mail work without it. |
 | GameServer **Regular** | `IGC.GameServer.exe` | The normal game world. |
 | GameServer **Siege** | `IGC.GameServer.exe` | Castle Siege and its maps (Valley of Loren, Land of Trials, Crywolf...). |
 | GameServer **Market** | `IGC.GameServer.exe` | Loren Market. |
@@ -16,13 +17,13 @@ Siege, Market and Instance are **not separate programs**: they are the same `IGC
 Not covered yet:
 
 - **Arca** (ServerType 2) and **BattleCore** (ServerType 4): same exe, not set up or tested.
-- **ChatServer**: not included. Normal, party and guild chat work without it; chat rooms and friend invites do not.
 
 ## One folder per GameServer
 
 ```
 DataServer\               IGC.DataServer.exe + its ini
 ConnectServer\            IGC.ConnectServer.exe, Config.ini, ServerList.xml
+ChatServer\               IGC.ChatServer.exe, ChatServer.ini
 GameServer_Regular\       IGC.GameServer.exe, GameServer.ini
 GameServer_Siege\         IGC.GameServer.exe, GameServer.ini
 GameServer_Market\        IGC.GameServer.exe, GameServer.ini
@@ -57,10 +58,22 @@ Three files must agree on the server codes, IPs and ports:
    - the map routing lines, for example `<Server Code="0" MoveAble="0" MapNumber="79" DestServerCode="12"/>` sends players entering map 79 from Regular to Market.
 3. **ConnectServer `ServerList.xml`**: one `<Server Code Name IP Port Visible>` line per GameServer. Regular is `Visible="1"`; Siege, Market and Instance are usually `Visible="0"` (players reach them through map moves, not the server list).
 
+## ChatServer
+
+The ChatServer connects to the DataServer's ExDB port and registers there; clients then connect to it directly with a ticket. Its settings are in `ChatServer.ini` (a commented template is copied to `bin\` by the build). Three values must agree:
+
+| Setting | Where | Example |
+|---|---|---|
+| `ListenPort` | `ChatServer.ini` `[ChatServer]` | 57980 |
+| `ChatServerPort` | DataServer `config.ini` | 57980 |
+| `Port` | `ChatServer.ini` `[ExDB]` = DataServer `ExDataServerPort` | 57906 |
+
+`ChatServerIP` in the DataServer's `config.ini` is sent to the clients: it must be an address the players can reach. When the DataServer logs `[ChatServer] Chat Server Connected`, the link works. If every room join fails with "wrong or expired ticket", the client uses another XOR32 key: set it in `[Encryption]`.
+
 ## Start order
 
 1. DataServer, then wait until it is connected to SQL Server.
-2. ConnectServer.
+2. ChatServer (it retries on its own until the DataServer is up) and ConnectServer.
 3. The GameServers, in any order.
 
 Close the GameServers before the DataServer. If the DataServer freezes, restart all servers.

@@ -14,4 +14,5 @@ These libraries are included under their own licenses. Their copyright notices s
 | GLee | `src/Library/Glee` | The library: modified BSD. The GLeeGen generator in this folder: GPL 3 (`license.txt`, `Readme.txt`) |
 | MPIR | `src/Library/mpir` | LGPL 2.1 or later (`COPYING.LIB`) |
 | Visual Leak Detector | `src/Library/Vld` | LGPL 2.1 (`COPYING.txt`) |
+| Cinzel, Inter, JetBrains Mono fonts | `tools/SephirotCoreClientEditor/ui/fonts` | SIL Open Font License 1.1 |
 | FreeType | `src/ClientDLL/FreeType` | FreeType License or GPL 2 (`FTL.TXT`, `LICENSE.TXT`) |

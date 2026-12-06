@@ -6,6 +6,16 @@ When you contribute, add a line under **Unreleased** in the matching section: wh
 
 ## Unreleased
 
+### ChatServer (new)
+
+- **Friend chat rooms work.** New `src/ChatServer` (`IGC.ChatServer.exe`), written from scratch; the client protocol follows the OpenMU ChatServer (MIT License) as reference. It registers with the DataServer's ExDB port, creates rooms and tickets for the DataServer (A0/A1, answers A0/A2), and serves the messenger windows: ticket check, member list, join/leave notices, messages, keep-alive. Expired tickets, idle members and empty rooms are cleaned up.
+- All values in `ChatServer.ini`: ports, ExDB address, room and member limits, timeouts, XOR32/XOR3 keys, logging (`LogPackets` for troubleshooting). See [SERVERS.md](SERVERS.md).
+- `build.bat chatserver` (Release x64, static runtime).
+
+### Tools
+
+- **Sephirot Core Client Editor** (new, `tools/SephirotCoreClientEditor`, Tauri 2 + Rust). It edits the client's connection, window title and Discord settings (`ServerInfo.bmd`), `config.ini` and window mode, the cash shop on both the client and the server (with link checks and a new-item wizard), and any XML `.bmd`. Every save is backed up and can be restored. See its [README](tools/SephirotCoreClientEditor/README.md).
+
 ## 2026-12-06: first public import
 
 ### Build
@@ -51,7 +61,6 @@ When you contribute, add a line under **Unreleased** in the matching section: wh
 ### Known issues
 
 - Full screen mode crashes the client; use windowed mode.
-- No ChatServer: chat rooms and friend invites do not work.
 - Arca and BattleCore servers not set up or tested.
 - The chaos machine item list still uses the old 6-byte header; it may show wrong items, as the warehouse did.
 - No set options exist for the Imperial (Crusader) sets in `ItemSetOption.xml`.

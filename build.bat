@@ -1,7 +1,7 @@
 @echo off
 rem Builds the suite from this checkout, no fixed paths.
 rem   build.bat                  all four projects
-rem   build.bat gameserver clientdll ...   only the ones named (gameserver, connectserver, dataserver, clientdll)
+rem   build.bat gameserver clientdll ...   only the ones named (gameserver, connectserver, dataserver, chatserver, clientdll)
 rem Output: bin\ (servers, x64) and bin\client\IGC.dll (Win32). Requirements: see BUILD.md.
 setlocal EnableExtensions
 set "ROOT=%~dp0"
@@ -22,7 +22,7 @@ set "UCRT_ARG="
 if exist "%ProgramFiles(x86)%\Windows Kits\10\Include\" set UCRT_ARG="/p:UCRTContentRoot=%ProgramFiles(x86)%\Windows Kits\10\\"
 
 if "%~1"=="" (
-    set "TARGETS=gameserver connectserver dataserver clientdll"
+    set "TARGETS=gameserver connectserver dataserver chatserver clientdll"
 ) else (
     set "TARGETS=%*"
 )
@@ -43,8 +43,9 @@ rem Debug for the servers: their Release configurations combine /ZI with /GL and
 if /i "%~1"=="gameserver"    call :msbuild x64 "src\GameServer\GameServer.vcxproj" Debug x64 & exit /b
 if /i "%~1"=="connectserver" call :msbuild x64 "src\ConnectServer\ConnectServer.vcxproj" Debug x64 & exit /b
 if /i "%~1"=="dataserver"    call :msbuild x64 "src\DataServer\DataServer.vcxproj" Release x64 & exit /b
+if /i "%~1"=="chatserver"    call :msbuild x64 "src\ChatServer\ChatServer.vcxproj" Release x64 & exit /b
 if /i "%~1"=="clientdll"     call :msbuild x86 "src\ClientDLL\IGC_DLL.vcxproj" Release Win32 & exit /b
-echo Unknown target "%~1" (use gameserver, connectserver, dataserver or clientdll)
+echo Unknown target "%~1" (use gameserver, connectserver, dataserver, chatserver or clientdll)
 exit /b 1
 
 :msbuild

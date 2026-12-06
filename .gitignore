@@ -32,6 +32,10 @@ src/*/x64/
 *.log
 tools/ClientConfig/bin/
 tools/ClientConfig/obj/
+# Tauri tools: build output and generated schemas
+tools/*/src-tauri/target/
+tools/*/src-tauri/gen/
+tools/*/dist/
 __pycache__/
 
 # local backups
