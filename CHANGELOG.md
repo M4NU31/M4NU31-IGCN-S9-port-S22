@@ -54,6 +54,5 @@ When you contribute, add a line under **Unreleased** in the matching section: wh
 - No ChatServer: chat rooms and friend invites do not work.
 - Arca and BattleCore servers not set up or tested.
 - The chaos machine item list still uses the old 6-byte header; it may show wrong items, as the warehouse did.
-- The cash shop ranking panel still says "Goblin Point" (text inside the client UI).
 - No set options exist for the Imperial (Crusader) sets in `ItemSetOption.xml`.
 - Temporary debug log lines still in the GameServer: `[ShopDbg]` (cash shop packets) and `[MapJoinDebug]` (map-server auth).
