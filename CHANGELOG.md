@@ -2,9 +2,9 @@
 
 Changes to this repository compared with the original server suite and client DLL it was ported from. Newest first.
 
-When you contribute, add a line under **Unreleased** in the matching section: what was wrong (or what is new), the cause if known, and any setting it introduces.
+When you contribute, add a line under the newest dated heading in the matching section: what was wrong (or what is new), the cause if known, and any setting it introduces.
 
-## Unreleased
+## 2026-12-06
 
 ### ChatServer (new)
 
