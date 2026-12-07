@@ -26,6 +26,7 @@ When you contribute, add a line under the newest dated heading in the matching s
 - **Mastery errtels lost their set option on load** (Fighting Spirit, Passionate). The set option is kept when the errtels are loaded from the database.
 - **Jewel of Life stack looked gone after use.** Using a stack of Jewel of Life on an item left the stack invisible and untargetable until the Bundle button was used. The server takes one jewel per use (checked in the log: 50 -> 49), so the stack slot is now sent again after each use, and a `[JewelOfLife]` line logs the stack count before and after. Under test: if the stack still disappears, the log line shows what the server sent.
 - **Warehouse refused on the Market server and in Loren Market.** The Safety Guardian (warehouse NPC) on Event Square (map 79) and on the Market server did nothing and logged "Try open Warehouse in Market Server or lorenmarket map". The check was in code, with no setting for it and no reason recorded, so it is removed; the battle core and unity battle refusal stays. Under test: put items in and out of the warehouse on Event Square, then check them on Regular.
+
 ## 2026-12-06: first public import
 
 ### Build
@@ -61,6 +62,7 @@ When you contribute, add a line under the newest dated heading in the matching s
 - **Window title suffix.** Optional `<Main GameWindowSuffix="...">` in `ServerInfo.xml`. Absent = the client's default "- Powered by IGCN"; empty = the window name only.
 - **Discord Rich Presence.** Optional `<Discord Enabled AppID LargeImage LargeText MenuText ShowMap>` in `ServerInfo.xml`. It shows the character, level, master level, resets and map. Off when the node or the AppID is missing.
 - **3 and 4 inventory expansions.** The game only built the grids for 2 expansions and crashed at login with more. The DLL patches it to build 4 (it checks the original bytes first).
+
 ### Known issues
 
 - Full screen mode crashes the client; use windowed mode.
