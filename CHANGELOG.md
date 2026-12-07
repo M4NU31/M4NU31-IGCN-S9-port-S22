@@ -78,4 +78,3 @@ When you contribute, add a line under the newest dated heading in the matching s
 - Full screen mode crashes the client; use windowed mode.
 - Arca and BattleCore servers not set up or tested.
 - The chaos machine item list still uses the old 6-byte header; it may show wrong items, as the warehouse did.
-- No set options exist for the Imperial (Crusader) sets in `ItemSetOption.xml`.
