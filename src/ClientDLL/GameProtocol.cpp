@@ -759,6 +759,8 @@ bool GameProtocol::ProtocolCorePost(BYTE* lpMsg, BYTE btHead, int iSize, int iEn
 		return false;
 	}
 
+	gCustomMonster.RestoreGateFacing();
+
 	if (btHead == 0xAE)
 	{
 		void* lpHero = ((void* (__cdecl *)())0x0069BCF4)();

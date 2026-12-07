@@ -24,6 +24,72 @@ static DWORD g_dwMonsterRenderDone = 0x01133518;
 static int g_iSkillAttackType = -1;
 static int g_iMonsterRendered = 0;
 
+// Imperial Guardian gates 524..528 (Evil, Lion, Star and Rush gates and the statue): skills such as the Crusader's Sacred
+// Impact turn every hit target, which the original client never did to these gates. Each one keeps the angle it had
+// when first drawn (the server's view packet direction) and gets it back after every server packet and before every
+// draw. An entry whose slot no longer holds a gate at the same position is left alone and replaced.
+struct GATE_FACING
+{
+	BYTE* lpObject;
+	float X;
+	float Y;
+	float AngleZ;
+};
+
+static std::unordered_map<BYTE*, GATE_FACING> g_GateFacing;
+
+static bool IsGateType(const BYTE* lpCharacter)
+{
+	int iType = *(const short*)(lpCharacter + 0x14E);
+
+	return iType >= 524 && iType <= 528;
+}
+
+// position X / Y at object + 0x158 / 0x15C, angle Z at object + 0x16C
+static bool IsSameGate(const GATE_FACING& Facing, const BYTE* lpCharacter, const BYTE* lpObject)
+{
+	const float* lpPosition = reinterpret_cast<const float*>(lpObject + 0x158);
+
+	return IsGateType(lpCharacter) && Facing.lpObject == lpObject && Facing.X == lpPosition[0] && Facing.Y == lpPosition[1];
+}
+
+static void KeepGateFacing(BYTE* lpCharacter, BYTE* lpObject)
+{
+	if (IsGateType(lpCharacter) == false)
+	{
+		return;
+	}
+
+	float* lpAngleZ = reinterpret_cast<float*>(lpObject + 0x16C);
+	auto it = g_GateFacing.find(lpCharacter);
+
+	if (it == g_GateFacing.end() || IsSameGate(it->second, lpCharacter, lpObject) == false)
+	{
+		const float* lpPosition = reinterpret_cast<const float*>(lpObject + 0x158);
+
+		g_GateFacing[lpCharacter] = { lpObject, lpPosition[0], lpPosition[1], *lpAngleZ };
+		return;
+	}
+
+	*lpAngleZ = it->second.AngleZ;
+}
+
+// After the main has handled a server packet: put back the angle of every gate it turned, before the next draw
+void CCustomMonster::RestoreGateFacing()
+{
+	for (auto it = g_GateFacing.begin(); it != g_GateFacing.end(); )
+	{
+		if (IsSameGate(it->second, it->first, it->second.lpObject) == false)
+		{
+			it = g_GateFacing.erase(it);
+			continue;
+		}
+
+		*reinterpret_cast<float*>(it->second.lpObject + 0x16C) = it->second.AngleZ;
+		++it;
+	}
+}
+
 
 // dump 10E85B80: render flags of the main by name (Render Flags of CustomMonster.xdc)
 static const CUSTOMMONSTER_RENDER_FLAG g_RenderFlag[] =
@@ -853,6 +919,8 @@ int CCustomMonster::GetSkillAttackType(BYTE* lpCharacter)
 // restored after both callbacks, including their caught Lua errors.
 bool CCustomMonster::RenderMonster(BYTE* lpCharacter, BYTE* lpObject)
 {
+	KeepGateFacing(lpCharacter, lpObject);
+
 	int iType = *(short*)(lpCharacter + 0x14E);
 	CUSTOMMONSTER_INFO* lpInfo = this->GetInfo(iType);
 

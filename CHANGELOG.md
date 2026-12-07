@@ -16,6 +16,10 @@ When you contribute, add a line under the newest dated heading in the matching s
 - New `Common.ini` setting, `[CustomChaveMestra]` section: `CustomEventWindowMove = 1` makes the event window's Enter on Regular move the player to gate `CustomEventWindowMoveGateBC` (504, next to Archangel's Spirit on Event Square) instead of entering directly. Default 0 (direct entry).
 - **Crywolf monsters had no element.** Season 22 (Webzen Season 21-1) makes the whole Crywolf attack elemental, but only Balgass got the element of the week; the other attackers spawned without one. Every monster group now gets the element when the attack starts (READY state). The element changes every Thursday: a week set to `Element="-1"` in `CryWolf.xml` gets a random element (the same one for the whole week, on every server), a value from 1 to 5 fixes it (1 Fire, 2 Water, 3 Earth, 4 Wind, 5 Darkness). The Siege log shows "[ Crywolf ] Monster element of the week: N".
 
+### Client DLL (IGC.dll)
+
+- **Imperial Guardian (Varka) gates turned when hit by some skills.** Skills such as the Crusader's Sacred Impact and Sacred Impact of Gale make the game turn every target they hit, and it turned the gates and the statue too (the original client kept them still), so a gate kept facing the wrong way. The DLL now keeps each gate (and the statue) at the angle it had when it appeared: it puts the angle back after every server packet the game handles, before the next frame is drawn, and again before the gate is drawn (`CustomMonster.cpp`, `GameProtocol.cpp`). It needs `Data\Local\CustomMonster.xdc`, like the other custom-monster hooks.
+
 ## 2026-12-06
 
 ### ChatServer (new)

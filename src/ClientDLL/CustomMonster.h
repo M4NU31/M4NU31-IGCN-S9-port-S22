@@ -114,6 +114,7 @@ public:
 	void SetCharacterType(BYTE* lpCharacter, int iType);	// sub_10D2ACB0
 	int GetSkillAttackType(BYTE* lpCharacter);	// sub_10D2C010
 	bool RenderMonster(BYTE* lpCharacter, BYTE* lpObject);	// sub_10D2C1A0
+	void RestoreGateFacing();								// Imperial Guardian gates keep their spawn angle
 	void Init();		// dump 10D2B430
 	bool Load();		// dump 10D2B460
 	void SetEnable(bool bEnable);	// dump 10D2A710 (VM, by emulation): C3 FA:AA LuaCustomMapEnable
