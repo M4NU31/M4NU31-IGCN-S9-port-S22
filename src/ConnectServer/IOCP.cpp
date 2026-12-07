@@ -608,6 +608,15 @@ bool CIOCP::IoSendSecond(_PER_SOCKET_CONTEXT * lpPerSocketContext)
 	aIndex = lpPerSocketContext->nIndex;
 	lpIoCtxt = &lpPerSocketContext->IOContext[1];
 
+	// the client may have gone while this send was queued: its socket is closed and its slot may be free or reused
+	if (g_UserMng.GetUser(aIndex)->Connected == false || g_UserMng.GetUser(aIndex)->socket != lpPerSocketContext->m_socket)
+	{
+		lpIoCtxt->nSecondOfs = 0;
+		lpIoCtxt->nWaitIO = 0;
+		LeaveCriticalSection(&this->criti);
+		return false;
+	}
+
 	if ( lpIoCtxt->nWaitIO > 0 )
 	{
 		LeaveCriticalSection(&this->criti);
@@ -638,7 +647,13 @@ bool CIOCP::IoSendSecond(_PER_SOCKET_CONTEXT * lpPerSocketContext)
 		if ( WSAGetLastError() != WSA_IO_PENDING )
 		{
 			// the dump logs a fixed number (679) where 9.5 logged the index
-			g_Log.Add("WSASend(%d) failed with error %d %s ", 679, WSAGetLastError(), g_UserMng.GetUser(aIndex)->IP);
+			int iError = WSAGetLastError();
+
+			// the peer closed the connection (the launcher checks the port every 30 s and closes at once): not an error
+			if (iError != WSAECONNABORTED && iError != WSAECONNRESET)
+			{
+				g_Log.Add("WSASend(%d) failed with error %d %s ", 679, iError, g_UserMng.GetUser(aIndex)->IP);
+			}
 			this->CloseClient(aIndex);
 			LeaveCriticalSection(&this->criti);
 			return false;
@@ -668,6 +683,15 @@ bool CIOCP::IoMoreSend(_PER_SOCKET_CONTEXT * lpPerSocketContext)
 	aIndex = lpPerSocketContext->nIndex;
 	lpIoCtxt = &lpPerSocketContext->IOContext[1];
 
+	// the client may have gone while this send was queued: its socket is closed and its slot may be free or reused
+	if (g_UserMng.GetUser(aIndex)->Connected == false || g_UserMng.GetUser(aIndex)->socket != lpPerSocketContext->m_socket)
+	{
+		lpIoCtxt->nSecondOfs = 0;
+		lpIoCtxt->nWaitIO = 0;
+		LeaveCriticalSection(&this->criti);
+		return false;
+	}
+
 	if ( (lpIoCtxt->nTotalBytes - lpIoCtxt->nSentBytes) < 0 )
 	{
 		LeaveCriticalSection(&this->criti);
@@ -683,7 +707,13 @@ bool CIOCP::IoMoreSend(_PER_SOCKET_CONTEXT * lpPerSocketContext)
 		if ( WSAGetLastError() != WSA_IO_PENDING )
 		{
 			// the dump logs a fixed number (718) where 9.5 logged the index
-			g_Log.Add("WSASend(%d) failed with error %d %s ", 718, WSAGetLastError(), g_UserMng.GetUser(aIndex)->IP);
+			int iError = WSAGetLastError();
+
+			// the peer closed the connection (the launcher checks the port every 30 s and closes at once): not an error
+			if (iError != WSAECONNABORTED && iError != WSAECONNRESET)
+			{
+				g_Log.Add("WSASend(%d) failed with error %d %s ", 718, iError, g_UserMng.GetUser(aIndex)->IP);
+			}
 			this->CloseClient(aIndex);
 			LeaveCriticalSection(&this->criti);
 			return false;

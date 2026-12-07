@@ -119,9 +119,10 @@ void SCSendServerList(int aIndex)
 
 	memcpy(&cBUFF[sizeof(PMSG_SERVERSLIST_COUNT)], List, Count * sizeof(SERVERLIST_ENTRY));
 
-	IOCP.DataSend(aIndex, cBUFF, PacketSize);
-
-	g_Log.Add("[SendServerList] Send ServerList [Count: %d] ", Count);
+	if (IOCP.DataSend(aIndex, cBUFF, PacketSize) == true)
+	{
+		g_Log.Add("[SendServerList] Send ServerList [Count: %d] ", Count);
+	}
 }
 
 // S22: dump 14008E530. Unknown server code -> the client is disconnected.
