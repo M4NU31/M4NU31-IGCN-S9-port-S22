@@ -1123,12 +1123,6 @@ void GameProtocol::ProtocolCore(BYTE protoNum, unsigned char * aRecv, int aLen, 
 		case C2S_CASHSHOP: // same head (0xD2)
 			{
 				PMSG_DEFAULT2 * lpDef = (PMSG_DEFAULT2 *)aRecv;
-				if (lpDef->subcode == 0x03 || lpDef->subcode == 0x04)	// TEMP ShopDbg
-				{	// TEMP ShopDbg
-					char szHex[3 * 128 + 1] = { 0 };	// TEMP ShopDbg
-					for (int i = 0; i < aLen && i < 128; i++) sprintf(&szHex[i * 3], "%02X ", aRecv[i]);	// TEMP ShopDbg
-					g_Log.Add("[ShopDbg] D2:%02X len=%d %s", lpDef->subcode, aLen, szHex);	// TEMP ShopDbg
-				}	// TEMP ShopDbg
 
 				switch ( lpDef->subcode )
 				{
@@ -6411,13 +6405,6 @@ void GameProtocol::CGTalkRequestRecv(PMSG_TALKREQUEST * lpMsg, int aIndex)
 		if (gObj[aIndex].m_PlayerData->m_JoinUnityBattle == true || g_ConfigRead.server.GetServerType() == SERVER_BATTLECORE)
 		{
 			this->GCServerMsgStringSend(Lang.GetText(gObj[aIndex].m_iLangID,619), aIndex, 1);
-			return;
-		}
-
-		if (g_ConfigRead.server.GetServerType() == SERVER_MARKET || gObj[aIndex].MapNumber == MAP_INDEX_LORENMARKET)
-		{
-			g_Log.Add("[Error][%s][%s] Try open Warehouse in Market Server or lorenmarket map.",
-				lpObj->AccountID, lpObj->Name);
 			return;
 		}
 
@@ -15598,6 +15585,7 @@ void GameProtocol::CGUseItemRecv(PMSG_USEITEM* lpMsg, int aIndex)
 		{
 			if (gObjItemRandomOption3Up(&gObj[aIndex], lpMsg->inventoryPos, lpMsg->invenrotyTarget) == TRUE)
 			{
+				int iLifeStackBefore = (int)citem->m_Durability;
 				// a stacked jewel (durability = count) loses one, it used to delete the whole stack
 				if (IsOverlapItem(citem->m_Type) <= 0 || gObjSearchItemMinus(&gObj[aIndex], pos, 1) == FALSE)
 				{
@@ -15605,6 +15593,12 @@ void GameProtocol::CGUseItemRecv(PMSG_USEITEM* lpMsg, int aIndex)
 					gObj[aIndex].pInventory[pos].Clear();
 					GCInventoryItemDeleteSend(aIndex, pos, 1);
 				}
+				else
+				{
+					GCInventoryItemOneSend(aIndex, pos);
+				}
+
+				g_Log.Add("[JewelOfLife] [%s][%s] stack before:%d after:%d pos:%d target:%d", gObj[aIndex].AccountID, gObj[aIndex].Name, iLifeStackBefore, (int)gObj[aIndex].pInventory[pos].m_Durability, pos, lpMsg->invenrotyTarget);
 
 				GCInventoryItemOneSend(aIndex, lpMsg->invenrotyTarget);
 			}

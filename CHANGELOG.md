@@ -11,6 +11,21 @@ When you contribute, add a line under **Unreleased** in the matching section: wh
 - **Friend chat rooms work.** New `src/ChatServer` (`IGC.ChatServer.exe`), written from scratch; the client protocol follows the OpenMU ChatServer (MIT License) as reference. It registers with the DataServer's ExDB port, creates rooms and tickets for the DataServer (A0/A1, answers A0/A2), and serves the messenger windows: ticket check, member list, join/leave notices, messages, keep-alive. Expired tickets, idle members and empty rooms are cleaned up.
 - All values in `ChatServer.ini`: ports, ExDB address, room and member limits, timeouts, XOR32/XOR3 keys, logging (`LogPackets` for troubleshooting). See [SERVERS.md](SERVERS.md).
 - `build.bat chatserver` (Release x64, static runtime).
+- **The ChatServer has a window like the other servers**: title with the ports, menu, state band (Active when the ExDB link is up), colored log and status bar (users, rooms, members, ExDB). It no longer runs in a console. The log file is unchanged.
+- **Default ports are 57906 (ExDB) and 57980 (ChatServer)** in the code defaults of the DataServer, GameServer and ChatServer and in `ChatServer.ini`, the same values as [SERVERS.md](SERVERS.md). The defaults were 55906/55980 (GameServer, ChatServer) and 56906/56980 (DataServer), so the servers did not reach each other on a fresh install. The 57xxx ports sit in the Windows dynamic range: if another program takes one, see the port clash note in SERVERS.md.
+
+### ConnectServer
+
+- **"WSASend failed with error 10038" and "CloseClient connect error" after a client leaves.** A queued send of the server list ran on the socket of a client that had already disconnected (its slot was freed). Sends now check that the slot is still connected with the same socket before they run; the slot could otherwise be reused by another client.
+
+- **Send errors from the launcher status check.** The launcher checks the ConnectServer port every 30 s and closes at once. The ConnectServer sent its welcome and server list to that closed connection and logged "WSASend(679) failed with error 10053" each time. A connection closed by the peer (10053, 10054) is now a normal disconnect, and "Send ServerList" is logged only when the list was queued.
+
+### GameServer
+
+- **Errtel of Anger and other errtel lists did not load** ("Errtel List does not exist. (DB:5)"). The DataServer answers the errtel load with a 16-byte header; the GameServer read it as 13 bytes and dropped the answer. The struct is 16 bytes now (checked by a `static_assert`).
+- **Mastery errtels lost their set option on load** (Fighting Spirit, Passionate). The set option is kept when the errtels are loaded from the database.
+- **Jewel of Life stack looked gone after use.** Using a stack of Jewel of Life on an item left the stack invisible and untargetable until the Bundle button was used. The server takes one jewel per use (checked in the log: 50 -> 49), so the stack slot is now sent again after each use, and a `[JewelOfLife]` line logs the stack count before and after. Under test: if the stack still disappears, the log line shows what the server sent.
+- **Warehouse refused on the Market server and in Loren Market.** The Safety Guardian (warehouse NPC) on Event Square (map 79) and on the Market server did nothing and logged "Try open Warehouse in Market Server or lorenmarket map". The check was in code, with no setting for it and no reason recorded, so it is removed; the battle core and unity battle refusal stays. Under test: put items in and out of the warehouse on Event Square, then check them on Regular.
 
 ### Tools
 
@@ -64,4 +79,3 @@ When you contribute, add a line under **Unreleased** in the matching section: wh
 - Arca and BattleCore servers not set up or tested.
 - The chaos machine item list still uses the old 6-byte header; it may show wrong items, as the warehouse did.
 - No set options exist for the Imperial (Crusader) sets in `ItemSetOption.xml`.
-- Temporary debug log lines still in the GameServer: `[ShopDbg]` (cash shop packets) and `[MapJoinDebug]` (map-server auth).
