@@ -66,6 +66,9 @@ void SERVER_CONFIG::SetEventTable()
 {
 	memset(this->bEventTable, 0, sizeof(this->bEventTable));	// SERVER_INSTANCE runs its own systems only
 
+	// Imperial Guardian runs on the instance server: its Enter request and its event loop are gated by this flag
+	this->bEventTable[SERVER_INSTANCE][EV_TABLE_IF] = true;
+
 	this->bEventTable[SERVER_NORMAL][EV_TABLE_BC] = true;
 	this->bEventTable[SERVER_NORMAL][EV_TABLE_DS] = true;
 	this->bEventTable[SERVER_NORMAL][EV_TABLE_CC] = true;
