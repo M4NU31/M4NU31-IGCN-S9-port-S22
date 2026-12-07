@@ -1,7 +1,7 @@
 # Whitelist: only sources, tools and repo docs. Clients, server data, database and builds stay local.
 /*
 !/src/
-!/tools/
+/tools/
 !/build.bat
 !/build-*.bat
 !/*.md
