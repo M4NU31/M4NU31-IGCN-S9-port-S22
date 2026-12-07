@@ -27,6 +27,8 @@ Details and troubleshooting in [BUILD.md](BUILD.md).
 
 A full server is the DataServer, the ConnectServer, the ChatServer and four GameServers (Regular, Siege, Market, Instance), all built from this repository. Siege, Market and Instance are the same `IGC.GameServer.exe` with a different `GameServer.ini`. See [SERVERS.md](SERVERS.md).
 
+Which IP goes where, for players on other machines: [SERVERS.md, IP addresses](SERVERS.md#ip-addresses).
+
 ## Changes
 
 Everything fixed or added compared with the original suite is in [CHANGELOG.md](CHANGELOG.md).

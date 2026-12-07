@@ -58,6 +58,32 @@ Three files must agree on the server codes, IPs and ports:
    - the map routing lines, for example `<Server Code="0" MoveAble="0" MapNumber="79" DestServerCode="12"/>` sends players entering map 79 from Regular to Market.
 3. **ConnectServer `ServerList.xml`**: one `<Server Code Name IP Port Visible>` line per GameServer. Regular is `Visible="1"`; Siege, Market and Instance are usually `Visible="0"` (players reach them through map moves, not the server list).
 
+## IP addresses
+
+Every address is `127.0.0.1` when the servers and the game run on one PC. When players connect from other machines, only the addresses **sent to the client** change; the links between the servers stay `127.0.0.1` as long as all servers run on the same machine.
+
+**Change to the server's LAN or public IP** (the client connects to these):
+
+| File | Setting |
+|---|---|
+| `IGCData\MapServerInfo.xml` | `IP` of every `<Server Code=... IP=... Port=...>` line (Regular, Market, Arca, Siege, Instance, BattleCore) |
+| ConnectServer `ServerList.xml` | `IP` of every `<Server Code=... IP=...>` line |
+| DataServer `config.ini` | `ChatServerIP` |
+| Game client | the ConnectServer IP (port 44406) in `Data\Local\ServerInfo.bmd`, set with the Sephirot Core Client Editor (Connection & Identity) |
+
+**Leave at `127.0.0.1`** while every server runs on the same machine (these are server-to-server):
+
+| File | Setting |
+|---|---|
+| Each `GameServer.ini` | `JoinServerIP`, `DataServerIP`, `ExDBIP`, `ConnectServerIP` |
+| `ChatServer.ini` | `IP` in `[ExDB]` (the DataServer) |
+| DataServer `AllowedIPList.xml` | IPs allowed to connect to the DataServer |
+| DataServer `config.ini` | `SQLServerName` is the SQL Server host (`localhost`, or for example `.\SQLEXPRESS`) |
+
+`ListenIP = 0.0.0.0` in `ChatServer.ini` means "every network card": leave it. If a GameServer or the ChatServer runs on another machine, point its server-to-server settings at the DataServer/ConnectServer machine and add its IP to `AllowedIPList.xml`.
+
+Open these TCP ports in the firewall for players: 44406 (ConnectServer), 57900, 57912, 57914, 57915 (GameServers) and 57980 (ChatServer). Restart the servers after changing any address.
+
 ## ChatServer
 
 The ChatServer connects to the DataServer's ExDB port and registers there; clients then connect to it directly with a ticket. Its settings are in `ChatServer.ini` (a commented template is copied to `bin\` by the build). Three values must agree:
