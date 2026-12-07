@@ -1,0 +1,4 @@
+// ChatServer resources: the ConnectServer icon in yellow (ChatServer.ico).
+#include "resource.h"
+
+IDI_CHATSERVER	ICON	"ChatServer.ico"

@@ -41,9 +41,9 @@ public:
 	bool UseExDataServer;				// +0x00B UseExDataServer (1)
 	WORD JoinServerPort;				// +0x00C JoinServerPort (56970)
 	WORD DataServerPort;				// +0x00E DataServerPort (56960)
-	WORD ExDataServerPort;				// +0x010 ExDataServerPort (56906)
+	WORD ExDataServerPort;				// +0x010 ExDataServerPort (57906)
 	std::string ChatServerIP;			// +0x018 ChatServerIP ("127.0.0.1")
-	WORD ChatServerPort;				// +0x038 ChatServerPort (56980)
+	WORD ChatServerPort;				// +0x038 ChatServerPort (57980)
 	std::string MapServerInfoPath;		// +0x040 MapServerInfoPath ("..\Data\MapServerInfo.xml")
 
 	// [SQL]

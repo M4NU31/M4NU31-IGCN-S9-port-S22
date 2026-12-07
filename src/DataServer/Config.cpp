@@ -67,8 +67,8 @@ CConfig::CConfig()
 	this->UseExDataServer = true;
 	this->JoinServerPort = 56970;
 	this->DataServerPort = 56960;
-	this->ExDataServerPort = 56906;
-	this->ChatServerPort = 56980;
+	this->ExDataServerPort = 57906;
+	this->ChatServerPort = 57980;
 	this->DisplayAllQueries = false;
 	this->PasswordEncryptType = PWENC_NONE;
 	this->AccountVerifyEnable = false;
@@ -145,9 +145,9 @@ void CConfig::ReadCommon()
 	this->UseExDataServer = ConfigReadBool("Common", "UseExDataServer", true);
 	this->JoinServerPort = ConfigReadInt("Common", "JoinServerPort", 56970);
 	this->DataServerPort = ConfigReadInt("Common", "DataServerPort", 56960);
-	this->ExDataServerPort = ConfigReadInt("Common", "ExDataServerPort", 56906);
+	this->ExDataServerPort = ConfigReadInt("Common", "ExDataServerPort", 57906);
 	this->ChatServerIP = ConfigReadString("Common", "ChatServerIP", "127.0.0.1");
-	this->ChatServerPort = ConfigReadInt("Common", "ChatServerPort", 56980);
+	this->ChatServerPort = ConfigReadInt("Common", "ChatServerPort", 57980);
 	this->MapServerInfoPath = ConfigReadString("Common", "MapServerInfoPath", "..\\Data\\MapServerInfo.xml");
 }
 

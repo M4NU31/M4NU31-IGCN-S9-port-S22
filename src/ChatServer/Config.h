@@ -7,7 +7,7 @@ struct ChatConfig
 {
 	// [ChatServer]
 	std::string ListenIP = "0.0.0.0";
-	int ListenPort = 55980;
+	int ListenPort = 57980;
 	int MaxConnections = 1000;
 	int MaxRooms = 1000;
 	int MaxRoomMembers = 10;
@@ -17,7 +17,7 @@ struct ChatConfig
 
 	// [ExDB]
 	std::string ExDBIP = "127.0.0.1";
-	int ExDBPort = 55906;
+	int ExDBPort = 57906;
 	int ExDBReconnectSeconds = 10;
 	std::string ServerName = "ChatServer";
 

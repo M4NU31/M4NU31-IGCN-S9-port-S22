@@ -1,6 +1,6 @@
 @echo off
 rem Builds the suite from this checkout, no fixed paths.
-rem   build.bat                  all four projects
+rem   build.bat                  all five projects
 rem   build.bat gameserver clientdll ...   only the ones named (gameserver, connectserver, dataserver, chatserver, clientdll)
 rem Output: bin\ (servers, x64) and bin\client\IGC.dll (Win32). Requirements: see BUILD.md.
 setlocal EnableExtensions

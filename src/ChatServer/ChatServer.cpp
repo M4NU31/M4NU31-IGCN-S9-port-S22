@@ -17,11 +17,13 @@
 
 #include "Config.h"
 #include "Log.h"
+#include "ChatWindow.h"
 
 #include <winsock2.h>
 #include <ws2tcpip.h>
 #include <windows.h>
 
+#include <atomic>
 #include <cstdint>
 #include <cstdlib>
 #include <cstring>
@@ -29,6 +31,7 @@
 #include <memory>
 #include <random>
 #include <string>
+#include <thread>
 #include <vector>
 
 namespace
@@ -37,7 +40,7 @@ namespace
 	const size_t MAX_OUTPUT_BUFFER = 256 * 1024;
 	const int NAME_SIZE = 10;
 
-	volatile bool g_bRunning = true;
+	std::atomic<bool> g_bRunning{ true };
 	std::mt19937 g_Random(std::random_device{}());
 
 	// ---------------------------------------------------------------------------------------------------
@@ -340,7 +343,7 @@ namespace
 	{
 		if (g_ExDBState != ExDBState::Connected)
 		{
-			Log("[ExDB] not connected, answer dropped");
+			LogC(RGB(0xFF, 0xA5, 0x00), "[ExDB] not connected, answer dropped");
 			return;
 		}
 
@@ -491,7 +494,7 @@ namespace
 	{
 		if (g_ExDBState == ExDBState::Connected)
 		{
-			Log("[ExDB] connection lost, retrying in %d s", g_Config.ExDBReconnectSeconds);
+			LogC(RGB(0xFF, 0xA5, 0x00), "[ExDB] connection lost, retrying in %d s", g_Config.ExDBReconnectSeconds);
 		}
 
 		g_ExDB.Close();
@@ -534,7 +537,7 @@ namespace
 		}
 
 		g_ExDBState = ExDBState::Connected;
-		Log("[ExDB] connected to %s:%d", g_Config.ExDBIP.c_str(), g_Config.ExDBPort);
+		LogC(RGB(0x90, 0xEE, 0x90), "[ExDB] connected to %s:%d", g_Config.ExDBIP.c_str(), g_Config.ExDBPort);
 		ExDBRegister();
 	}
 
@@ -842,6 +845,20 @@ namespace
 	// ---------------------------------------------------------------------------------------------------
 	// main loop
 
+	// status bar and state band of the window
+	void PublishStatus()
+	{
+		int iMembers = 0;
+		for (auto& entry : g_Rooms)
+		{
+			iMembers += (int)entry.second.Members.size();
+		}
+
+		const char* szExDB = g_ExDBState == ExDBState::Connected ? "Connected"
+			: g_ExDBState == ExDBState::Connecting ? "Connecting" : "Disconnected";
+		ChatWindowSetStatus((int)g_Clients.size(), (int)g_Rooms.size(), iMembers, szExDB, g_ExDBState == ExDBState::Connected);
+	}
+
 	bool StartListening()
 	{
 		g_ListenSocket = socket(AF_INET, SOCK_STREAM, IPPROTO_TCP);
@@ -858,14 +875,14 @@ namespace
 
 		if (bind(g_ListenSocket, (sockaddr*)&addr, sizeof(addr)) == SOCKET_ERROR || listen(g_ListenSocket, SOMAXCONN) == SOCKET_ERROR)
 		{
-			Log("[ChatServer] cannot listen on %s:%d (error %d): port in use, or another ChatServer is running",
+			LogC(RGB(0xFF, 0x00, 0x00), "[ChatServer] cannot listen on %s:%d (error %d): port in use, or another ChatServer is running",
 				g_Config.ListenIP.c_str(), g_Config.ListenPort, WSAGetLastError());
 			return false;
 		}
 
 		u_long ulNonBlocking = 1;
 		ioctlsocket(g_ListenSocket, FIONBIO, &ulNonBlocking);
-		Log("[ChatServer] listening on %s:%d", g_Config.ListenIP.c_str(), g_Config.ListenPort);
+		LogC(RGB(0x90, 0xEE, 0x90), "[ChatServer] listening on %s:%d", g_Config.ListenIP.c_str(), g_Config.ListenPort);
 		return true;
 	}
 
@@ -910,7 +927,7 @@ namespace
 
 			if (iReady == SOCKET_ERROR)
 			{
-				Log("[ChatServer] WSAPoll error %d", WSAGetLastError());
+				LogC(RGB(0xFF, 0x00, 0x00), "[ChatServer] WSAPoll error %d", WSAGetLastError());
 				Sleep(100);
 				continue;
 			}
@@ -1007,26 +1024,14 @@ namespace
 			{
 				ullLastTimers = ullNow;
 				CheckTimeouts();
+				PublishStatus();
 			}
 		}
 	}
-
-	BOOL WINAPI ConsoleHandler(DWORD dwType)
-	{
-		if (dwType == CTRL_C_EVENT || dwType == CTRL_BREAK_EVENT || dwType == CTRL_CLOSE_EVENT)
-		{
-			g_bRunning = false;
-			Sleep(1000);
-			return TRUE;
-		}
-		return FALSE;
-	}
 }
 
-int main()
+int APIENTRY WinMain(HINSTANCE hInstance, HINSTANCE, LPSTR, int)
 {
-	SetConsoleTitleA("ChatServer");
-
 	char szExe[MAX_PATH] = {};
 	GetModuleFileNameA(NULL, szExe, MAX_PATH);
 	std::string strIni(szExe);
@@ -1035,7 +1040,17 @@ int main()
 	bool bConfigFound = LoadConfig(strIni);
 	LogInit(g_Config.LogToFile);
 
-	Log("[ChatServer] starting");
+	char szTitle[256];
+	_snprintf_s(szTitle, sizeof(szTitle), _TRUNCATE, "[%s] IGC.ChatServer [Listen: %d] [ExDB: %s:%d]",
+		CHATSERVER_VERSION, g_Config.ListenPort, g_Config.ExDBIP.c_str(), g_Config.ExDBPort);
+
+	if (!ChatWindowCreate(hInstance, szTitle))
+	{
+		MessageBoxA(NULL, "The ChatServer window cannot be created.", "ChatServer", MB_OK | MB_ICONERROR);
+		return 1;
+	}
+
+	LogC(RGB(0x90, 0xEE, 0x90), "[ChatServer] starting");
 	if (!bConfigFound)
 	{
 		Log("[ChatServer] %s not found, using the defaults", strIni.c_str());
@@ -1046,21 +1061,25 @@ int main()
 	WSADATA wsa;
 	if (WSAStartup(MAKEWORD(2, 2), &wsa) != 0)
 	{
-		Log("[ChatServer] WSAStartup failed");
+		LogC(RGB(0xFF, 0x00, 0x00), "[ChatServer] WSAStartup failed");
+		MessageBoxA(NULL, "ChatServer: WSAStartup failed.", "ChatServer", MB_OK | MB_ICONERROR);
 		return 1;
 	}
 
-	SetConsoleCtrlHandler(ConsoleHandler, TRUE);
-
 	if (!StartListening())
 	{
-		Log("[ChatServer] stopped. Press Enter to close.");
-		getchar();
+		MessageBoxA(NULL, "ChatServer cannot listen on ListenPort. The port is in use, or another ChatServer is running. See the log.",
+			"ChatServer", MB_OK | MB_ICONERROR);
 		WSACleanup();
 		return 1;
 	}
 
-	RunLoop();
+	// the network runs on its own thread; the window and its messages stay on this one
+	std::thread network(RunLoop);
+	int iResult = ChatWindowRun();
+
+	g_bRunning = false;
+	network.join();
 
 	Log("[ChatServer] shutting down");
 	std::vector<int> vIds;
@@ -1069,5 +1088,5 @@ int main()
 	g_ExDB.Close();
 	closesocket(g_ListenSocket);
 	WSACleanup();
-	return 0;
+	return iResult;
 }

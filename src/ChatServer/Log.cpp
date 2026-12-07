@@ -1,4 +1,5 @@
 #include "Log.h"
+#include "ChatWindow.h"
 
 #include <windows.h>
 #include <cstdarg>
@@ -7,6 +8,9 @@
 
 static bool g_bLogToFile = false;
 static std::string g_strLogFolder;
+
+// WhiteSmoke, the default line color of the DataServer log view
+static const COLORREF DEFAULT_COLOR = RGB(0xF5, 0xF5, 0xF5);
 
 void LogInit(bool bToFile)
 {
@@ -23,15 +27,14 @@ void LogInit(bool bToFile)
 	}
 }
 
-static void Write(const char* szText)
+static void Write(COLORREF Color, const char* szText)
 {
 	SYSTEMTIME st;
 	GetLocalTime(&st);
 
 	char szLine[2200];
-	_snprintf_s(szLine, sizeof(szLine), _TRUNCATE, "[%02d:%02d:%02d] %s\n", st.wHour, st.wMinute, st.wSecond, szText);
-	fputs(szLine, stdout);
-	fflush(stdout);
+	_snprintf_s(szLine, sizeof(szLine), _TRUNCATE, "[%02d:%02d:%02d] %s", st.wHour, st.wMinute, st.wSecond, szText);
+	ChatWindowAddLine(Color, szLine);
 
 	if (g_bLogToFile)
 	{
@@ -42,19 +45,33 @@ static void Write(const char* szText)
 		if (fopen_s(&fp, szPath, "a") == 0 && fp != NULL)
 		{
 			fputs(szLine, fp);
+			fputs("\n", fp);
 			fclose(fp);
 		}
 	}
 }
 
-void Log(const char* szFormat, ...)
+static void VWrite(COLORREF Color, const char* szFormat, va_list args)
 {
 	char szText[2048];
+	_vsnprintf_s(szText, sizeof(szText), _TRUNCATE, szFormat, args);
+	Write(Color, szText);
+}
+
+void Log(const char* szFormat, ...)
+{
 	va_list args;
 	va_start(args, szFormat);
-	_vsnprintf_s(szText, sizeof(szText), _TRUNCATE, szFormat, args);
+	VWrite(DEFAULT_COLOR, szFormat, args);
 	va_end(args);
-	Write(szText);
+}
+
+void LogC(COLORREF Color, const char* szFormat, ...)
+{
+	va_list args;
+	va_start(args, szFormat);
+	VWrite(Color, szFormat, args);
+	va_end(args);
 }
 
 void LogHex(const char* szLabel, const unsigned char* lpData, int iSize)
@@ -73,5 +90,5 @@ void LogHex(const char* szLabel, const unsigned char* lpData, int iSize)
 		strText += " ...";
 	}
 
-	Write(strText.c_str());
+	Write(DEFAULT_COLOR, strText.c_str());
 }

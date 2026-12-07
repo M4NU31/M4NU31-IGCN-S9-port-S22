@@ -73,8 +73,9 @@ The ChatServer connects to the DataServer's ExDB port and registers there; clien
 ## Start order
 
 1. DataServer, then wait until it is connected to SQL Server.
-2. ChatServer (it retries on its own until the DataServer is up) and ConnectServer.
-3. The GameServers, in any order.
+2. ConnectServer.
+3. ChatServer (it retries on its own until the DataServer is up).
+4. The GameServers, in any order.
 
 Close the GameServers before the DataServer. If the DataServer freezes, restart all servers.
 

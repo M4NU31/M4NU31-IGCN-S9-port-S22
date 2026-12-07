@@ -218,7 +218,7 @@ void SERVER_CONFIG::ReadServerInfo(bool bObjInit)
 
 	this->iJoinServerPort = ReadServerInfo.ReadInt("GameServerInfo", "JoinServerPort", 55970);
 	this->iDataServerPort = ReadServerInfo.ReadInt("GameServerInfo", "DataServerPort", 55960);
-	this->iExDBPort = ReadServerInfo.ReadInt("GameServerInfo", "ExDBPort", 55906);
+	this->iExDBPort = ReadServerInfo.ReadInt("GameServerInfo", "ExDBPort", 57906);
 	this->iGameServerPort = ReadServerInfo.ReadInt("GameServerInfo", "GameServerPort", 55901);
 	this->iConnectServerPort = ReadServerInfo.ReadInt("GameServerInfo", "ConnectServerPort", 55557);
 
