@@ -5207,7 +5207,7 @@ void DGReqEventRemainTime(SDHP_EVENT_REMAIN_TIME_QUERY * lpMsg)
 			if (g_BloodCastle.GetCurrentState(iLevel) == 1 && g_BloodCastle.CheckCanEnter(iLevel) == true)
 			{
 				pMsg.wRemainTime = 0;
-				pMsg.btExtra = g_BloodCastle.GetCurEnteredUser(iLevel);	// dump 1403EAD39: the entered users (1402F59F0)
+				pMsg.btExtra = MAX_BLOOD_CASTLE_SUB_BRIDGE - g_BloodCastle.GetCurEnteredUser(iLevel);	// the client reads the free places: 0 disables Enter ("members exceeding the limit")
 
 				if (g_ConfigRead.data.common.CustomEventWindowMove == true)	// dump 1403EAD3E (14135D487)
 				{

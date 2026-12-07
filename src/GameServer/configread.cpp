@@ -104,9 +104,9 @@ void SERVER_CONFIG::SetEventTable()
 	this->bEventTable[SERVER_CASTLE][EV_TABLE_DSF] = false;
 	this->bEventTable[SERVER_CASTLE][EV_TABLE_LMS] = false;
 
-	this->bEventTable[SERVER_MARKET][EV_TABLE_BC] = false;
+	this->bEventTable[SERVER_MARKET][EV_TABLE_BC] = true;
 	this->bEventTable[SERVER_MARKET][EV_TABLE_DS] = false;
-	this->bEventTable[SERVER_MARKET][EV_TABLE_CC] = false;
+	this->bEventTable[SERVER_MARKET][EV_TABLE_CC] = true;
 	this->bEventTable[SERVER_MARKET][EV_TABLE_IT] = true;
 	this->bEventTable[SERVER_MARKET][EV_TABLE_CS] = false;
 	this->bEventTable[SERVER_MARKET][EV_TABLE_DEEP] = false;

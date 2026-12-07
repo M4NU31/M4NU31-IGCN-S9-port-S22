@@ -4,6 +4,15 @@ Changes to this repository compared with the original server suite and client DL
 
 When you contribute, add a line under the newest dated heading in the matching section: what was wrong (or what is new), the cause if known, and any setting it introduces.
 
+## 2026-12-07
+
+### GameServer
+
+- **Blood Castle and Chaos Castle could not be entered.** The event window (Ctrl+T) on Regular sends the entry to the Market server through the DataServer, but the Market event table had Blood Castle and Chaos Castle switched off, so Market always answered "The time to enter Blood Castle has passed". Both are enabled on Market now (`SetEventTable`, `configread.cpp`). The castles run on Market, the server of Event Square (map 79): start them there with `/bcstart` or `/ccstart`.
+- **Blood Castle had no monsters on Market.** Market refused to add monsters to the Blood Castle maps because they are not listed for it in `MapServerInfo.xml` ("Angel King - gObjAdd() failed (no space to add monster)"). The Blood Castle maps are now exempt from that check on Market, like Chaos Castle, Illusion Temple and the Final maps already were.
+- **Enter button of the event window disabled for Blood Castle** ("You cannot enter the zone with the number of members exceeding the limit"). The server sent the number of players already in the castle where the client expects the free places, so an empty castle looked full. It sends the free places now (10 minus the players inside).
+- New `Common.ini` setting, `[CustomChaveMestra]` section: `CustomEventWindowMove = 1` makes the event window's Enter on Regular move the player to gate `CustomEventWindowMoveGateBC` (504, next to Archangel's Spirit on Event Square) instead of entering directly. Default 0 (direct entry).
+
 ## 2026-12-06
 
 ### ChatServer (new)

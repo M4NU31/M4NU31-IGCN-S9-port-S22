@@ -4419,7 +4419,8 @@ short gObjAddMonster(int iMapNumber)
 
 	if (g_ConfigRead.server.GetServerType() == SERVER_MARKET || g_ConfigRead.server.GetServerType() == SERVER_BATTLECORE)
 	{
-		if (IT_MAP_RANGE(iMapNumber) || ITL_MAP_RANGE(iMapNumber) || iMapNumber == MAP_INDEX_CHAOSCASTLE_SURVIVAL || iMapNumber == MAP_INDEX_DEVILSQUARE_FINAL || CC_MAP_RANGE(iMapNumber))
+		if (IT_MAP_RANGE(iMapNumber) || ITL_MAP_RANGE(iMapNumber) || iMapNumber == MAP_INDEX_CHAOSCASTLE_SURVIVAL || iMapNumber == MAP_INDEX_DEVILSQUARE_FINAL || CC_MAP_RANGE(iMapNumber) ||
+			BC_MAP_RANGE(iMapNumber))	// S22: Blood Castle runs on the market server (Event Square entrance), its maps are not in MapServerInfo
 		{
 			bCheckCanMove = false;
 		}
