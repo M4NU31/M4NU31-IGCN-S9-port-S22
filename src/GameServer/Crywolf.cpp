@@ -383,28 +383,44 @@ void CCrywolf::ChangeAI(int iAIOrder)
 }
 
 
-// S22 IGC.GameServer_R_dump.exe sub_140392380 + sub_1403923D0 (week of the year: strftime "%W" read with strtol, a MsgBox when
-// it is not a number). Original defect not reproduced: with a week out of 1..52 the dump logs "set to 1" but returns the
-// element 1 itself instead of the element of week 1; we use the element of week 1 as the log says
+// S22 IGC.GameServer_R_dump.exe sub_140392380 + sub_1403923D0 read the element by the week of the year (strftime "%W", weeks
+// starting on Monday) and roll rand() for a -1 week at every call. Port deviation, Webzen Season 21-1 ("Every Thursday, one of
+// the five attributes, Fire, Water, Earth, Wind, or Darkness, is randomly determined" and "remains for one week"): the week starts
+// on Thursday 00:00 (local time) and a -1 week gets one random element derived from the week itself, so it is the same for every
+// call, every GameServer and after a restart. CryWolf.xml ElementInfo still fixes the element of a week (its Number is the week of
+// the year of that Thursday, 1..52). bResolveRandom is kept for the callers; the element is always resolved now.
 int CCrywolf::GetWeekElement(bool bResolveRandom)
 {
 	time_t now = time(NULL);
-	char szWeek[8];
-	strftime(szWeek, sizeof(szWeek), "%W", localtime(&now));
+	struct tm tmLocal;
+	localtime_s(&tmLocal, &now);
 
-	int iWeek = atoi(szWeek);
+	// local time as days since 1970-01-01, which was a Thursday: day / 7 is the Thursday-based week
+	__int64 i64Days = _mkgmtime64(&tmLocal) / 86400;
+	__int64 i64WeekKey = i64Days / 7;
 
-	if (iWeek < 1 || iWeek > 52)
+	__time64_t tThursday = (__time64_t)(i64WeekKey * 7 * 86400);
+	struct tm tmThursday;
+	_gmtime64_s(&tmThursday, &tThursday);
+
+	int iWeek = tmThursday.tm_yday / 7 + 1;
+
+	if (iWeek > 52)
 	{
-		g_Log.AddC(TColor::Red, "[Crywolf] Invalid m_iCurrentWeekOfYear [%d], set to 1", iWeek);
-		iWeek = 1;
+		iWeek = 52;
 	}
 
 	int iElement = this->m_iWeekElement[iWeek];
 
-	if (iElement == -1 && bResolveRandom == true)
+	if (iElement < 1 || iElement > 5)
 	{
-		iElement = rand() % 5 + 1;
+		unsigned __int64 x = (unsigned __int64)i64WeekKey;
+		x ^= x >> 33;
+		x *= 0xFF51AFD7ED558CCDULL;
+		x ^= x >> 33;
+		x *= 0xC4CEB9FE1A85EC53ULL;
+		x ^= x >> 33;
+		iElement = (int)(x % 5) + 1;
 	}
 
 	return iElement;
@@ -635,10 +651,16 @@ void CCrywolf::SetState_READY()
 	g_CrywolfNPC_Altar.SetAllAltarObjectIndex();
 	g_CrywolfNPC_Altar.SetAllAltarViewState(0x10000);
 
+	// Webzen Season 21-1: "The Crywolf monster will be changed into an Elemental Monster", so every monster group of the battle
+	// takes the element of the week, not only the Balgass group (the dump passes it to the boss group only)
+	int iWeekElement = this->GetWeekElement();
+
 	for ( int n=0;n<this->m_iMonsterGroupNumberCount;n++)
 	{
-		TMonsterAIGroup::Init(this->m_iMonsterGroupNumberArray[n]);
+		TMonsterAIGroup::Init(this->m_iMonsterGroupNumberArray[n], iWeekElement);
 	}
+
+	g_Log.AddC(TColor::Blue, "[ Crywolf ] Monster element of the week: %d", iWeekElement);
 
 	this->m_dwCrywolfNotifyMsgStartTick = GetTickCount();
 	this->ResetAllUserMVPScore();
