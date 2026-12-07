@@ -1483,6 +1483,7 @@ void CPentagramSystem::DBANS_GetPentagramJewel(LPBYTE lpRecv)
 			lpObj->m_PlayerData->m_PentagramJewelInfo_Warehouse[i].btRank4Level = lpPentagramInfo->btRank4Level;
 			lpObj->m_PlayerData->m_PentagramJewelInfo_Warehouse[i].btRank5OptionNum = lpPentagramInfo->btRank5OptionNum;
 			lpObj->m_PlayerData->m_PentagramJewelInfo_Warehouse[i].btRank5Level = lpPentagramInfo->btRank5Level;
+			lpObj->m_PlayerData->m_PentagramJewelInfo_Warehouse[i].btSetOption = lpPentagramInfo->btSetOption;
 		}
 
 		lpObj->m_PlayerData->m_bPentagramJewelWarehouseLoaded = true;	// dump DBANS_GetPentagramJewel PD+53563
@@ -1510,6 +1511,7 @@ void CPentagramSystem::DBANS_GetPentagramJewel(LPBYTE lpRecv)
 			lpObj->m_PlayerData->m_PentagramJewelInfo_Inven[i].btRank4Level = lpPentagramInfo->btRank4Level;
 			lpObj->m_PlayerData->m_PentagramJewelInfo_Inven[i].btRank5OptionNum = lpPentagramInfo->btRank5OptionNum;
 			lpObj->m_PlayerData->m_PentagramJewelInfo_Inven[i].btRank5Level = lpPentagramInfo->btRank5Level;
+			lpObj->m_PlayerData->m_PentagramJewelInfo_Inven[i].btSetOption = lpPentagramInfo->btSetOption;
 		}
 
 		if (lpObj->pInventory[236].IsItem() == TRUE)

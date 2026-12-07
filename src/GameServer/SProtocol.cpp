@@ -847,10 +847,6 @@ void JGAnsMapSvrAuth(PMSG_ANS_MAPSVRAUTH * lpMsg)
 	{
 		bool bOwnedReservation = lpObj->Type == OBJ_USER && (lpObj->Connected >= PLAYER_LOGGED || (lpObj->Connected == -1 && g_ConfigRead.server.GetServerEventType() == SERVER_EVENT_MANUALPLAY)) && strncmp(lpObj->AccountID, szId, MAX_ACCOUNT_LEN) == 0 && lpObj->UserNumber == lpMsg->iUserNumber && lpObj->DBNumber == lpMsg->iDBNumber;
 
-		g_Log.Add("[MapJoinDebug] reply [%s][%s] idx %d: Type %d, Connected %d (CONNECTED %d), LoginMsgSnd %d, MoveReq %d, accountMatch %d, charMatch %d, result %d, owned %d",
-			szId, lpMsg->szCharName, lpMsg->iIndex, lpObj->Type, lpObj->Connected, PLAYER_CONNECTED, lpObj->LoginMsgSnd, lpObj->m_bMapSvrMoveReq ? 1 : 0,
-			strncmp(lpObj->AccountID, szId, MAX_ACCOUNT_LEN) == 0 ? 1 : 0, strncmp(lpObj->m_MapServerAuthInfo.szCharName, lpMsg->szCharName, MAX_ACCOUNT_LEN) == 0 ? 1 : 0,
-			lpMsg->iResult, bOwnedReservation ? 1 : 0);
 		if (lpMsg->iResult == 0 && bOwnedReservation == false)
 		{
 			GJPAccountFail(lpMsg->iIndex, szId, lpMsg->iDBNumber, lpMsg->iUserNumber);
@@ -944,7 +940,6 @@ void JGAnsMapSvrAuthJoin(int iIndex, PMSG_ANS_MAPSVRAUTH * lpMsg, bool bQueued)
 {
 	if (ObjectMaxRange(iIndex) == FALSE)
 	{
-		g_Log.Add("[MapJoinDebug] index %d out of range", iIndex);
 		return;
 	}
 
@@ -958,8 +953,6 @@ void JGAnsMapSvrAuthJoin(int iIndex, PMSG_ANS_MAPSVRAUTH * lpMsg, bool bQueued)
 
 	if (lpObj->Type != OBJ_USER || lpObj->Connected != PLAYER_LOGGED || gObjIsAccontConnect(iIndex, szId) == FALSE)
 	{
-		g_Log.Add("[MapJoinDebug] [%s][%d] stop: Type %d, Connected %d (PLAYER_LOGGED %d), AccountConnect %d, queued %d",
-			szId, iIndex, lpObj->Type, lpObj->Connected, PLAYER_LOGGED, gObjIsAccontConnect(iIndex, szId), bQueued ? 1 : 0);
 		return;
 	}
 

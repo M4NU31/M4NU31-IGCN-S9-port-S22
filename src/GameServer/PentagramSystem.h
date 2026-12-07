@@ -215,9 +215,11 @@ struct PMSG_ANS_PENTAGRAMJEWEL
 {
 	PWMSG_HEAD h;
 	BYTE btJewelCnt;
+	BYTE btPad05[3];
 	int iUserIndex;
 	int iAnsType;
 };
+static_assert(sizeof(PMSG_ANS_PENTAGRAMJEWEL) == 16, "PMSG_ANS_PENTAGRAMJEWEL must be 16 bytes");
 #pragma pack ()
 
 #define MAX_ERRTEL_SET_OPTION			30
