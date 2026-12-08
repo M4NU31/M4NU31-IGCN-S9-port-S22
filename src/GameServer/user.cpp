@@ -20200,6 +20200,14 @@ void gObjSetState()
 					}
 				}
 
+				// Boss Battle Together: a dead boss stays dead until the event ends (ClearMonster deletes it). Without this
+				// continue, the revive block below sets Live = 1 with full Life, gObjMonsterRegen refuses the map, and the
+				// boss comes back alive every tick, so IsBossAlive never turns false and the event never succeeds.
+				if (lpObj->MapNumber == MAP_INDEX_BOSS_BATTLE && lpObj->Type >= OBJ_MONSTER)
+				{
+					continue;
+				}
+
 				if (lpObj->m_iCurrentAI != 0 && lpObj->m_iRegenType != 0)
 				{
 					continue;
