@@ -4,6 +4,12 @@ Changes to this repository compared with the original server suite and client DL
 
 When you contribute, add a line under the newest dated heading in the matching section: what was wrong (or what is new), the cause if known, and any setting it introduces.
 
+## 2026-12-08
+
+### GameServer
+
+- **Class evolution did not show until the next login.** After the quest of an evolution (2nd to 5th class) the character kept its old class, model and animation until it logged in again. The class change packet (C1 A3, types 201 / 204 / 206 / 207) had the change-up bits as a byte at offset 7; the original server sends them as a WORD at offset 8 (offset 7 is padding), so the client read 0 bits and ignored the class change. `PMSG_SETQUEST_PRIZE` (`protocol.cpp`) now has the original layout.
+
 ## 2026-12-07
 
 ### GameServer

@@ -16893,8 +16893,9 @@ struct PMSG_SETQUEST_PRIZE	// C1 A3, 10 bytes (dump 1405FEDA0)
 	BYTE NumberL;	// 4
 	BYTE Type;	// 5
 	BYTE Count;	// 6: the class (DbClass >> 4) for 201 / 204 / 206 / 207
-	BYTE ChangeUp;	// 7: the change-up bits (DbClass & 0x0F) for 201 / 204 / 206 / 207
-	BYTE btReserved[2];	// 8
+	BYTE btPad7;	// 7: not written by the dump
+	WORD ChangeUp;	// 8: the change-up bits (DbClass & 0x0F) for 201 / 204 / 206 / 207, a WORD (dump 1405FEE50 mov word [rsp+28h]).
+					// It was a BYTE at 7, so the client read 0 bits at 8 and did not evolve the character until the next login.
 };
 
 
