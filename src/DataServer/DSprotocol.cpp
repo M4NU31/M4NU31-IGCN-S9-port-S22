@@ -1746,6 +1746,9 @@ void CDataServerProtocol::JGGetCharacterInfo(int aIndex, SDHP_DBCHARINFOREQUEST 
 	if (pResult.result == 1)
 	{
 		SDHP_SKILLKEYDATA_SEND pSkillKeyData{};
+		// Empty skill slots are 0xFF, the magic list's empty marker. A zero buffer points every QWER slot at magic position 0,
+		// so the first skill the character gets shows in all slots before it was ever chosen.
+		memset(pSkillKeyData.SkillKeyBuffer, 0xFF, sizeof(pSkillKeyData.SkillKeyBuffer));
 		PHeadSetB((LPBYTE)&pSkillKeyData, 0x60, sizeof(pSkillKeyData));
 		pSkillKeyData.aIndex = aRecv->Number;
 		memcpy(pSkillKeyData.Name, szName, 10);
@@ -1780,7 +1783,8 @@ void CDataServerProtocol::JGGetCharacterInfo(int aIndex, SDHP_DBCHARINFOREQUEST 
 				pSkillKeyData.ScreenRefreshTime = (BYTE)this->m_OptionDataDB.GetAsInteger("ScreenRefreshTime");
 				this->m_OptionDataDB.Close();
 
-				BYTE btSkillKey[DS_SKILLKEY_SIZE]{};
+				BYTE btSkillKey[DS_SKILLKEY_SIZE];
+				memset(btSkillKey, 0xFF, sizeof(btSkillKey));
 				wsprintf(szQuery, "SELECT SkillKey from OptionData where Name='%s'", SQL_ESCAPE(szName));
 				int iSkillKeySize = this->m_OptionDataDB.GetAsBinary(szQuery, btSkillKey, sizeof(btSkillKey));
 

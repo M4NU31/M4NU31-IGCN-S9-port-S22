@@ -10,6 +10,10 @@ When you contribute, add a line under the newest dated heading in the matching s
 
 - **Class evolution did not show until the next login.** After the quest of an evolution (2nd to 5th class) the character kept its old class, model and animation until it logged in again. The class change packet (C1 A3, types 201 / 204 / 206 / 207) had the change-up bits as a byte at offset 7; the original server sends them as a WORD at offset 8 (offset 7 is padding), so the client read 0 bits and ignored the class change. `PMSG_SETQUEST_PRIZE` (`protocol.cpp`) now has the original layout.
 
+### DataServer
+
+- **A new character had the same skill in every skill slot.** A character without saved key settings (no `OptionData` row) got a skill key buffer of zeros, and zero points at the first slot of the skill list, so the first skill the character got showed up in every slot of the skill bar. Empty slots are 0xFF now, the empty marker the skill list already uses (`JGGetCharacterInfo`, `DSprotocol.cpp`). Characters that already saved a zero buffer keep it. Under test: create a character and check that the skill bar is empty.
+
 ## 2026-12-07
 
 ### GameServer
