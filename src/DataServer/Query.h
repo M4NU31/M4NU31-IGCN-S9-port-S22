@@ -43,7 +43,7 @@ public:
 	INT64 GetAsInteger64(LPTSTR ColName);	// 1400663F0
 	float GetAsFloat(LPTSTR ColName);		// 140066450
 	int GetAsBinary(LPSTR lpszStatement, LPBYTE OUT lpszReturnBuffer, int size);	// 140066660
-	void SetAsBinary(LPTSTR lpszStatement, LPBYTE lpBinaryBuffer, SQLUINTEGER BinaryBufferSize);	// 1400668B0
+	BOOL SetAsBinary(LPTSTR lpszStatement, LPBYTE lpBinaryBuffer, SQLUINTEGER BinaryBufferSize);	// 1400668B0
 	SQLRETURN BindParameterBinaryOutput(int nCol, BYTE *nValue, int iSize, SQLLEN *lLength);
 	void Diagnosis(bool &bReconnect);		// 1400664D0
 	int FindIndex(LPTSTR ColName);			// 140066270

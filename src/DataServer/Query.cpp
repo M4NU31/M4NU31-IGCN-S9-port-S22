@@ -458,8 +458,10 @@ int CQuery::GetAsBinary(LPTSTR lpszStatement, LPBYTE OUT lpszReturnBuffer, int s
 	return iResult;
 }
 
-// 1400668B0: "... = ?" with the buffer as the only parameter (SQL_LONGVARBINARY, data at execution)
-void CQuery::SetAsBinary(LPTSTR lpszStatement, LPBYTE lpBinaryBuffer, SQLUINTEGER BinaryBufferSize)
+// 1400668B0: "... = ?" with the buffer as the only parameter
+// Returns FALSE when the value did not reach the database: a call failed, or no row matched the UPDATE (SQL Server counts the
+// rows the WHERE matched, so 0 means nothing was saved). Failures are logged here; the caller decides what to do next.
+BOOL CQuery::SetAsBinary(LPTSTR lpszStatement, LPBYTE lpBinaryBuffer, SQLUINTEGER BinaryBufferSize)
 {
 	g_Log.AddFile(LOG_SQL, "%s", lpszStatement);
 
@@ -470,25 +472,69 @@ void CQuery::SetAsBinary(LPTSTR lpszStatement, LPBYTE lpBinaryBuffer, SQLUINTEGE
 
 	SQLFreeStmt(this->m_hStmt, SQL_CLOSE);	// pending result of a previous statement (see ExecQuery)
 
-	SQLLEN cbValueSize = SQL_LEN_DATA_AT_EXEC((SQLLEN)BinaryBufferSize);	// signed 64-bit: negating the 32-bit SQLUINTEGER gave a positive length and the driver read the token 1 as data
-	SQLPOINTER pToken;
-	BYTE cBUFFER[MAX_BINARY_SIZE];
-	SQLRETURN Result;
-
-	SQLBindParameter(this->m_hStmt, 1, SQL_PARAM_INPUT, SQL_C_BINARY, SQL_LONGVARBINARY, BinaryBufferSize, 0, (SQLPOINTER)1, 0, &cbValueSize);
-	SQLExecDirect(this->m_hStmt, (SQLTCHAR *)lpszStatement, SQL_NTS);
-
-	Result = SQLParamData(this->m_hStmt, &pToken);
-
-	while ( Result == SQL_NEED_DATA )
+	if ( BinaryBufferSize > MAX_BINARY_SIZE )
 	{
-		memcpy(cBUFFER, lpBinaryBuffer, min(BinaryBufferSize, (SQLUINTEGER)sizeof(cBUFFER)));
-		SQLPutData(this->m_hStmt, cBUFFER, BinaryBufferSize);
-		Result = SQLParamData(this->m_hStmt, &pToken);
+		g_Log.AddC(LOG_MAIN, SQL_ERROR_COLOR, "[SQL Error] SetAsBinary: %u bytes is over MAX_BINARY_SIZE | Query: %s", BinaryBufferSize, lpszStatement);
+		return FALSE;
 	}
 
-	SQLParamData(this->m_hStmt, &pToken);
+	SQLLEN cbValueSize = SQL_LEN_DATA_AT_EXEC((SQLLEN)BinaryBufferSize);	// signed 64-bit: negating the 32-bit SQLUINTEGER gave a positive length and the driver read the token 1 as data
+	SQLPOINTER pToken = NULL;
+	BYTE cBUFFER[MAX_BINARY_SIZE];
+	SQLRETURN Result;
+	BOOL bSaved = FALSE;
+
+	Result = SQLBindParameter(this->m_hStmt, 1, SQL_PARAM_INPUT, SQL_C_BINARY, SQL_LONGVARBINARY, BinaryBufferSize, 0, (SQLPOINTER)1, 0, &cbValueSize);
+
+	if ( Result == SQL_SUCCESS || Result == SQL_SUCCESS_WITH_INFO )
+	{
+		Result = SQLExecDirect(this->m_hStmt, (SQLTCHAR *)lpszStatement, SQL_NTS);	// SQL_NEED_DATA: the value is sent below
+	}
+
+	if ( Result == SQL_NEED_DATA )
+	{
+		Result = SQLParamData(this->m_hStmt, &pToken);
+
+		while ( Result == SQL_NEED_DATA )
+		{
+			memcpy(cBUFFER, lpBinaryBuffer, min(BinaryBufferSize, (SQLUINTEGER)sizeof(cBUFFER)));
+
+			SQLRETURN PutResult = SQLPutData(this->m_hStmt, cBUFFER, BinaryBufferSize);
+
+			if ( PutResult != SQL_SUCCESS && PutResult != SQL_SUCCESS_WITH_INFO )
+			{
+				Result = PutResult;
+				break;
+			}
+
+			Result = SQLParamData(this->m_hStmt, &pToken);
+		}
+	}
+
+	if ( Result == SQL_SUCCESS || Result == SQL_SUCCESS_WITH_INFO )
+	{
+		SQLLEN RowCount = 0;
+
+		SQLRowCount(this->m_hStmt, &RowCount);
+
+		if ( RowCount > 0 )
+		{
+			bSaved = TRUE;
+		}
+		else
+		{
+			g_Log.AddC(LOG_MAIN, SQL_ERROR_COLOR, "[SQL Error] SetAsBinary: no row updated | Query: %s", lpszStatement);
+			g_Log.AddFile(LOG_SQL, "[SQL Error] SetAsBinary: no row updated | Query: %s", lpszStatement);
+		}
+	}
+	else
+	{
+		g_Log.AddC(LOG_MAIN, SQL_ERROR_COLOR, "[SQL Error] SetAsBinary Result: %d | Query: %s", Result, lpszStatement);
+		g_Log.AddFile(LOG_SQL, "[SQL Error] SetAsBinary Result: %d | Query: %s", Result, lpszStatement);
+	}
+
 	this->Close();
+	return bSaved;
 }
 
 // 140066A10
