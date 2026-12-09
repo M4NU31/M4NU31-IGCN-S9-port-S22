@@ -694,6 +694,7 @@ void CShopMng::GCShopOpenSend(LPOBJ lpObj, SHOP_DATA * lpShopData)
 	memcpy(&SendByte[sizeof(pMsg)], lpShop->SendItemData[0], lpShop->SendItemDataLen[0]);
 
 	IOCP.DataSend(aIndex, SendByte, iSize);
+	GSProtocol.GCPriceSend(aIndex, 0, lpShopData);	// buy and sell price of tab 1 (C2:FA:95 type 0)
 }
 
 // S22 IGC.GameServer_R_dump.exe sub_140620C40: the item list of a tab of the shop the player talks to (C1:A0 from the client main
@@ -755,6 +756,7 @@ void CShopMng::CGReqShopItemList(PMSG_REQ_SHOP_ITEM_LIST * lpMsg, int aIndex)
 	memcpy(&SendByte[sizeof(pMsg)], lpShopData->m_ShopData.SendItemData[iTab], lpShopData->m_ShopData.SendItemDataLen[iTab]);
 
 	IOCP.DataSend(aIndex, SendByte, iSize);
+	GSProtocol.GCPriceSend(aIndex, 0, lpShopData);	// buy and sell price of this tab (C2:FA:95 type 0)
 	GSProtocol.GCAnsCsMapSvrTaxInfo(aIndex, 2, g_CastleSiegeSync.GetTaxRateStore(aIndex));
 }
 

@@ -20843,27 +20843,42 @@ void GameProtocol::GCPriceSend(int aIndex, BYTE type, SHOP_DATA *lpShopData)
 			return;
 		}
 
-		pMsg.count = lpShopData->m_ShopData.ItemCount[gObj[aIndex].m_btShopTab];
-		int size = lOfs + pMsg.count*sizeof(PMSG_PRICE_ITEM_LIST);
-		pMsg.h.sizeL = SET_NUMBERL(size);
-		pMsg.h.sizeH = SET_NUMBERH(size);
 		pMsg.Type = 0;
-		memcpy(SendData, &pMsg, sizeof(pMsg));
+		pMsg.count = 0;
 
-		for (int i = 0; i < 120; i++)
+		// the buy price as CGBuyRequestRecv charges it: the store tax on top, x3 on the Arca Battle server
+		int iTaxRate = g_CastleSiegeSync.GetTaxRateStore(aIndex);
+
+		// The client shows the SELL price for shop items; the buy price is what the player pays. Both are sent per slot
+		// and the count is the number of slots actually written (empty slots are skipped), so the header matches the body.
+		for (int i = 0; i < MAX_ITEM_IN_SHOP; i++)
 		{
-			if (lpShopData->m_ShopData.m_item[gObj[aIndex].m_btShopTab][i].IsItem())
+			CItem* lpShopItem = &lpShopData->m_ShopData.m_item[gObj[aIndex].m_btShopTab][i];
+
+			if (lpShopItem->IsItem())
 			{
-				lpShopData->m_ShopData.m_item[gObj[aIndex].m_btShopTab][i].Value();
-				pList.BuyPrice = lpShopData->m_ShopData.m_item[gObj[aIndex].m_btShopTab][i].m_BuyMoney;
-				pList.SellPrice = lpShopData->m_ShopData.m_item[gObj[aIndex].m_btShopTab][i].m_SellMoney;
+				lpShopItem->Value();
+				UINT64 uiBuyPrice = lpShopItem->m_BuyMoney + (lpShopItem->m_BuyMoney * (UINT64)iTaxRate / 100);
+
+				if ( g_ArcaBattle.IsArcaBattleServer() == 1 )
+				{
+					uiBuyPrice *= 3;
+				}
+
+				pList.BuyPrice = uiBuyPrice;
+				pList.SellPrice = lpShopItem->m_SellMoney;
 				pList.Pos = i;
 				memcpy(&SendData[lOfs], &pList, sizeof(pList));
 				lOfs += sizeof(pList);
+				pMsg.count++;
 			}
 		}
 
-		IOCP.DataSend(aIndex,SendData,size);
+		int size = lOfs;
+		pMsg.h.sizeL = SET_NUMBERL(size);
+		pMsg.h.sizeH = SET_NUMBERH(size);
+		memcpy(SendData, &pMsg, sizeof(pMsg));
+		IOCP.DataSend(aIndex, SendData, size);
 	}
 
 	if (type == 1) // inventory
