@@ -11,7 +11,7 @@ When you contribute, add a line under the newest dated heading in the matching s
 - **Ruud skill items did not work for every class.** Skill beads, orbs and scrolls, and the Elf's Dex Booster Bead, were refused for some classes. `CMagicDamage::GetSkillByItem` (`MagicDamage.cpp`) finds the skill an item teaches: SkillRequire.xml first, then a table of the S22 skill items that have no SkillRequire row. The use check (`protocol.cpp`) accepts every group 12 skill item, and group 16 and higher no longer fall into the scroll branch. Skill scrolls 290-292 teach skills 724-726 (`GetSkillNumberInex`, `MagicInf.cpp`). Under test: use each item on each class.
 - **Contract Stones could not be used.** Contracts (20/383-387) and Contract Stones (20/388-391) apply their buff when they are used (`CGUseItemRecv`, `protocol.cpp`). Only one of the boosting buffs 455-458 can be active at a time, and the item is used up only when its buff was applied. The MU Helper (`OfflineLevelling.cpp`) follows the same rules. Buffs 450-458 are counted by `CalcCharacter` (`gObjIsCalcCharacterBuff`, `BuffEffectSlot.cpp`).
 - **Level-up counted the class HP and MP twice.** `gObjLevelUp` (`user.cpp`) added `LevelLife` and `LevelMana` to `MaxLife` and `MaxMana` after `CalcCharacter`, which already includes them.
-- **Dex Booster walk speed in safe zones.** `gObjPathPlayerSpeed` (`PathSystem.cpp`) skips the Dex Booster walk speed in a safe zone, as it already does for the wings. The client part is in the Client DLL section.
+- **Dex Booster walk speed in safe zones.** `gObjPathPlayerSpeed` (`PathSystem.cpp`) skips the Dex Booster walk speed in a safe zone, as it already does for the wings.
 - **Anti-hack detections in a fixed-field log.** `AntiHackEvent()` (`GameMain.cpp`) writes each detection to `ANTIHACK_EVENTS`, next to `ANTIHACK_LOG`: check, account, name, IP, HWID, map, position and detail. The old log lines are unchanged.
 - **`/bbtstart` GM command.** Opens the Boss Battle Together entry when the event is closed, instead of waiting for the schedule (`CBossBattleEvent::ForceOpenEntry`). Command name in the commands section of the GM command file.
 - **Gens reward notice only when a reward can be claimed.** The day check asks `IGC_GensRewardCheck` whether the character is flagged and the class has a reward item. The claim answers 2 for not eligible and 3 for a full inventory (`GensSystemDS.cpp`, `EDSProtocol.cpp`).
@@ -22,10 +22,6 @@ When you contribute, add a line under the newest dated heading in the matching s
 ### DataServer
 
 - **New characters see names until their options are saved.** A character without a saved option row got zero option bits, which turns the name display off. It gets the default bits 0x1D (`JGGetCharacterInfo`, `DSprotocol.cpp`).
-
-### Client DLL (IGC.dll)
-
-- **Dex Booster walk speed in towns.** The walk speed buff check at `main.exe` 0x011526EF (`WalkSpeedFix.cpp`) skips the Dex Booster bonus on safe-zone tiles. The hero's tile (+0x188 / +0x18C) is read from the attribute table at 0x0BA374E8 (bit 0). Each change of state is logged to `WalkSpeedFix.log` in the client folder. Under test: walk in Lorencia, Noria and Devias, then outside them, and check the log.
 
 ## 2026-12-08
 

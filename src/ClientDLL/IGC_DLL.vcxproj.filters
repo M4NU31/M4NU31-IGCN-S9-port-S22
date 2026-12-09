@@ -124,9 +124,6 @@
     <ClCompile Include="FrameLimiter.cpp">
       <Filter>Game\Graphics\Performance</Filter>
     </ClCompile>
-    <ClCompile Include="WalkSpeedFix.cpp">
-      <Filter>Game\Graphics\Performance</Filter>
-    </ClCompile>
     <ClCompile Include="DecalRenderer.cpp">
       <Filter>Game\Graphics\Performance</Filter>
     </ClCompile>
@@ -341,9 +338,6 @@
       <Filter>Game\Graphics\Performance</Filter>
     </ClInclude>
     <ClInclude Include="FrameLimiter.h">
-      <Filter>Game\Graphics\Performance</Filter>
-    </ClInclude>
-    <ClInclude Include="WalkSpeedFix.h">
       <Filter>Game\Graphics\Performance</Filter>
     </ClInclude>
     <ClInclude Include="DecalRenderer.h">

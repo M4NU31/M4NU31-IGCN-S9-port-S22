@@ -7,7 +7,6 @@
 #include "GrassRenderer.h"
 #include "MeshRenderer.h"
 #include "FrameLimiter.h"
-#include "WalkSpeedFix.h"
 #include "ModelAnimation.h"
 #include "SpriteRenderer.h"
 #include "ModelLookup.h"
@@ -54,7 +53,6 @@ void CEngine::Initialize()
 	gModelAnimation.Select();
 	gSpriteRenderer.Select();
 	gModelLookup.Select();
-	gWalkSpeedFix.Initialize();	// ours (S22DB-001 client part)
 }
 
 // Local accessor for original Engine+1, consumed by selectors81FA0..82300.

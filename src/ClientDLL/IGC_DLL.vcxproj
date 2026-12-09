@@ -171,7 +171,6 @@
     <ClInclude Include="PathSystem.h" />
     <ClInclude Include="ShadowRenderer.h" />
     <ClInclude Include="FrameLimiter.h" />
-    <ClInclude Include="WalkSpeedFix.h" />
     <ClInclude Include="DecalRenderer.h" />
     <ClInclude Include="MathOptimizer.h" />
     <ClInclude Include="ModelTransform.h" />
@@ -250,7 +249,6 @@
     <ClCompile Include="PathSystem.cpp" />
     <ClCompile Include="ShadowRenderer.cpp" />
     <ClCompile Include="FrameLimiter.cpp" />
-    <ClCompile Include="WalkSpeedFix.cpp" />
     <ClCompile Include="DecalRenderer.cpp" />
     <ClCompile Include="MathOptimizer.cpp" />
     <ClCompile Include="ModelTransform.cpp" />
