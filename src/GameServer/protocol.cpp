@@ -15607,12 +15607,14 @@ void GameProtocol::CGUseItemRecv(PMSG_USEITEM* lpMsg, int aIndex)
 				GCReFillSend(aIndex, gObj[aIndex].Life, 0xFD, 1, gObj[aIndex].iShield);
 			}
 		}
-		else if (citem->m_Type >= ITEMGET(15, 0) ||	// Group 15 - Scrolls
+		else if ((citem->m_Type >= ITEMGET(15, 0) && citem->m_Type < ITEMGET(16, 0)) ||	// Group 15 - Scrolls (ours S22RU-002: group 15 only, 16+ fell in here)
+			(ITEM_GET_TYPE(citem->m_Type) == 12 && MagicDamageC.GetSkillByItem(12, ITEM_GET_INDEX(citem->m_Type)) >= 0) ||	// ours S22RU-002: every group 12 skill item (SkillRequire.xml / kExtra)
 			citem->m_Type == ITEMGET(12, 7) || // Orb of Twisting Slash
 			(citem->m_Type >= ITEMGET(12, 8) && citem->m_Type <= ITEMGET(12, 24)) ||	// Orbs
 			citem->m_Type == ITEMGET(12, 35) ||
 			(citem->m_Type >= ITEMGET(12, 44) && citem->m_Type <= ITEMGET(12, 48)) ||	// Scroll of Fire Scream
-			(citem->m_Type >= ITEMGET(12,271) && citem->m_Type <= ITEMGET(12, 277))) // Grow Lancer Skills
+			(citem->m_Type >= ITEMGET(12,271) && citem->m_Type <= ITEMGET(12, 277)) ||
+				(citem->m_Type >= ITEMGET(12,290) && citem->m_Type <= ITEMGET(12,292))) // Grow Lancer Skills, Ruud skill scrolls
 		{
 			// dump 1405FB605: strength and dexterity with their passive bonus (GetAddStat type 1)
 			if (g_CharacterStatInfo.GetAddStat(&gObj[aIndex], 0, 1) < citem->m_RequireStrength)

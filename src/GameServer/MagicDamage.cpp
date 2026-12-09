@@ -672,6 +672,43 @@ int CMagicDamage::IsRequireSkill(int aIndex, int iSkill)
 	return -1;
 }
 
+// ours (S22RU-002, 2026-12-09): the skill a skill book / scroll / orb / bead teaches. SkillRequire.xml (ItemGroup / ItemIndex)
+// first, then the S22 skill items that have no SkillRequire row (ids from SkillList.xml by name, class and requirements).
+// -1 when the item teaches no skill.
+static const struct { BYTE btGroup; WORD wIndex; WORD wSkill; } s_ItemSkillExtra[] = {
+	{12,168,2024},{12,170,2026},{12,171,2027},{12,482,297},{12,87,2032},{12,88,2031},{12,89,2028},{12,90,2029},
+	{12,164,2014},{12,165,2015},{12,166,2016},{12,289,723},{12,293,727},{12,476,292},{12,477,293},{12,478,295},
+	{12,485,1500},{12,487,1502},{12,488,1503},{12,491,2001},{12,492,2002},{12,494,2004},{12,498,2006},
+	{15,37,283},{15,38,284},{15,40,286},{15,41,287},{15,42,223},{15,43,224},{15,44,225},{15,46,289},{15,47,241},
+	{15,48,242},{15,50,244},{15,51,245},{15,52,246},{15,54,2007},{15,55,2009},{15,56,2010},{15,57,2008},{15,58,2011},
+	{15,59,2021},{15,63,2090},{15,64,2091},{15,65,2092},{15,68,2097},{15,69,2100},{15,70,2101} };
+
+int CMagicDamage::GetSkillByItem(int iItemGroup, int iItemIndex)
+{
+	for (int i = 0; i < MAX_SKILL; i++)
+	{
+		if (this->m_SkillRequire[i].iSkillIndex < 0)
+		{
+			break;
+		}
+
+		if (this->m_SkillRequire[i].btItemGroup == iItemGroup && this->m_SkillRequire[i].wItemIndex == iItemIndex)
+		{
+			return this->m_SkillRequire[i].iSkillIndex;
+		}
+	}
+
+	for (int i = 0; i < sizeof(s_ItemSkillExtra) / sizeof(s_ItemSkillExtra[0]); i++)
+	{
+		if (s_ItemSkillExtra[i].btGroup == iItemGroup && s_ItemSkillExtra[i].wIndex == iItemIndex)
+		{
+			return s_ItemSkillExtra[i].wSkill;
+		}
+	}
+
+	return -1;
+}
+
 int CMagicDamage::SkillGet(int skill)
 {
 	if ( skill < 0 || skill > MAX_SKILL-1 )

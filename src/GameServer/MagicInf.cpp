@@ -157,6 +157,10 @@ int GetSkillNumberInex(int type, int Index, int level)
 		{
 			skillnumber = AT_SKILL_LUGARD_PROTECTION;
 		}
+		else
+		{
+			skillnumber = MagicDamageC.GetSkillByItem(15, Index);	// ours (S22RU-002): SkillRequire.xml / S22 skill items
+		}
 	}
 
 	else if (type == 12)
@@ -249,6 +253,18 @@ int GetSkillNumberInex(int type, int Index, int level)
 			break;
 		case 277:
 			skillnumber = 279;
+			break;
+		case 290:
+			skillnumber = 724;
+			break;
+		case 291:
+			skillnumber = 725;
+			break;
+		case 292:
+			skillnumber = 726;
+			break;
+		default:
+			skillnumber = MagicDamageC.GetSkillByItem(12, Index);	// ours (S22RU-002): SkillRequire.xml / S22 skill items
 			break;
 		}
 	}

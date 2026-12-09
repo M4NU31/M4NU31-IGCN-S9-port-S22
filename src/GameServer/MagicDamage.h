@@ -179,6 +179,7 @@ public:
 	void LogSkillList(char* filename);
 	void LoadSkillRequire(char* filename);	// dump 140505380
 	int IsRequireSkill(int aIndex, int iSkill);	// dump 1405055A0
+	int GetSkillByItem(int iItemGroup, int iItemIndex);	// ours (S22RU-002): skill taught by a skill item, SkillRequire.xml first, then kExtra
 	int SkillGet(int skill);
 	int SkillGetMana(int skill);
 	int SkillGetRequireEnergy(int skill);
