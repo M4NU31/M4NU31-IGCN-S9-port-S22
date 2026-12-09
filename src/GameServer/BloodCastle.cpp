@@ -745,7 +745,9 @@ void CBloodCastle::ProcState_Closed(int iBridgeIndex)
 			{
 				this->m_BridgeData[iBridgeIndex].m_iBC_NOTIFY_COUNT = this->m_BridgeData[iBridgeIndex].m_i64_BC_REMAIN_MSEC / 60000;
 
-				if ( iBridgeIndex == 0 )
+				// ours: only the Regular server (the one with the Blood Castle maps) sends the countdown to the group. Market runs the
+				// same timer for the entry, and its copy reached the same players, so they saw every minute twice.
+				if ( iBridgeIndex == 0 && g_ConfigRead.server.GetServerType() == SERVER_NORMAL )
 				{
 					NOTICE_LANG pNoticeLang;
 					TNotice::MakeNoticeLangID(&pNoticeLang, 0, 65, this->m_BridgeData[iBridgeIndex].m_iBC_NOTIFY_COUNT+1);
@@ -759,7 +761,12 @@ void CBloodCastle::ProcState_Closed(int iBridgeIndex)
 
 				if ( iBridgeIndex == 0 )	// dump 1402F3BE6: the group shows the countdown (C1 92 type 3), the entry closes
 				{
-					g_EventMapPoint.GDSendEventMapNotice(EVENTMAP_STATE_BLOODCASTLE, NULL, 1);
+					// ours: the countdown goes to the group from the Regular server only (see the minute notice above)
+					if ( g_ConfigRead.server.GetServerType() == SERVER_NORMAL )
+					{
+						g_EventMapPoint.GDSendEventMapNotice(EVENTMAP_STATE_BLOODCASTLE, NULL, 1);
+					}
+
 					g_EventMapPoint.GDSendEventMapInfo(EVENTMAP_STATE_BLOODCASTLE, EVENTMAP_STATE_CLOSED);
 				}
 			}
