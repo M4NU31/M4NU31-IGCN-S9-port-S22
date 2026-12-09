@@ -955,6 +955,20 @@ BOOL CObjUseSkill::CheckComboAttack(int aIndex, int iSkill, bool bTargetSkill)
 	return TRUE;
 }
 
+// diagnostic: skills 724-726 (Ruud) only. Writes the check that rejected the cast, with the stats that were compared
+void CObjUseSkill::RuudDiag(int aIndex, int iSkill, const char * szWhere)
+{
+	if (iSkill < 724 || iSkill > 726 || ObjectMaxRange(aIndex) == false)
+	{
+		return;
+	}
+
+	LPOBJ lpObj = &gObj[aIndex];
+	g_Log.Add("[RuudDiag] [%s][%s] skill %d rejected at %s (mana %d, BP %d, energy %d, str %d, dex %d, class %d, changeup %d)",
+		lpObj->AccountID, lpObj->Name, iSkill, szWhere, (int)lpObj->Mana, lpObj->BP, lpObj->m_PlayerData->Energy,
+		g_CharacterStatInfo.GetAddStat(lpObj, 0, 1), g_CharacterStatInfo.GetAddStat(lpObj, 1, 1), lpObj->Class, lpObj->m_PlayerData->ChangeUP);
+}
+
 // S22 (dump 14058E675..14058E75A in UseSkill 14058E3C0 and 14058FE35..14058FF19 in UseSkill 14058FBC0, the same code inlined
 // in both): a skill still in cooldown (CSkillDelay::Check 14063C4E0) only goes on when its ability card / 4th tree enhancement
 // 1019 (no cooldown) is above 0, then the SkillList.xml ReqStrength / ReqDexterity against the base stat + master passive
@@ -1020,6 +1034,7 @@ void CObjUseSkill::UseSkill(int aIndex, CMagicInf * lpMagic, BYTE x, BYTE y, BYT
 
 	if (g_SkillUseTime.CheckSkillTime(lpObj, lpMagic->m_Skill) == false)
 	{
+		this->RuudDiag(aIndex, lpMagic->m_Skill, "CheckSkillTime");
 		return;
 	}
 
@@ -1040,6 +1055,7 @@ void CObjUseSkill::UseSkill(int aIndex, CMagicInf * lpMagic, BYTE x, BYTE y, BYT
 	{
 		if (this->CheckSkillUse(lpObj, lpMagic) == false)	// dump 14058E675
 		{
+			this->RuudDiag(aIndex, lpMagic->m_Skill, "CheckSkillUse (cooldown / str / dex)");
 			return;
 		}
 
@@ -1075,9 +1091,19 @@ void CObjUseSkill::UseSkill(int aIndex, CMagicInf * lpMagic, BYTE x, BYTE y, BYT
 		usemana = gObj[aIndex].Mana;
 	}
 
+	if (usemana < 0)
+	{
+		this->RuudDiag(aIndex, lpMagic->m_Skill, "mana");
+	}
+
 	if (usemana >= 0)
 	{
 		int usebp = gObjMagicBPUse(&gObj[aIndex], lpMagic);
+
+		if (usebp < 0)
+		{
+			this->RuudDiag(aIndex, lpMagic->m_Skill, "BP");
+		}
 
 		if (usebp >= 0)
 		{

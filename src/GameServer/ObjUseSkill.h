@@ -94,6 +94,8 @@ public:
 	int SpeedHackCheck(int aIndex, int iSkill = 0);	// dump 14058DA70 (the callers CGMagicAttack pass the skill)
 	BOOL CheckComboAttack(int aIndex, int iSkill, bool bTargetSkill = false);
 	bool CheckSkillUse(LPOBJ lpObj, CMagicInf * lpMagic);	// dump 14058E675 / 14058FE35, inlined in both UseSkill
+	// diagnostic (Ruud skills 724-726 only): logs the check that silently rejected a cast
+	void RuudDiag(int aIndex, int iSkill, const char * szWhere);
 	int EnableSkill(WORD Skill);
 	int GetUseMana(int aIndex, CMagicInf* lpMagic);
 	int GetAddUseMana(LPOBJ lpObj, CMagicInf* lpMagic);

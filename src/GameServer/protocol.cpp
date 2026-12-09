@@ -12756,7 +12756,13 @@ void GameProtocol::CGMagicAttack(LPBYTE lpRecv, int aIndex)
 		lpMagic = gObjGetMagicSearch(lpObj, MagicNumber);
 
 		if ( !lpMagic )
+		{
+			if ( MagicNumber >= 724 && MagicNumber <= 726 )
+			{
+				g_Log.Add("[RuudDiag] [%s][%s] skill %d rejected: not in the magic list", lpObj->AccountID, lpObj->Name, MagicNumber);
+			}
 			return;
+		}
 
 		if ( lpMagic->m_Skill == AT_SKILL_RECALL_PARTY )
 		{
@@ -12767,22 +12773,28 @@ void GameProtocol::CGMagicAttack(LPBYTE lpRecv, int aIndex)
 		}
 
 		if ( MagicDamageC.SkillGetRequireClass(lpObj->Class, lpObj->m_PlayerData->ChangeUP, lpMagic->m_Skill) < 1 )
+		{
+			gObjUseSkill.RuudDiag(aIndex, lpMagic->m_Skill, "CGMagicAttack: class");
 			return;
+		}
 
 		if ( MagicDamageC.CheckStatus(lpMagic->m_Skill, lpObj->m_PlayerData->GuildStatus) == 0 )
 		{
+			gObjUseSkill.RuudDiag(aIndex, lpMagic->m_Skill, "CGMagicAttack: status");
 			g_Log.AddC(TColor::Red,  "[0x19] CGMagicAttack() - Invalid Status");
 			return;
 		}
 
 		if ( MagicDamageC.CheckKillCount(lpMagic->m_Skill, lpObj->m_btKillCount) < 0 )
 		{
+			gObjUseSkill.RuudDiag(aIndex, lpMagic->m_Skill, "CGMagicAttack: kill count");
 			g_Log.AddC(TColor::Red,  "[0x19] CGMagicAttack() - Invalid KillCount");
 			return;
 		}
 
 		if (lpObj->Teleport && gObjUseSkill.IsSkillUseTeleport(lpMagic->m_Skill) == false)
 		{
+			gObjUseSkill.RuudDiag(aIndex, lpMagic->m_Skill, "CGMagicAttack: teleport");
 			return;
 		}
 	}
@@ -12795,10 +12807,14 @@ void GameProtocol::CGMagicAttack(LPBYTE lpRecv, int aIndex)
 	}
 
 	if ( lpMagic->m_Skill != 24 && gObjUseSkill.SpeedHackCheck(aIndex, lpMagic->m_Skill) == FALSE )	// dump 1405F4B7C passes the skill
+	{
+		gObjUseSkill.RuudDiag(aIndex, lpMagic->m_Skill, "CGMagicAttack: speed check");
 		return;
+	}
 
 	if ( !gCheckSkillDistance(aIndex, usernumber, lpMagic->m_Skill))
 	{
+		gObjUseSkill.RuudDiag(aIndex, lpMagic->m_Skill, "CGMagicAttack: distance");
 		DWORD dwTick = GetTickCount() - lpObj->m_dwSkillDistanceErrorTick;
 		
 		if ( dwTick > (g_iSkillDiatanceKickCheckTime*1000) )
@@ -14651,6 +14667,11 @@ void GameProtocol::CGUseItemRecv(PMSG_USEITEM* lpMsg, int aIndex)
 
 	// Set Pointer
 	citem = &gObj[aIndex].pInventory[pos];
+	// [ContractStone] diagnostic: logs every use request of the Contracts / Contract Stones (20/383..391)
+	if (citem->m_Type >= ITEMGET(20,383) && citem->m_Type <= ITEMGET(20,391))
+	{
+		g_Log.Add("[ContractStone] [%s][%s] use request item %d pos %d target %d", gObj[aIndex].AccountID, gObj[aIndex].Name, citem->m_Type, pos, lpMsg->invenrotyTarget);
+	}
 
 	// The item is ITEM
 	if (citem->IsItem())
