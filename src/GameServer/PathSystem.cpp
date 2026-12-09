@@ -1425,7 +1425,8 @@ float gObjPathPlayerSpeed(LPOBJ lpObj, PATH_WALK_SPEED & Speed)
 
 	if (lpObj->m_BuffEffectCount > 0)
 	{
-		if (gObjCheckUsedBuffEffect(lpObj, BUFFTYPE_DEX_BOOSTER) == true)
+		// ours S22DB-001: no Dex Booster walk speed in a safe zone (as the wings above)
+		if (bSafeZone == false && gObjCheckUsedBuffEffect(lpObj, BUFFTYPE_DEX_BOOSTER) == true)
 		{
 			Speed.fAdd = gObjPathBuffValue();
 		}
