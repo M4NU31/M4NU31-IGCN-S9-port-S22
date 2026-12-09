@@ -7170,8 +7170,6 @@ bool gObjLevelUp(LPOBJ lpObj, UINT64 addexp, int iMonsterType, const char * szEv
 	gObjAutoStatDistribute(lpObj, false);	// dump gObjLevelUp 1406687C0 (14009A880)
 	gObjCalCharacter.CalcCharacter(lpObj->m_Index);
 	g_CMuunSystem.CheckMuunItemConditionLevelUp(lpObj);
-	lpObj->MaxLife += DCInfo.DefClass[ lpObj->Class ].LevelLife;
-	lpObj->MaxMana += DCInfo.DefClass[ lpObj->Class ].LevelMana;
 	lpObj->Life = lpObj->MaxLife + lpObj->AddLife;
 	lpObj->Mana = lpObj->MaxMana + lpObj->AddMana;
 	
