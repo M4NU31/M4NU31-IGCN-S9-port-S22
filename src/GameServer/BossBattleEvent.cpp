@@ -489,6 +489,25 @@ int CBossBattleEvent::GetRemainMinutes()
 	return (tStart == 0) ? 0 : (int)((tStart - tNow) / 60) + 1;
 }
 
+// GM /bbtstart: from CLOSED, the remaining time becomes ToOpen so the entry opens on the next tick
+bool CBossBattleEvent::ForceOpenEntry()
+{
+	if (this->m_bEnable == false || this->m_iState != BOSSBATTLE_STATE_CLOSED)
+	{
+		return false;
+	}
+
+	if (this->m_bEntryOpen == true)
+	{
+		return true;
+	}
+
+	this->m_i64Remain = this->m_iToOpen;
+	this->m_dwTick = GetTickCount();
+	g_Log.Add("[Boss Battle] Entry opened by the GM command");
+	return true;
+}
+
 // dump 1402C46A0 (TimerProcQueue timer 1004): state dispatcher of the event
 void CBossBattleEvent::Run()
 {

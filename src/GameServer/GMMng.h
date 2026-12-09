@@ -33,6 +33,7 @@ struct COMMANDS_DATA
 	char SkinCMD[20];
 	char ForceBCStart[20];
 	char ForceDSStart[20];
+	char ForceBBTStart[20];
 	char ForceCCStart[20];
 	char ForceITStart[20];
 	char WARCMD[20];

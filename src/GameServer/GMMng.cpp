@@ -31,6 +31,7 @@
 #include "DSProtocol.h"
 #include "Crywolf.h"
 #include "BloodCastle.h"
+#include "BossBattleEvent.h"
 #include "DevilSquare.h"
 #include "ChaosCastle.h"
 #include "configread.h"
@@ -128,6 +129,7 @@ void CGMMng::LoadCommandFile(LPSTR file)
 	GetPrivateProfileString("commands", "SkinCMD", "/skin", m_CommandNames.SkinCMD, 20, file);
 	GetPrivateProfileString("commands", "ForceBCStart", "/bcstart", m_CommandNames.ForceBCStart, 20, file);
 	GetPrivateProfileString("commands", "ForceDSStart", "/DSstart", m_CommandNames.ForceDSStart, 20, file);
+	GetPrivateProfileString("commands", "ForceBBTStart", "/bbtstart", m_CommandNames.ForceBBTStart, 20, file);
 	GetPrivateProfileString("commands", "ForceCCStart", "/CCstart", m_CommandNames.ForceCCStart, 20, file);
 	GetPrivateProfileString("commands", "ForceITStart", "/ITstart", m_CommandNames.ForceITStart, 20, file);
 	GetPrivateProfileString("commands", "WARCMD", "/war", m_CommandNames.WARCMD, 20, file);
@@ -1022,6 +1024,7 @@ void CGMMng::Init()
 	this->cCommand.Add(m_CommandNames.SkinCMD, 420);
 	this->cCommand.Add(m_CommandNames.ForceBCStart, 408);
 	this->cCommand.Add(m_CommandNames.ForceDSStart, 409);
+	this->cCommand.Add(m_CommandNames.ForceBBTStart, 419);
 	this->cCommand.Add(m_CommandNames.ForceCCStart, 410);
 	this->cCommand.Add(m_CommandNames.ForceITStart, 411);	// no case in the dump
 	this->cCommand.Add(m_CommandNames.WARCMD, 200);
@@ -3583,6 +3586,28 @@ int CGMMng::ManagementProc(LPOBJ lpObj, char* szCmd, int aIndex)
 				g_ChaosCastle.m_stChaosCastleData[i].m_iCC_REMAIN_MSEC = 350000;
 			}
 			MsgOutput(aIndex, Lang.GetText(lpObj->m_iLangID, 457));
+		}
+		break;
+		case 419: // /bbtstart: opens the Boss Battle Together entry now (CBossBattleEvent::ForceOpenEntry); GM with event modify only
+		{
+			if ((lpObj->Authority & 2) != 2 && (lpObj->Authority & 0x20) != 0x20) /*Check if user is GM*/
+			{
+				return 0;
+			}
+
+			if ((lpObj->GameMaster & GM_EVENT_MODIFY) != GM_EVENT_MODIFY)
+			{
+				MsgOutput(aIndex, Lang.GetText(lpObj->m_iLangID, 453));
+				return 0;
+			}
+
+			if (g_BossBattleEvent.ForceOpenEntry() == false)
+			{
+				MsgOutput(aIndex, "Boss Battle Together is not closed, or it is disabled in BossBattleTogether.xml");
+				return 0;
+			}
+
+			MsgOutput(aIndex, "Boss Battle Together entry is open: the event starts after its ToOpen time");
 		}
 		break;
 		case 412: // ResetSystem.xml (dump CResetManager::ProcessReset); "/reset auto" and "/reset off" with AutoReset. Without

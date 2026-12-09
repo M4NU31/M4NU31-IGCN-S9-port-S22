@@ -133,6 +133,9 @@ public:
 	int GetToStart() { return this->m_iToStart; }	// <Time> minutes, sent in FA:A1
 	int GetPlayDuration() { return this->m_iPlayDuration; }
 	int GetToClose() { return this->m_iToClose; }
+	// GM /bbtstart: opens the entry now (remaining time = ToOpen), so a test does not wait for the schedule. Only while
+	// closed. The start follows ToOpen seconds later, as in a scheduled run; with nobody inside it goes back to the schedule.
+	bool ForceOpenEntry();
 
 private:
 	void SetState(int iState);
