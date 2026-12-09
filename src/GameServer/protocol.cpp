@@ -1507,6 +1507,7 @@ void GameProtocol::CGLiveClient(PMSG_CLIENTTIME* lpClientTime, short aIndex)
 		{
 			g_Log.AddC(TColor::Red, "[%s][%s][%s] ClientHack Detected : Editing AttackSpeed [%d][%d] [%d][%d]", lpObj->AccountID, lpObj->Name, lpObj->m_PlayerData->Ip_addr, lpObj->m_AttackSpeed, lpClientTime->AttackSpeed, lpObj->m_MagicSpeed, lpClientTime->MagicSpeed);
 			AntiHackLog->Output("[%s][%s][%s] ClientHack Detected : Editing AttackSpeed [%d][%d] [%d][%d]", lpObj->AccountID, lpObj->Name, lpObj->m_PlayerData->Ip_addr, lpObj->m_AttackSpeed, lpClientTime->AttackSpeed, lpObj->m_MagicSpeed, lpClientTime->MagicSpeed);
+			AntiHackEvent(lpObj, "ATTACK_SPEED_EDIT", "AttackSpeed server=%d client=%d MagicSpeed server=%d client=%d", lpObj->m_AttackSpeed, lpClientTime->AttackSpeed, lpObj->m_MagicSpeed, lpClientTime->MagicSpeed);
 
 			lpObj->m_AttackSpeedHackDetectedCount++;
 
@@ -1532,6 +1533,7 @@ void GameProtocol::CGLiveClient(PMSG_CLIENTTIME* lpClientTime, short aIndex)
 			{
 				g_Log.AddC(TColor::Red, "[%s][%s] HWID CRC MISMATCH %d : %d", lpObj->AccountID, lpObj->Name, dwCrc, lpClientTime->dwHWIDCrc);
 				AntiHackLog->Output("[%s][%s] HWID CRC MISMATCH %d : %d", lpObj->AccountID, lpObj->Name, dwCrc, lpClientTime->dwHWIDCrc);
+				AntiHackEvent(lpObj, "HWID_MISMATCH", "CRC server=%d client=%d", dwCrc, lpClientTime->dwHWIDCrc);
 				this->GCSendDisableReconnect(aIndex);
 				return;
 			}
@@ -10997,6 +10999,7 @@ void GameProtocol::CGWarehouseUseEnd(int aIndex)
 	if( lpObj->m_btOpenWarehouse == FALSE )
 	{
 		AntiHackLog->Output("[%s][%s] Attempt Multi-Ware dupe", lpObj->AccountID,lpObj->Name);
+		AntiHackEvent(lpObj, "MULTI_WARE_DUPE", "warehouse not open");
 		return;
 	}
 
@@ -20693,6 +20696,7 @@ void GameProtocol::CGReqFileCrcRecv(int aIndex, PMSG_REQ_CRCDATA *aRecv)
 
 		AntiHackLog->Output("[ANTI-HACK] (%s)(%s)(%s) Invalid Game-Client files (Recv/Valid) (Main:%X/%X) (IGC:%X/%X) (Player:%X/%X) (SkillCRC: %X/%X)", lpObj->AccountID, lpObj->Name, lpObj->m_PlayerData->Ip_addr, aRecv->MainExe, g_ConfigRead.antihack.MainCRC,
 			aRecv->IGCDLL, g_ConfigRead.antihack.DLLCRC, aRecv->PlayerBMD, g_ConfigRead.antihack.PlayerCRC,  aRecv->SkillCRC, g_ConfigRead.antihack.SkillCRC);
+		AntiHackEvent(lpObj, "INVALID_CLIENT_FILES", "main=%X/%X igc=%X/%X player=%X/%X skill=%X/%X (recv/valid)", aRecv->MainExe, g_ConfigRead.antihack.MainCRC, aRecv->IGCDLL, g_ConfigRead.antihack.DLLCRC, aRecv->PlayerBMD, g_ConfigRead.antihack.PlayerCRC, aRecv->SkillCRC, g_ConfigRead.antihack.SkillCRC);
 
 		if(g_ConfigRead.antihack.EnableHackDetectMessage == TRUE)
 		{
@@ -22218,6 +22222,7 @@ void GameProtocol::CGReqAntihackBreach(int aIndex, PMSG_ANTIHACK_BREACH *lpMsg)
 
 	AntiHackLog->Output("[%s][%s][%s][%s] AntiHack breach -> Code: %d",
 		lpObj->AccountID, lpObj->Name, lpObj->m_PlayerData->Ip_addr, lpObj->m_PlayerData->HWID, lpMsg->dwErrorCode);
+	AntiHackEvent(lpObj, "BREACH_CODE", "code=%d", lpMsg->dwErrorCode);
 
 	if (g_ConfigRead.antihack.AntiHackBreachDisconnectUser == true)
 	{
@@ -22244,6 +22249,7 @@ void GameProtocol::CGReqAntihackCheck(int aIndex, PMSG_ANTIHACK_CHECK *lpMsg)
 
 		AntiHackLog->Output("[%s][%s][%s][%s] AntiHack breach -> Recv header data is wrong",
 			lpObj->AccountID, lpObj->Name, lpObj->m_PlayerData->Ip_addr, lpObj->m_PlayerData->HWID);
+		AntiHackEvent(lpObj, "BREACH_RECV_HEADER", "recv hook header does not match");
 	}
 
 	else
@@ -27038,6 +27044,7 @@ void GameProtocol::CGRecvHitHackValues(int aIndex, PMSG_SEND_HITHACK_INFO * lpMs
 	{
 		g_Log.AddC(TColor::Red,"[AntiHack][%s][%s][%s] Hit Hack detected", lpObj->m_PlayerData->Ip_addr, lpObj->AccountID, lpObj->Name);
 		AntiHackLog->Output("[AntiHack][%s][%s][%s] Hit Hack detected", lpObj->m_PlayerData->Ip_addr, lpObj->AccountID, lpObj->Name);
+		AntiHackEvent(lpObj, "HIT_HACK", "hit values repeated");
 		GSProtocol.GCSendDisableReconnect(aIndex);
 	}
 
@@ -28468,6 +28475,7 @@ void GameProtocol::CGOverlapItemSplitRequest(PMSG_REQ_OVERLAP_ITEM_SPLIT *lpMsg,
 	if (btCount == 0)	// dump 14061CF63: anti-hack file and log, with the IP
 	{
 		AntiHackLog->Output("(%d)[%s][%s][%s] Attempt to split-item hack", aIndex, lpObj->AccountID, lpObj->Name, lpObj->m_PlayerData->Ip_addr);
+		AntiHackEvent(lpObj, "SPLIT_ITEM", "split item request with count 0");
 		g_Log.AddC(TColor::Red, "(%d)[%s][%s][%s] Attempt to split-item hack", aIndex, lpObj->AccountID, lpObj->Name, lpObj->m_PlayerData->Ip_addr);
 		return;
 	}
@@ -29717,6 +29725,7 @@ void GameProtocol::CGReqFPSCheck(PMSG_REQ_FPS_CHECK *lpMsg, int aIndex)	// dump 
 	{
 		g_Log.AddC(TColor::Red, "[AntiHack][%s][%s][%s] FPS Hack detected FPS: [%d]", lpObj->m_PlayerData->Ip_addr, lpObj->AccountID, lpObj->Name, lpMsg->btFPS);
 		AntiHackLog->Output("[AntiHack][%s][%s][%s] FPS Hack detected FPS: [%d]", lpObj->m_PlayerData->Ip_addr, lpObj->AccountID, lpObj->Name, lpMsg->btFPS);
+		AntiHackEvent(lpObj, "FPS_HACK", "fps=%d", lpMsg->btFPS);
 
 		if ( g_ConfigRead.antihack.DisconnectFPSHack == true )
 		{

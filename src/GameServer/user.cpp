@@ -25793,6 +25793,7 @@ void gObjWalkSpeedCheck(int aIndex)
 				lpObj->AccountID, lpObj->Name, lpData->Ip_addr, lpObj->MapNumber, lpObj->X, lpObj->Y, iXDiff, iYDiff, iMaxAllowed, iBase);
 			AntiHackLog->Output("[ANTI-HACK] [%s][%s][%s] Walk Speed check FAILED [%d][%d][%d] - XDif: %d YDif: %d MaxAllowed: %d (Base: %d)",
 				lpObj->AccountID, lpObj->Name, lpData->Ip_addr, lpObj->MapNumber, lpObj->X, lpObj->Y, iXDiff, iYDiff, iMaxAllowed, iBase);
+			AntiHackEvent(lpObj, "WALK_SPEED", "XDif=%d YDif=%d MaxAllowed=%d Base=%d", iXDiff, iYDiff, iMaxAllowed, iBase);
 		}
 	}
 
@@ -25843,6 +25844,7 @@ void gObjBeAttackSkillCheck(int aIndex, int iSkill)
 		lpObj->AccountID, lpObj->Name, lpData->Ip_addr, lpObj->MapNumber, lpObj->X, lpObj->Y, iSkill, lpData->m_iBeAttackMagicCount, lpData->m_iBeAttackDurationKeyCount);
 	AntiHackLog->Output("[ANTI-HACK] [%s][%s][%s] BeAttack check FAILED [%d][%d][%d], SkillID: %d MagicCount: %d DurationKey: %d",
 		lpObj->AccountID, lpObj->Name, lpData->Ip_addr, lpObj->MapNumber, lpObj->X, lpObj->Y, iSkill, lpData->m_iBeAttackMagicCount, lpData->m_iBeAttackDurationKeyCount);
+	AntiHackEvent(lpObj, "BEATTACK", "SkillID=%d MagicCount=%d DurationKey=%d", iSkill, lpData->m_iBeAttackMagicCount, lpData->m_iBeAttackDurationKeyCount);
 
 	GSProtocol.GCSendDisableReconnect(aIndex);
 }

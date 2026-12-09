@@ -402,6 +402,7 @@ bool CPentagramMixSystem::CheckMixState(LPOBJ lpObj, char *szFunc)
 	{
 		g_Log.AddC(TColor::Red, "[ANTI-HACK] (%d)[%s][%s][%s] Try to use %s without Using NPC", lpObj->m_Index, lpObj->AccountID, lpObj->Name, lpObj->m_PlayerData->Ip_addr, szFunc);
 		AntiHackLog->Output("[ANTI-HACK] (%d)[%s][%s][%s] Try to use %s without Using NPC", lpObj->m_Index, lpObj->AccountID, lpObj->Name, lpObj->m_PlayerData->Ip_addr, szFunc);
+		AntiHackEvent(lpObj, "NPC_BYPASS", "function=%s", szFunc);
 		return false;
 	}
 
@@ -1265,6 +1266,7 @@ BYTE CPentagramMixSystem::EarringItem_UpgradeInInventory(int aIndex, BYTE btEarr
 	{
 		g_Log.AddC(TColor::Red, "[ANTI-HACK] (%d)[%s][%s][%s] Try to use %s without Using NPC", lpObj->m_Index, lpObj->AccountID, lpObj->Name, lpObj->m_PlayerData->Ip_addr, "CPentagramMixSystem::EarringItem_UpgradeInInventory");
 		AntiHackLog->Output("[ANTI-HACK] (%d)[%s][%s][%s] Try to use %s without Using NPC", lpObj->m_Index, lpObj->AccountID, lpObj->Name, lpObj->m_PlayerData->Ip_addr, "CPentagramMixSystem::EarringItem_UpgradeInInventory");
+		AntiHackEvent(lpObj, "NPC_BYPASS", "function=EarringItem_UpgradeInInventory");
 		return 1;
 	}
 

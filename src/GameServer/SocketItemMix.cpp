@@ -187,6 +187,7 @@ void CSocketItemMix::CGReqSocketItemMix(BYTE * aRecv, int aIndex)	// dump 14061B
 			lpObj->m_PlayerData->Ip_addr, s_szHandler[btSubCode]);
 		AntiHackLog->Output("[ANTI-HACK] (%d)[%s][%s][%s] Try to use %s without Using NPC", aIndex, lpObj->AccountID, lpObj->Name,
 			lpObj->m_PlayerData->Ip_addr, s_szHandler[btSubCode]);
+		AntiHackEvent(lpObj, "NPC_BYPASS", "function=%s", s_szHandler[btSubCode]);
 		return;
 	}
 

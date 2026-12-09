@@ -205,6 +205,7 @@ BOOL CObjAttack::Attack(LPOBJ lpObj, LPOBJ lpTargetObj, CMagicInf* lpMagic, int 
 	{
 		g_Log.AddC(TColor::Red, "[Anti-Hack] [%d][%s][%s] Attempt to attack Pandora Twinkle", lpObj->m_Index, lpObj->AccountID, lpObj->Name);
 		AntiHackLog->Output("[Anti-Hack] [%d][%s][%s] Attempt to attack Pandora Twinkle", lpObj->m_Index, lpObj->AccountID, lpObj->Name);
+		AntiHackEvent(lpObj, "PANDORA_ATTACK", "target class=%d", lpTargetObj->Class);
 		return FALSE;
 	}
 

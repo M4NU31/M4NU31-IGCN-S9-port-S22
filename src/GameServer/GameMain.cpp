@@ -8,6 +8,7 @@
 // GS-N 0.99.60T 0x004F4490
 //	GS-N	1.00.18	JPN	0x0051FE00	-	Completed
 #include "stdafx.h"
+#include <stdarg.h>
 #include "DynamicOptionSystem.h"
 #include "CustomBuffSystem.h"
 #include "EGSetBonus.h"
@@ -363,6 +364,7 @@ CLogToFile * GMLog;
 CLogToFile * MsgLog;
 CLogToFile * TradeLog;
 CLogToFile * AntiHackLog;
+CLogToFile * AntiHackEventLog;
 CLogToFile * BotShopLog;
 CLogToFile * SerialCheck;
 CLogToFile * TradePacketTraceLog;
@@ -403,6 +405,7 @@ void GameMainInit(HWND hWnd)
 	TradeLog = new CLogToFile("TRADE_LOG", g_ConfigRead.server.GetTradeLogPath(), iLogSize, g_ConfigRead.server.IsLogChannelCreate(LOG_CHANNEL_TRADE));
 	MsgLog = new CLogToFile("MSG_LOG", g_ConfigRead.server.GetMsgLogPath(), iLogSize, g_ConfigRead.server.IsLogChannelCreate(LOG_CHANNEL_MESSAGE));
 	AntiHackLog = new CLogToFile("ANTIHACK_LOG", g_ConfigRead.server.GetAntiHackLogPath(), iLogSize, g_ConfigRead.server.IsLogChannelCreate(LOG_CHANNEL_ANTIHACK));
+	AntiHackEventLog = new CLogToFile("ANTIHACK_EVENTS", g_ConfigRead.server.GetAntiHackLogPath(), iLogSize, g_ConfigRead.server.IsLogChannelCreate(LOG_CHANNEL_ANTIHACK));
 	BotShopLog = new CLogToFile("BOT_SHOP_LOG", g_ConfigRead.server.GetBotShopLogPath(), iLogSize, g_ConfigRead.server.IsLogChannelCreate(LOG_CHANNEL_BOTSHOP));
 	SerialCheck = new CLogToFile("SERIAL_CHECK_LOG", g_ConfigRead.server.GetSerialCheckLogPath(), iLogSize, g_ConfigRead.server.IsLogChannelCreate(LOG_CHANNEL_SERIALCHECK));
 	TradePacketTraceLog = new CLogToFile("TRADE_PROTOCOL_TRACE", g_ConfigRead.server.GetLogChannelPath(LOG_CHANNEL_TRADEPACKETTRACE), iLogSize,
@@ -530,6 +533,27 @@ void GameMainInit(HWND hWnd)
 		g_OffLevel.StartThread();
 	}
 }
+
+// Fixed-field copy of each anti-hack detection, in the ANTIHACK_EVENTS log next to the ANTIHACK_LOG file. One line per
+// detection: check | acc | name | ip | hwid | map | pos | detail, so it can be filtered with a search or a script.
+void AntiHackEvent(LPOBJ lpObj, const char* szCheck, const char* szFormat, ...)
+{
+	if (AntiHackEventLog == NULL || lpObj == NULL)
+	{
+		return;
+	}
+
+	char szDetail[512];
+	va_list lpArguments;
+
+	va_start(lpArguments, szFormat);
+	_vsnprintf(szDetail, sizeof(szDetail) - 1, szFormat, lpArguments);
+	va_end(lpArguments);
+	szDetail[sizeof(szDetail) - 1] = 0;
+
+	AntiHackEventLog->Output("check=%s | acc=%s | name=%s | ip=%s | hwid=%s | map=%d | pos=%d,%d | %s", (LPSTR)szCheck, lpObj->AccountID, lpObj->Name, lpObj->m_PlayerData->Ip_addr, lpObj->m_PlayerData->HWID, lpObj->MapNumber, lpObj->X, lpObj->Y, szDetail);
+}
+
 
 int GetWarehouseUsedHowMuch(int UserLevel, BOOL IsLock)
 {

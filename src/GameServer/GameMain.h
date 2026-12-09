@@ -248,6 +248,9 @@ extern CLogToFile * GMLog;
 extern CLogToFile * MsgLog;
 extern CLogToFile * TradeLog;
 extern CLogToFile * AntiHackLog;
+
+extern CLogToFile * AntiHackEventLog;	// fixed-field detections, see AntiHackEvent
+void AntiHackEvent(LPOBJ lpObj, const char* szCheck, const char* szFormat, ...);
 extern CLogToFile * BotShopLog;
 extern CLogToFile * SerialCheck;
 extern CLogToFile * TradePacketTraceLog;	// [Logs] TradePacketTrace: packets of the users while trading (dump 140401EC0)

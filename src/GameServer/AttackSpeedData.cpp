@@ -763,6 +763,7 @@ int CAttackSpeedData::CheckModel(int aIndex, int iSkill, bool bMagic)
 			AntiHackLog->Output("[AttackSpeedData][%d][%s][%s] Skill[%d/%d] Class[%d] Speed[%d/%d] Action[%d] ActionTime[%d] Early[%I64d] Credit[%d]",
 				aIndex, lpObj->AccountID, lpObj->Name, iRecvSkill, State.iCacheBaseSkill, lpObj->Class, lpObj->m_AttackSpeed, lpObj->m_MagicSpeed,
 				State.iCacheAction, iTime, i64Early, State.iCredit);
+			AntiHackEvent(lpObj, "ATTACK_SPEED_TABLE", "Skill=%d/%d Class=%d Speed=%d/%d Action=%d ActionTime=%d Early=%I64d Credit=%d", iRecvSkill, State.iCacheBaseSkill, lpObj->Class, lpObj->m_AttackSpeed, lpObj->m_MagicSpeed, State.iCacheAction, iTime, i64Early, State.iCredit);
 
 			if (g_ConfigRead.antihack.SpeedHackTableDebugLog == true)
 			{
