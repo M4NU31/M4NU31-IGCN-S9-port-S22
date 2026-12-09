@@ -4,6 +4,19 @@ Changes to this repository compared with the original server suite and client DL
 
 When you contribute, add a line under the newest dated heading in the matching section: what was wrong (or what is new), the cause if known, and any setting it introduces.
 
+## 2026-12-09
+
+### GameServer
+
+- **Ruud skill items did not work for every class.** Skill beads, orbs and scrolls, and the Elf's Dex Booster Bead, were refused for some classes. `CMagicDamage::GetSkillByItem` (`MagicDamage.cpp`) finds the skill an item teaches: SkillRequire.xml first, then a table of the S22 skill items that have no SkillRequire row. The use check (`protocol.cpp`) accepts every group 12 skill item, and group 16 and higher no longer fall into the scroll branch. Skill scrolls 290-292 teach skills 724-726 (`GetSkillNumberInex`, `MagicInf.cpp`). Under test: use each item on each class.
+- **Contract Stones could not be used.** Contracts (20/383-387) and Contract Stones (20/388-391) apply their buff when they are used (`CGUseItemRecv`, `protocol.cpp`). Only one of the boosting buffs 455-458 can be active at a time, and the item is used up only when its buff was applied. The MU Helper (`OfflineLevelling.cpp`) follows the same rules. Buffs 450-458 are counted by `CalcCharacter` (`gObjIsCalcCharacterBuff`, `BuffEffectSlot.cpp`).
+- **Level-up counted the class HP and MP twice.** `gObjLevelUp` (`user.cpp`) added `LevelLife` and `LevelMana` to `MaxLife` and `MaxMana` after `CalcCharacter`, which already includes them.
+- **Dex Booster walk speed in safe zones.** `gObjPathPlayerSpeed` (`PathSystem.cpp`) skips the Dex Booster walk speed in a safe zone, as it already does for the wings. The client part is in the Client DLL section.
+
+### Client DLL (IGC.dll)
+
+- **Dex Booster walk speed in towns.** The walk speed buff check at `main.exe` 0x011526EF (`WalkSpeedFix.cpp`) skips the Dex Booster bonus on safe-zone tiles. The hero's tile (+0x188 / +0x18C) is read from the attribute table at 0x0BA374E8 (bit 0). Each change of state is logged to `WalkSpeedFix.log` in the client folder. Under test: walk in Lorencia, Noria and Devias, then outside them, and check the log.
+
 ## 2026-12-08
 
 ### GameServer
@@ -88,7 +101,6 @@ When you contribute, add a line under the newest dated heading in the matching s
 
 ### Client DLL (IGC.dll)
 
-- **Window size.** `config.ini` `[Display] Width` and `Height` set the game resolution in windowed mode (0 = the game's own choice). The game itself always fell back to 800x600.
 - **Debug trace.** `config.ini` `[Debug] TraceIO = 1` writes `TraceIO-<pid>.log` (registry, file and window calls). Off by default.
 - **Window title suffix.** Optional `<Main GameWindowSuffix="...">` in `ServerInfo.xml`. Absent = the client's default "- Powered by IGCN"; empty = the window name only.
 - **Discord Rich Presence.** Optional `<Discord Enabled AppID LargeImage LargeText MenuText ShowMap>` in `ServerInfo.xml`. It shows the character, level, master level, resets and map. Off when the node or the AppID is missing.
@@ -96,6 +108,5 @@ When you contribute, add a line under the newest dated heading in the matching s
 
 ### Known issues
 
-- Full screen mode crashes the client; use windowed mode.
 - Arca and BattleCore servers not set up or tested.
 - The chaos machine item list still uses the old 6-byte header; it may show wrong items, as the warehouse did.
