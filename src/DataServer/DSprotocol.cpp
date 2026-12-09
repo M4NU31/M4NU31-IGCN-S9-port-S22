@@ -1818,6 +1818,10 @@ void CDataServerProtocol::JGGetCharacterInfo(int aIndex, SDHP_DBCHARINFOREQUEST 
 
 				if (sqlResult == SQL_NO_DATA)
 				{
+					// A character with no saved settings yet gets the main's own default option bits (0x1D, the value the main
+					// saves the first time the option window is touched). A zero byte turns every option off, the name
+					// display included, so a new character saw no names until its options were saved once.
+					pSkillKeyData.GameOption = 0x1D;
 					bSendOptionData = true;
 				}
 				else
