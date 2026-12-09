@@ -991,10 +991,24 @@ void COfflineLevelling::UseBuffs(LPOBJ lpObj, OFF_LEVEL_PLAYERS * lpPlayer)
 				continue;
 			}
 
+			// ours S22IT-001: the Contract Stones (buffs 455..458) are one boosting buff at a time, as on the right click
+			if (lpBuff->BuffIndex >= 455 && lpBuff->BuffIndex <= 458 &&
+				(gObjCheckUsedBuffEffect(lpObj, 455) == true || gObjCheckUsedBuffEffect(lpObj, 456) == true ||
+				gObjCheckUsedBuffEffect(lpObj, 457) == true || gObjCheckUsedBuffEffect(lpObj, 458) == true))
+			{
+				continue;
+			}
+
 			int iItemCode = ITEMGET(lpBuff->ItemType, lpBuff->ItemIndex);
 			int iPos = this->FindInventoryItem(lpObj, 0, iItemCode, iItemCode);
 
 			if (iPos == -1)
+			{
+				continue;
+			}
+
+			// ours S22IT-001: the item is only used up when the buff was applied
+			if (gObjAddBuffEffect(lpObj, lpBuff->BuffIndex) == false)
 			{
 				continue;
 			}
@@ -1005,8 +1019,6 @@ void COfflineLevelling::UseBuffs(LPOBJ lpObj, OFF_LEVEL_PLAYERS * lpPlayer)
 				lpObj->pInventory[iPos].Clear();
 				GSProtocol.GCInventoryItemDeleteSend(lpObj->m_Index, iPos, 1);
 			}
-
-			gObjAddBuffEffect(lpObj, lpBuff->BuffIndex);
 		}
 	}
 

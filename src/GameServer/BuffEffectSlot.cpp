@@ -437,6 +437,7 @@ bool gObjIsCalcCharacterBuff(int iBuffIndex)
 		case 330: case 331: case 332: case 333: case 334: case 335: case 336:
 		case 365: case 366: case 367: case 368: case 369: case 370: case 371: case 372: case 373: case 380: case 381: case 382:
 		case 395: case 396: case 397: case 398: case 399: case 402: case 424: case 425: case 427: case 436: case 437:
+		case 450: case 451: case 452: case 453: case 454: case 455: case 456: case 457: case 458:	// ours S22IT-001: Contracts / Contract Stones (HP, MP, AG, speed)
 			return true;
 	}
 

@@ -16280,6 +16280,44 @@ void GameProtocol::CGUseItemRecv(PMSG_USEITEM* lpMsg, int aIndex)
 		}
 
 		
+		// Contracts 20/383..387 (buffs 450..454) and Contract Stones 20/388..391 (S22 ItemOptionManager section 84, BuffEffectManager
+		// buffs 455..458): the stones are one boosting buff at a time (ours S22IT-001)
+		else if (citem->m_Type >= ITEMGET(20,383) && citem->m_Type <= ITEMGET(20,391))
+		{
+			if (citem->m_Type >= ITEMGET(20,388) && (gObjCheckUsedBuffEffect(&gObj[aIndex], 455) == TRUE || gObjCheckUsedBuffEffect(&gObj[aIndex], 456) == TRUE ||
+				gObjCheckUsedBuffEffect(&gObj[aIndex], 457) == TRUE || gObjCheckUsedBuffEffect(&gObj[aIndex], 458) == TRUE))
+			{
+				g_Log.Add("[ContractStone] [%s][%s] refused: a boosting buff is already active", gObj[aIndex].AccountID, gObj[aIndex].Name);
+				GCReFillSend(aIndex, gObj[aIndex].Life, 0xFD, 1, gObj[aIndex].iShield);
+				return;
+			}
+
+			LPBUFF_EFFECT_DATE lpBuffData = g_BuffEffectSlot.GetEffectDataFromItemCode(citem->m_Type);
+
+			if (lpBuffData == NULL)
+			{
+				g_Log.Add("[ContractStone] [%s][%s] refused: no buff data for item %d", gObj[aIndex].AccountID, gObj[aIndex].Name, citem->m_Type);
+				GCReFillSend(aIndex, gObj[aIndex].Life, 0xFD, 1, gObj[aIndex].iShield);
+				return;
+			}
+
+			if (gObjAddBuffEffect(&gObj[aIndex], lpBuffData->BuffIndex) == false)
+			{
+				g_Log.Add("[ContractStone] [%s][%s] refused: gObjAddBuffEffect failed for buff %d", gObj[aIndex].AccountID, gObj[aIndex].Name, lpBuffData->BuffIndex);
+				GCReFillSend(aIndex, gObj[aIndex].Life, 0xFD, 1, gObj[aIndex].iShield);
+				return;
+			}
+
+			g_Log.Add("[ContractStone] [%s][%s] applied buff %d from item %d", gObj[aIndex].AccountID, gObj[aIndex].Name, lpBuffData->BuffIndex, citem->m_Type);
+
+			if (!gObjSearchItemMinus(&gObj[aIndex], pos, 1))
+			{
+				gObjInventoryItemSet(aIndex, pos, -1);
+				gObj[aIndex].pInventory[pos].Clear();
+				GCInventoryItemDeleteSend(aIndex, pos, 1);
+			}
+		}
+
 		else
 		{
 			g_Log.Add("error-L3 : %s return %s %d %d %s",
