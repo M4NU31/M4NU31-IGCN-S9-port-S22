@@ -3643,7 +3643,7 @@ void DGAnsGensReward(_tagPMSG_ANS_GENS_REWARD_EXDB *lpMsg)
 
 	 		else
 	 		{
-		 		btResult = 3;
+		 		btResult = g_GensSystem.HasGensReward(lpMsg->iGensClass) ? 3 : 2;	// 2 = not eligible (the class has no reward, as Webzen), 3 = inventory full
 	 		}
 		}
 

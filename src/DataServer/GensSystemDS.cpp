@@ -546,7 +546,26 @@ void CGensSystemDS::GDReqGensRewardDay(int aIndex, _tagPMSG_REQ_GENS_REWARD_DAY 
 
 	pMsg.bIndexH = aRecv->bIndexH;
 	pMsg.bIndexL = aRecv->bIndexL;
-	pMsg.iRewardDay = ( st.wDay >= this->m_iRewardStartDay && st.wDay <= this->m_iRewardEndDay ) ? 1 : 0;
+	pMsg.iRewardDay = 0;
+
+	if ( st.wDay >= this->m_iRewardStartDay && st.wDay <= this->m_iRewardEndDay )
+	{
+		char szName[11] = { 0 };
+		memcpy(szName, aRecv->Name, sizeof(szName) - 1);
+
+		this->m_GensDB.ExecQuery("EXEC IGC_GensRewardCheck '%s'", SQL_ESCAPE(szName));
+
+		if ( this->m_GensDB.Fetch() != SQL_NO_DATA )
+		{
+			int iReward = this->m_GensDB.GetAsInteger("Reward");
+			int iClass = this->m_GensDB.GetAsInteger("Class");
+
+			// the same test as the claim: flagged for a reward, and the class has a reward item
+			pMsg.iRewardDay = ( iReward == 1 && iClass >= 1 && iClass <= MAX_GENS_CLASS && this->m_RankingData[iClass - 1].iRewardItemCount > 0 ) ? 1 : 0;
+		}
+
+		this->m_GensDB.Close();
+	}
 
 	DataSend(aIndex, (LPBYTE)&pMsg, pMsg.h.size);
 

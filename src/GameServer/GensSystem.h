@@ -78,6 +78,7 @@ public:
 	int ReqExDBGensRewardComplete(LPOBJ lpObj);
 	int SendGensReward(LPOBJ lpObj, BYTE btResult);
 	int SendGensRewardItem(LPOBJ lpObj, int iGensClass);
+	bool HasGensReward(int iGensClass);	// the class has a ranking reward item (RewardItemCount > 0 in GensSystem.xml)
 	bool GensRewardInventoryCheck(LPOBJ lpObj, int iItemCount);
 	int LoadData(char *lpszFileName);
 	int ReqGensRewardDay(LPOBJ lpObj);

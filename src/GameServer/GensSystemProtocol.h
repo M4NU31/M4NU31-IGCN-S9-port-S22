@@ -297,6 +297,7 @@ struct _tagPMSG_REQ_GENS_REWARD_DAY
 {
 	PBMSG_HEAD2 h;
 	BYTE bIndexH, bIndexL;
+	char Name[11];	// the character, to check its reward (Webzen: the notice only when a reward can be claimed)
 };
 
 #endif

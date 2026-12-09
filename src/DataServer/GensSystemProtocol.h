@@ -194,6 +194,7 @@ struct _tagPMSG_REQ_GENS_REWARD_DAY
 	PBMSG_HEAD2 h;			// +0x00
 	BYTE bIndexH;			// +0x04
 	BYTE bIndexL;			// +0x05
+	char Name[11];		// +0x06 the character, to check its reward
 };
 
 // F8:14 ExDB -> GS (140047CE0)

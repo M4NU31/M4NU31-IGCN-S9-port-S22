@@ -1226,6 +1226,13 @@ int GensSystem::SendGensReward(LPOBJ lpObj, unsigned char btResult)
 };
 
 //-> Completed
+bool GensSystem::HasGensReward(int iGensClass)
+{
+	int iArrayClass = iGensClass - 1;
+
+	return iArrayClass >= 0 && iArrayClass < MAX_GENS_CLASS && this->m_GensRanking[iArrayClass].RewardItemCount > 0;
+}
+
 int GensSystem::SendGensRewardItem(LPOBJ lpObj, int iGensClass)
 {
 	int iArrayClass = iGensClass-1;
@@ -1436,6 +1443,8 @@ int GensSystem::ReqGensRewardDay(LPOBJ lpObj)
 	PHeadSubSetB((LPBYTE)&pMsg, 0xF8, 0x13, sizeof(pMsg));
 	pMsg.bIndexH = SET_NUMBERH(lpObj->m_Index);
 	pMsg.bIndexL = SET_NUMBERL(lpObj->m_Index);
+	memset(pMsg.Name, 0, sizeof(pMsg.Name));
+	strncpy(pMsg.Name, lpObj->Name, sizeof(pMsg.Name) - 1);
 
 	return wsExDbCli.DataSend((char*)&pMsg, pMsg.h.size);
 };
