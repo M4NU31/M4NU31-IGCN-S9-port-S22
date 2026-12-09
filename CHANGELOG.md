@@ -12,6 +12,16 @@ When you contribute, add a line under the newest dated heading in the matching s
 - **Contract Stones could not be used.** Contracts (20/383-387) and Contract Stones (20/388-391) apply their buff when they are used (`CGUseItemRecv`, `protocol.cpp`). Only one of the boosting buffs 455-458 can be active at a time, and the item is used up only when its buff was applied. The MU Helper (`OfflineLevelling.cpp`) follows the same rules. Buffs 450-458 are counted by `CalcCharacter` (`gObjIsCalcCharacterBuff`, `BuffEffectSlot.cpp`).
 - **Level-up counted the class HP and MP twice.** `gObjLevelUp` (`user.cpp`) added `LevelLife` and `LevelMana` to `MaxLife` and `MaxMana` after `CalcCharacter`, which already includes them.
 - **Dex Booster walk speed in safe zones.** `gObjPathPlayerSpeed` (`PathSystem.cpp`) skips the Dex Booster walk speed in a safe zone, as it already does for the wings. The client part is in the Client DLL section.
+- **Anti-hack detections in a fixed-field log.** `AntiHackEvent()` (`GameMain.cpp`) writes each detection to `ANTIHACK_EVENTS`, next to `ANTIHACK_LOG`: check, account, name, IP, HWID, map, position and detail. The old log lines are unchanged.
+- **`/bbtstart` GM command.** Opens the Boss Battle Together entry when the event is closed, instead of waiting for the schedule (`CBossBattleEvent::ForceOpenEntry`). Command name in the commands section of the GM command file.
+- **Gens reward notice only when a reward can be claimed.** The day check asks `IGC_GensRewardCheck` whether the character is flagged and the class has a reward item. The claim answers 2 for not eligible and 3 for a full inventory (`GensSystemDS.cpp`, `EDSProtocol.cpp`).
+- **Shop buy prices include the store tax** (x3 on the Arca Battle server), as `CGBuyRequestRecv` charges them (`GCPriceSend`, `Shop.cpp`).
+- **Blood Castle countdown sent once.** Market ran the same timer, so every minute reached the group twice. Only the Regular server sends it now (`BloodCastle.cpp`).
+- **Ruud and contract use diagnostics.** Logs why a Ruud cast was rejected (`RuudDiag`) and every Contract use request (`[ContractStone]`). Diagnostics only.
+
+### DataServer
+
+- **New characters see names until their options are saved.** A character without a saved option row got zero option bits, which turns the name display off. It gets the default bits 0x1D (`JGGetCharacterInfo`, `DSprotocol.cpp`).
 
 ### Client DLL (IGC.dll)
 
