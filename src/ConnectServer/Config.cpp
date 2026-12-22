@@ -50,7 +50,7 @@ CConfig::CConfig()
 	this->UseAutoUpdate = false;
 	strcpy_s(this->VersionFile, "version.dat");
 	strcpy_s(this->Version, "1.05.91");
-	strcpy_s(this->HostURL, "192.168.1.2");
+	strcpy_s(this->HostURL, "127.0.0.1");
 	strcpy_s(this->FTPLogin, "muonline");
 	strcpy_s(this->FTPPassword, "muonline");
 	this->FTPPort = 21;
@@ -92,7 +92,7 @@ void CConfig::ReadAutoUpdate()
 	this->UseAutoUpdate = ConfigReadBool("AutoUpdate", "UseAutoUpdate", false);
 	ConfigReadString("AutoUpdate", "Version", "1.05.91", this->Version, sizeof(this->Version));
 	ConfigReadString("AutoUpdate", "VersionFile", "version.dat", this->VersionFile, sizeof(this->VersionFile));
-	ConfigReadString("AutoUpdate", "HostURL", "192.168.1.2", this->HostURL, sizeof(this->HostURL));
+	ConfigReadString("AutoUpdate", "HostURL", "127.0.0.1", this->HostURL, sizeof(this->HostURL));
 	ConfigReadString("AutoUpdate", "FTPLogin", "muonline", this->FTPLogin, sizeof(this->FTPLogin));
 	ConfigReadString("AutoUpdate", "FTPPassword", "muonline", this->FTPPassword, sizeof(this->FTPPassword));
 	this->FTPPort = GetPrivateProfileInt("AutoUpdate", "FTPPort", 21, CONFIG_FILE);

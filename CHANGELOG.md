@@ -14,6 +14,10 @@ When you contribute, add a line under the newest dated heading in the matching s
 - **Admin-only commands and permanent panels.** `/vincular`, `/desvincular`, `/micuenta`, `/personaje-principal` and `/personaje` stay available to everyone. `/online`, `/estado`, `/top`, `/eventos` and the new `/canal` are limited to the Administrator permission (`default_member_permissions = 8`), so normal users do not see them, and the bot checks the permission again when they run. `/estado [channel]`, `/top [channel]` and `/eventos [channel]` post a permanent message in the given channel (or the current one) and keep it updated; the channel and message ID are saved in `DiscordBot.ini`. `/online` answers the admin privately.
 - **Notification channels set from Discord.** `/canal` sets or turns off the channels for links, events, bosses and announcements (`type`, optional `channel`, optional `active`). The change applies at once and is saved in `[Notifications]` of `DiscordBot.ini`. Account link and unlink notices are only posted after a links channel is set. Backup: `_backups\DISCORDBOT_PANELS_20261218_1842`.
 
+### ConnectServer
+
+- **Build shipped with a private LAN address.** The built-in default of `[AutoUpdate] HostURL` was the LAN address of the development machine, compiled into `IGC.ConnectServer.exe`. The default is now `127.0.0.1`. The `HostURL` setting in `Config.ini` is unchanged, so a server that sets it keeps its value. Changed in `src\ConnectServer\Config.cpp` and `Config.h`.
+
 ## 2026-12-17
 
 ### Server Data / Config

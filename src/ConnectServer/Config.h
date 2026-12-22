@@ -27,7 +27,7 @@ public:
 	bool UseAutoUpdate;				// +0x38 [AutoUpdate] UseAutoUpdate (false)
 	char VersionFile[20];			// +0x40 [AutoUpdate] VersionFile ("version.dat")
 	char Version[9];				// +0x60 [AutoUpdate] Version ("1.05.91")
-	char HostURL[100];				// +0x80 [AutoUpdate] HostURL ("192.168.1.2")
+	char HostURL[100];				// +0x80 [AutoUpdate] HostURL ("127.0.0.1")
 	char FTPLogin[20];				// +0xA0 [AutoUpdate] FTPLogin ("muonline")
 	char FTPPassword[20];			// +0xC0 [AutoUpdate] FTPPassword ("muonline"; the 9.5 key was FTPPasswd)
 	WORD FTPPort;					// +0xE0 [AutoUpdate] FTPPort (21)
