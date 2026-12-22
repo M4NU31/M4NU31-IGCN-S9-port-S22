@@ -90,11 +90,10 @@ int CServerMng::AddServer(SOCKET Socket, char* Ip, int ServerIndex, eSERVER_TYPE
 	this->m_iServerCount++;
 	this->m_iSearchIndex++;
 
-	if (eServerType == ST_EXDATASERVER)
-	{
-		// Proven callback only invalidates cached guild-data flags; no send.
-		ExDBServerConnect(ServerIndex);
-	}
+	// STAB1 fix: ExDBServerConnect takes m_EXDSProtocol.m_UserDataLock. Called here it ran under criti[eType] + scriti,
+	// the reverse of the EX dispatch order (m_UserDataLock -> DataSend -> criti/scriti): DataServer deadlock seen
+	// 2026-12-15 16:56 when several GameServers connected at once. It is now called by the accept thread after both
+	// locks are released (giocp.cpp, IocpServerWorker).
 
 	g_Log.Add(LOG_MAIN, "[ServerMng] Connect : Index : %d - IP : %s - ServerType : %d", ServerIndex, Ip, eServerType);
 

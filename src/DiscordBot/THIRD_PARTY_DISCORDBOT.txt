@@ -1,0 +1,5 @@
+IGC.DiscordBot - third-party components
+
+WinHTTP, ODBC, Common Controls: Windows system libraries (part of Windows / the Windows SDK).
+pugixml 1.8 (src\Library\Pugixml): MIT License, see src\Library\Pugixml\readme.txt and THIRD_PARTY.md.
+JSON reader: written for this project, no external library.

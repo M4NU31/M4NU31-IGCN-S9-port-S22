@@ -1694,6 +1694,11 @@ void CSeasonPassMng::SetPassType(int aIndex, BYTE btType)
 		(btType == SEASONPASS_TYPE_GOLD) ? "Gold" : ((btType == SEASONPASS_TYPE_PREMIUM) ? "Premium" : "MU"));
 
 	this->GCSendPassType(aIndex, (btType == SEASONPASS_TYPE_GOLD || btType == SEASONPASS_TYPE_PREMIUM) ? 1 : 0);
+
+	// MUB-38 fix: 34:0E only says paid pass yes/no, so the Premium pass was not shown until relog; 34:13 carries btGold/btPremium
+	this->GCSendPassInfo(aIndex);
+	// MUB-38 fix: save the new pass type now; it was only saved at logout, so a crash could lose the consumed voucher
+	this->GDReqSave(aIndex);
 }
 
 // S22 IGC.GameServer_R_dump.exe sub_1404889E0: called by gObjMonsterStateProc (140428B8D) with the dead monster; with the

@@ -1440,14 +1440,22 @@ void CObjUseSkill::UseSkill(int aIndex, int aTargetIndex, CMagicInf * lpMagic)
 
 		if(usebp >= 0)
 		{
+			// MUB-37 fix: save the levels before the skill runs; a kill inside RunningSkill can level up and refill mana/AG
+			int iLevelBefore = lpObj->Level;
+			int iMasterLevelBefore = (lpObj->m_PlayerData != NULL) ? lpObj->m_PlayerData->MasterLevel : 0;
+
 			if(this->RunningSkill(aIndex,aTargetIndex,lpMagic,bCombo)==1)
 			{
 				lpObj->UseMagicNumber = lpMagic->m_Skill;
 				lpObj->UseMagicTime = GetTickCount();
 				lpObj->UseMagicCount = 0;
 
-				lpObj->Mana = usemana;
-				lpObj->BP = usebp;
+				// MUB-37 fix: if the skill caused a (master) level up, keep the refilled values instead of the mana/AG computed before the skill
+				if (lpObj->Level <= iLevelBefore && (lpObj->m_PlayerData == NULL || lpObj->m_PlayerData->MasterLevel <= iMasterLevelBefore))
+				{
+					lpObj->Mana = usemana;
+					lpObj->BP = usebp;
+				}
 
 				GSProtocol.GCManaSend(aIndex,lpObj->Mana,0xFF,0,lpObj->BP);
 			}

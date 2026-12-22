@@ -10,6 +10,8 @@
 #include "ResetSystem.h"
 #include "PersonalStore.h"
 #include "GMMng.h"
+#include "ArcaBattle.h"	// ARCACMD
+#include "DiscordLink.h"	// DISCORDLINK
 #include "LogToFile.h"
 #include "TLog.h"
 #include "GameMain.h"
@@ -172,6 +174,9 @@ void CGMMng::LoadCommandFile(LPSTR file)
 	GetPrivateProfileString("commands", "KanturuSetStandbyCMD", "/ktstandby", m_CommandNames.KanturuSetStandbyCMD, 20, file);
 	GetPrivateProfileString("commands", "KanturuSetMayaCMD", "/ktmaya", m_CommandNames.KanturuSetMayaCMD, 20, file);
 	GetPrivateProfileString("commands", "KanturuSetTowerCMD", "/kttower", m_CommandNames.KanturuSetTowerCMD, 20, file);
+	GetPrivateProfileString("commands", "ArcaStartCMD", "/arcastart", m_CommandNames.ArcaStartCMD, 20, file);	// ARCACMD
+	GetPrivateProfileString("commands", "ArcaStateCMD", "/arcastate", m_CommandNames.ArcaStateCMD, 20, file);	// ARCACMD
+	GetPrivateProfileString("commands", "DiscordLinkCMD", "/discord", m_CommandNames.DiscordLinkCMD, 20, file);	// DISCORDLINK
 	GetPrivateProfileString("commands", "BanCharCMD", "/banchar", m_CommandNames.BanCharCMD, 20, file);
 	GetPrivateProfileString("commands", "UnBanCharCMD", "/unbanchar", m_CommandNames.UnBanCharCMD, 20, file);
 	GetPrivateProfileString("commands", "BanAccCMD", "/banacc", m_CommandNames.BanAccCMD, 20, file);
@@ -1076,6 +1081,9 @@ void CGMMng::Init()
 		this->cCommand.Add(m_CommandNames.KanturuSetTowerCMD, 415);
 	}
 
+	this->cCommand.Add(m_CommandNames.ArcaStartCMD, 460);	// ARCACMD
+	this->cCommand.Add(m_CommandNames.ArcaStateCMD, 461);	// ARCACMD
+	this->cCommand.Add(m_CommandNames.DiscordLinkCMD, 570);	// DISCORDLINK
 	this->cCommand.Add(m_CommandNames.BanCharCMD, 426);
 	this->cCommand.Add(m_CommandNames.UnBanCharCMD, 427);
 	this->cCommand.Add(m_CommandNames.BanAccCMD, 424);
@@ -3588,6 +3596,38 @@ int CGMMng::ManagementProc(LPOBJ lpObj, char* szCmd, int aIndex)
 			MsgOutput(aIndex, Lang.GetText(lpObj->m_iLangID, 457));
 		}
 		break;
+		case 460: // ARCACMD /arcastart: Arca War -> master registration now; GM with event modify only
+		case 461: // ARCACMD /arcastate <n>: Arca War -> state n (1..10)
+		{
+			if ((lpObj->Authority & 2) != 2 && (lpObj->Authority & 0x20) != 0x20) /*Check if user is GM*/
+			{
+				return 0;
+			}
+
+			if ((lpObj->GameMaster & GM_EVENT_MODIFY) != GM_EVENT_MODIFY)
+			{
+				MsgOutput(aIndex, Lang.GetText(lpObj->m_iLangID, 453));
+				return 0;
+			}
+
+			if (command_number == 460)
+			{
+				g_ArcaBattle.GmCommandRequest(0, 0, aIndex);
+			}
+			else
+			{
+				char * szArcaState = GetTokenString();
+
+				if (szArcaState == NULL)
+				{
+					MsgOutput(aIndex, "[ArcaWar] Usage: /arcastate <1..10> (1 sync, 2 closed, 3 master reg, 4 member reg, 5 ready, 6 party, 7 playing, 8 result, 9 channel close, 10 end)");
+					return 0;
+				}
+
+				g_ArcaBattle.GmCommandRequest(1, (BYTE)atoi(szArcaState), aIndex);
+			}
+		}
+		break;
 		case 419: // /bbtstart: opens the Boss Battle Together entry now (CBossBattleEvent::ForceOpenEntry); GM with event modify only
 		{
 			if ((lpObj->Authority & 2) != 2 && (lpObj->Authority & 0x20) != 0x20) /*Check if user is GM*/
@@ -5350,6 +5390,10 @@ int CGMMng::ManagementProc(LPOBJ lpObj, char* szCmd, int aIndex)
 			GMSetCharacterValue(lpObj, command_number, szCmdNames[command_number - 600], szName, szValue);
 		}
 			return 0;
+
+		case 570: // DISCORDLINK /discord <code>: account linking with IGC.DiscordBot (any player)
+			g_DiscordLink.Command(aIndex, this->GetTokenString());
+			break;
 
 		case 566: // AutoStatCMD /autostat
 			return this->AutoStatCommand(lpObj);

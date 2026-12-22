@@ -13,6 +13,7 @@
 #include "DelayHandler.h"
 #include "AllowedIPList.h"
 #include "Sprotocol.h"
+#include "Hooks.h"	// STAB1 fix: ExDBServerConnect
 
 // Protocols of the DataServer and ExDataServer queues. DSprotocol.h / EDSprotocol.h are being ported by
 // their owners: forwarders to m_DSProtocol.ProtocolCore (CDataServerProtocol 1400BC9A0, dispatcher 1400118E0)
@@ -514,6 +515,13 @@ unsigned long __stdcall IocpServerWorker(DWORD pIocpServerParameter)
 			{
 				CloseClient(ClientIndex);
 			}
+		}
+
+		// STAB1 fix: moved out of CServerMng::AddServer, outside criti[eType] / scriti (lock order inversion with
+		// m_EXDSProtocol.m_UserDataLock -> DataSend). It only invalidates the cached guild flags (no send).
+		if (eType == ST_EXDATASERVER)
+		{
+			ExDBServerConnect(ClientIndex);
 		}
 
 		g_ServerMng.ProcessDeferredCloseAll();

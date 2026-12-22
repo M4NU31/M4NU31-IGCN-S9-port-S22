@@ -1512,7 +1512,7 @@ void CIceWindValley::GiveReward(OBJECTSTRUCT* lpObj, ICEWIND_REWARD* lpReward, i
 
 	if (iRuud > 0)
 	{
-		lpObj->m_PlayerData->Ruud += iRuud;
+		lpObj->m_PlayerData->Ruud = gObjAddCapped(lpObj->m_PlayerData->Ruud, iRuud, MAX_RUUD_CAP);	// [AUDITFIX-9]
 		GSProtocol.GCSendRuud(lpObj->m_Index, lpObj->m_PlayerData->Ruud, iRuud, true);
 	}
 

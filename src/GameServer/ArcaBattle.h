@@ -534,6 +534,15 @@ struct _tagPMSG_REQ_ARCA_BATTLE_INFO_DS
 	PBMSG_HEAD2 h;
 };
 
+// ARCACMD: C1:F8:56 GS -> DS (GM command for the Arca GS), C1:F8:57 DS -> every GS of the map server group
+struct _tagPMSG_ARCA_GM_COMMAND_DS
+{
+	PBMSG_HEAD2 h;
+	WORD wMapSvrNum;
+	BYTE btCmd;
+	BYTE btState;
+};
+
 struct _tagPMSG_REQ_AB_PROC_INSERT_DS
 {
 	PBMSG_HEAD2 h;
@@ -871,6 +880,10 @@ public:
 	int CheckSync();
 
 	void SetState(int iAB_State);
+	// ARCACMD: GM commands /arcastart (btCmd 0) and /arcastate <n> (btCmd 1), run on the Arca GameServer only
+	int GmCommand(BYTE btCmd, BYTE btState, char * szResult, int iResultSize);
+	void GmCommandRequest(BYTE btCmd, BYTE btState, int aIndex);	// runs it here (Arca) or sends it to the Arca GS through the DataServer
+	void GDReqArcaGmCommand(BYTE btCmd, BYTE btState);
 	int IsArcaBattleServer();
 	int IsArcaBattleDay();
 	void GDReqArcaBattleProcMultiCast(int iState);

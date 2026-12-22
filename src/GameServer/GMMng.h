@@ -80,6 +80,9 @@ struct COMMANDS_DATA
 	char KanturuSetStandbyCMD[20];
 	char KanturuSetMayaCMD[20];
 	char KanturuSetTowerCMD[20];
+	char ArcaStartCMD[20];	// ARCACMD
+	char ArcaStateCMD[20];	// ARCACMD
+	char DiscordLinkCMD[20];	// DISCORDLINK
 
 	char BanCharCMD[20];
 	char UnBanCharCMD[20];

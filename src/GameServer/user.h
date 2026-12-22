@@ -82,6 +82,9 @@ bool gObjIsCallMonIndex(int aIndex);	// dump 140430CC0
 #define MAX_ST_HIT_DAMAGE 40
 #define MAX_ZEN 2000000000
 #define MAX_WAREHOUSE_ZEN	1000000000
+// [AUDITFIX-9] capped add for zen / ruud (upper cap only, no behaviour change below the cap)
+#define MAX_RUUD_CAP 2000000000
+static inline int gObjAddCapped(int iCur, int iAdd, int iMax) { __int64 r = (__int64)iCur + (__int64)iAdd; if (r > (__int64)iMax) { r = (__int64)iMax; } return (int)r; }
 #define ACTIVE_ITEM_SEARCH 0
 #define CHAOS_BOX_SIZE 32
 #define CHAOS_BOX_MAP_SIZE 32
@@ -2871,7 +2874,19 @@ unsigned char LevelSmallConvert(int aIndex, int inventoryindex);
 void gObjMakePreviewCharSet(int aIndex);
 void gObjSetCharSetViewState(LPOBJ lpObj);
 void gObjConvertCharSet(LPOBJ lpObj, const BYTE* lpOldCharSet);
-// S22 - dump 1406BE9A0: inventory Dark Horse / Dark Raven kinds (index of the dump pet tables dword_142A5C118 / off_142A5C110)
+// S22: ChangeUP is the evolution level (0..4) = position of the highest evolution bit of DbClass (bits 1 / 3 / 7 / 15 for most classes,
+// 2 / 6 / 14 for the classes that start on their 2nd class: Dark Lord, Magic Gladiator, Rage Fighter, Grow Lancer -> 2 / 3 / 4).
+// Counting the bits gave 1 / 2 / 3 for those classes (SkillList / set / bag class values and the 3rd class checks expect 2 / 3 / 4).
+inline BYTE gObjGetChangeUpFromDbClass(int iDbClass)
+{
+	int iBits = iDbClass & 0x0F;
+
+	if (iBits & 0x08) return 4;
+	if (iBits & 0x04) return 3;
+	if (iBits & 0x02) return 2;
+	if (iBits & 0x01) return 1;
+	return 0;
+}// S22 - dump 1406BE9A0: inventory Dark Horse / Dark Raven kinds (index of the dump pet tables dword_142A5C118 / off_142A5C110)
 enum SPIRIT_PET_TYPE
 {
 	SPIRIT_PET_DARK_RAVEN = 0,	// (13,5)

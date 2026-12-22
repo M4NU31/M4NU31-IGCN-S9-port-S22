@@ -71,13 +71,14 @@ bool CAcheronGuardianEvent::LoadScriptAcheronEvent(char *lpszFileName)
 	pugi::xml_node activeday = main_section.child("ActiveDay");
 
 	int iDay = 0;
-	for (pugi::xml_attribute day = activeday.first_attribute(); day; day = day.next_attribute())
+	for (pugi::xml_attribute day = activeday.first_attribute(); day && iDay < 7; day = day.next_attribute())	// STAB1 fix: more than 7 ActiveDay attributes overflowed m_iDayOfWeekCycle[7]
 	{
 		this->m_iDayOfWeekCycle[iDay] = day.as_int();
 		iDay++;
 	}
 
 	pugi::xml_node schedule = main_section.child("Schedule");
+	this->m_vtAcheronEventTime.clear();	// STAB1 fix: a script reload appended the whole schedule again
 
 	for (pugi::xml_node start = schedule.child("Start"); start; start = start.next_sibling())
 	{

@@ -389,7 +389,13 @@ void CMonsterSetBase::BuildMapMonsterList()
 void CMonsterSetBase::GetPentagramMainAttribute(int TableNum, int* iPentagramMainAtrribute)
 {
 	#if(GAMESERVER_UPDATE>=2201)
-	if (TableNum < 0 || TableNum >= this->m_Count || this->m_Mp == NULL)
+	// PHASE2 L3: summoned / event monsters have m_PosNum -1 (no MonsterSpawn slot): no attribute, no error line
+	if (TableNum < 0)
+	{
+		return;
+	}
+
+	if (TableNum >= this->m_Count || this->m_Mp == NULL)
 	{
 		g_Log.Add("ERROR : %s %d", ".\\MonsterSetBase.cpp", __LINE__);
 		return;

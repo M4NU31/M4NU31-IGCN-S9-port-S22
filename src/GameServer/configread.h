@@ -339,6 +339,7 @@ struct COMMON_CONFIG
 	int EnabledMuunTradePStore;	// [Custom] g_ConfigRead+0x524: Muuns can leave the Muun inventory for the inventory (market / trade)
 	bool CSFakeOnlineMod;	// [Custom] g_ConfigRead+0x4DD: the load sent to the ConnectServer counts MaxUser / CSFakeOnlineDivisor
 	int CSFakeOnlineDivisor;	// +0x4E0
+	int MapServerAuthDelay;	// [SWITCHFIX] [General] MapServerAuthDelay, ms the destination GameServer of a map move waits before the join auth (default 5000, 500..10000)
 	BYTE CloseGameDelayTime;	// [Custom] g_ConfigRead+0x578: seconds of the close count (gObjCloseSet)
 	bool DropMonsterBagUnderChar;	// [Custom] +0x4B2: monster bag items drop under the killer
 	int PostGPReward;	// [Custom] +0x51C: Goblin Points for using the post / global post command

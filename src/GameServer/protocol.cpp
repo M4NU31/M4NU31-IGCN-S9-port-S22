@@ -763,7 +763,15 @@ void GameProtocol::ProtocolCore(BYTE protoNum, unsigned char * aRecv, int aLen, 
 			}
 			break;
 		case C2S_CHAT: // was 0x00
-			this->PChatProc((PMSG_CHATDATA *)aRecv, aIndex);
+			// PHASE2 SEC-1: the handler ran strlen on the receive buffer (no terminator check) and the BattleCore path
+			// grew the packet in place. It now works on a zero-terminated local copy of at most sizeof(PMSG_CHATDATA)-1 bytes.
+			if ( aLen >= (int)sizeof(PBMSG_HEAD) + 10 + 1 )
+			{
+				PMSG_CHATDATA ChatData;
+				memset(&ChatData, 0, sizeof(ChatData));
+				memcpy(&ChatData, aRecv, min(aLen, (int)sizeof(ChatData) - 1));
+				this->PChatProc(&ChatData, aIndex);
+			}
 			break;
 		case C2S_TRADE_OK: // was 0x3C
 			if ( this->DataEncryptCheck(aIndex, protoNum, Encrypt) != FALSE )
@@ -1767,8 +1775,9 @@ void GameProtocol::PChatProc(PMSG_CHATDATA * lpChat, short aIndex)
 		}
 
 		int nSize = strlen(szBuff) - slen;
-		lpChat->h.size += nSize;
-		memcpy(lpChat->chatmsg, szBuff, lpChat->h.size);
+		lpChat->h.size = (BYTE)min((int)lpChat->h.size + nSize, (int)sizeof(PMSG_CHATDATA));	// PHASE2 SEC-1
+		memcpy(lpChat->chatmsg, szBuff, min(strlen(szBuff) + 1, sizeof(lpChat->chatmsg)));	// was h.size bytes (read past szBuff / wrote past chatmsg)
+		lpChat->chatmsg[sizeof(lpChat->chatmsg) - 1] = 0;
 	}
 
 	memcpy(lpChat->chatid, szId, MAX_ACCOUNT_LEN);
@@ -1825,7 +1834,7 @@ void GameProtocol::PChatProc(PMSG_CHATDATA * lpChat, short aIndex)
 					if(lpChat->chatmsg[1] == '!')
 					{
 						char Msg[128];
-						sprintf(Msg, "[%s][%s]: %s", g_ConfigRead.server.GetServerName(), lpObj->Name, &lpChat->chatmsg[2]);
+						_snprintf_s(Msg, sizeof(Msg), _TRUNCATE, "[%s][%s]: %s", g_ConfigRead.server.GetServerName(), lpObj->Name, &lpChat->chatmsg[2]);	// PHASE2 SEC-1
 						GS_GDReqMapSvrMsgMultiCast(g_MapServerManager.GetMapSvrGroup(), Msg);
 
 						g_Log.Add("Announcement: %s %s %s", gObj[aIndex].AccountID, gObj[aIndex].Name, &lpChat->chatmsg[2]);
@@ -4764,7 +4773,11 @@ bool GameProtocol::CGItemDropRequest(PMSG_ITEMTHROW * lpMsg, int aIndex, BOOL dr
 
 	// dump 1405D57FF: the main inventory (0..203) and the earrings (237 / 238)
 	if ( lpMsg->Ipos < 0 || (lpMsg->Ipos > MAIN_INVENTORY_SIZE-1 && lpMsg->Ipos != INVENTORY_EARRING_L && lpMsg->Ipos != INVENTORY_EARRING_R))	// Out of Bounds
+	{	// [AUDITFIX-4] Ipos is a BYTE: answer the refusal now, the code below indexes pInventory[Ipos]
 		pResult.Result = false;
+		IOCP.DataSend(aIndex, (LPBYTE)&pResult, pResult.h.size);
+		return FALSE;
+	}
 
 	if (!gObjCanItemTouch(lpObj, 0))
 		pResult.Result = false;
@@ -5816,6 +5829,12 @@ void GameProtocol::CGInventoryItemMove(PMSG_INVENTORYITEMMOVE * lpMsg, int aInde
 		{
 			if (lpMsg->tFlag != 1)
 			{
+				if (source < 0 || source >= TRADE_BOX_SIZE)	// [AUDITFIX-2]
+				{
+					GCItemMoveResultSend(aIndex, -1, 0, ItemInfo);
+					return;
+				}
+
 				if (IsEventItem(lpObj->Trade[source]) == TRUE)
 				{
 					GCItemMoveResultSend(aIndex, -1, 0, ItemInfo);
@@ -8266,6 +8285,29 @@ void GameProtocol::CGTradeResponseRecv(PMSG_TRADE_RESPONSE * lpMsg, int aIndex)
 					gObj[aIndex].AccountID, gObj[aIndex].Name);
 			}
 
+			// MUB-39: one side may have opened its transaction (pTransaction == 1) while the other failed; close it so it is not left stuck
+			for ( int n = 0; n < 2; n++ )
+			{
+				int iSide = (n == 0) ? aIndex : number;
+
+				if ( gObj[iSide].pTransaction != 1 )
+				{
+					continue;
+				}
+
+				if ( gObj[iSide].m_lpMagicBack != NULL )
+				{
+					gObjInventoryRollback(iSide);
+				}
+				else
+				{
+					// no skill backup (bot in a monster slot): gObjInventoryRollback copies from it, so just restore the active pointers
+					gObjSetInventory1Pointer(&gObj[iSide]);
+					gObjSetEventInventory1Pointer(&gObj[iSide]);
+					gObj[iSide].pTransaction = 3;
+				}
+			}
+
 			Result = FALSE;
 		}
 		else
@@ -8416,7 +8458,7 @@ void GameProtocol::CGTradeMoneyRecv(PMSG_TRADE_GOLD * lpMsg, int aIndex)
 		return;
 	}
 
-	if ( gObj[aIndex].m_IfState.use == FALSE && gObj[aIndex].m_IfState.type != 1 )
+	if ( gObj[aIndex].m_IfState.use == FALSE || gObj[aIndex].m_IfState.type != 1 )
 		return;
 
 	if ( gObjCanItemTouch(&gObj[aIndex], 1) == FALSE )
@@ -10921,6 +10963,13 @@ void GameProtocol::CGWarehouseMoneyInOut(int aIndex, PMSG_WAREHOUSEMONEYINOUT* l
 					return;
 				}
 
+				if ( gObjCheckMaxZen(aIndex, money) == FALSE )	// [AUDITFIX-8]
+				{
+					GCWarehouseInventoryMoneySend(aIndex, 0, 0, 0);
+					return;
+				}
+
+
 				lpObj->WarehouseMoney -= money;
 				lpObj->m_PlayerData->Money += money;
 				int rZen = GetWarehouseUsedHowMuch(lpObj->Level, lpObj->WarehousePW);
@@ -12879,6 +12928,12 @@ void GameProtocol::CGRageAttack(LPBYTE lpRecv, int aIndex)
 
 	// dump 1405F4D30: the Dark Side / Oversting skills answer with the stored target list (DarkSideTarget[0], written by
 	// SkillDarkSide / SkillOversting)
+	if ( gObjGetMagicSearch(lpObj, MagicNumber) == NULL )	// [AUDITFIX-12] the skill must be owned before the animation is sent
+	{
+		return;
+	}
+
+
 	switch ( MagicNumber )
 	{
 		case 263:
@@ -14630,6 +14685,13 @@ void GameProtocol::CGUseItemRecv(PMSG_USEITEM* lpMsg, int aIndex)
 	// check if the item
 	// have the same position
 	// as the new position
+	if ( lpMsg->invenrotyTarget >= INVENTORY_SIZE && lpMsg->invenrotyTarget != 0xFF )	// [AUDITFIX-3] target byte out of the inventory
+	{
+		GCReFillSend(aIndex, gObj[aIndex].Life, 0xFD, 1, gObj[aIndex].iShield);
+		return;
+	}
+
+
 	if ( lpMsg->inventoryPos == lpMsg->invenrotyTarget )
 	{
 		GCReFillSend(aIndex, gObj[aIndex].Life, 0xFD, 1, gObj[aIndex].iShield);
@@ -15325,7 +15387,7 @@ void GameProtocol::CGUseItemRecv(PMSG_USEITEM* lpMsg, int aIndex)
 			gObjAddBuffEffect(&gObj[aIndex], BUFFTYPE_PCS_MARK3);
 		}
 
-		else if (g_kJewelOfHarmonySystem.IsJewelOfHarmonyPurity(citem->m_Type) == TRUE && g_SocketOptionSystem.IsSocketItem(&gObj[aIndex].pInventory[lpMsg->invenrotyTarget]) == FALSE) //season4 add-on)
+		else if (g_kJewelOfHarmonySystem.IsJewelOfHarmonyPurity(citem->m_Type) == TRUE && lpMsg->invenrotyTarget < INVENTORY_SIZE /* [AUDITFIX-3] */ && g_SocketOptionSystem.IsSocketItem(&gObj[aIndex].pInventory[lpMsg->invenrotyTarget]) == FALSE) //season4 add-on)
 		{
 			if (g_kJewelOfHarmonySystem.StrengthenItemByJewelOfHarmony(&gObj[aIndex], lpMsg->inventoryPos, lpMsg->invenrotyTarget) == TRUE)
 			{
@@ -18639,7 +18701,10 @@ void GameProtocol::CGReqMapSvrAuth(PMSG_REQ_MAPSERVERAUTH* lpMsg, int iIndex)
 	lpObj->m_PlayerData->dwLastHitHackTick = GetTickCount64();
 	lpObj->m_iHandshakePlatform = lpMsg->iPlatform;																	// dump 1406022F2: obj+0x1428
 	lpObj->m_iLangID = (Lang.IsLangEnabled(lpMsg->iLanguage) == true) ? lpMsg->iLanguage : Lang.GetDefaultLangID(); // dump 1406021DB: obj+0x28 (1404F9190)
-	gObjAddMsgSendDelay(lpObj, 1001, iIndex, 5000, 0);
+	// [SWITCHFIX] the join auth (1001 -> GJReqMapSvrAuth) waited a fixed 5000 ms after the client reconnected to the destination server of a map move;
+	// the source server saves the character before the client gets the new IP and the DataServer processes save and load in the same queue, so
+	// the wait is configurable now: Common.ini [General] MapServerAuthDelay (ms, default 5000, clamped 500..10000 in configread.cpp)
+	gObjAddMsgSendDelay(lpObj, 1001, iIndex, g_ConfigRead.data.common.MapServerAuthDelay, 0);
 }
 
 struct PMSG_ANS_MAPSERVERAUTH

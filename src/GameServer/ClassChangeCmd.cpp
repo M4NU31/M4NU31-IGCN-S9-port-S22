@@ -314,7 +314,7 @@ void CClassChangeCmd::ChangeClassCommand(LPOBJ lpObj, LPSTR szClassTag)
 	}
 
 	BYTE btBits = lpObj->m_PlayerData->DbClass & 0x0F;
-	lpObj->m_PlayerData->ChangeUP = ((btBits & 0x01) != 0) + ((btBits & 0x02) != 0) + ((btBits & 0x04) != 0) + ((btBits & 0x08) != 0);
+	lpObj->m_PlayerData->ChangeUP = gObjGetChangeUpFromDbClass(btBits);
 
 	this->AddClassSkills(lpObj, iNewClass);
 

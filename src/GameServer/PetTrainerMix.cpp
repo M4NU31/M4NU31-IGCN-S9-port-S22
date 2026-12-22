@@ -15,6 +15,16 @@
 #include "LargeRand.h"
 #include "NewPVP.h"
 
+// PHASE2 L4: the mixes change the inventory directly (no gObjInventoryTransaction), so the commit only logged
+// "error-L3 : pTransaction(...) status2". Commit only when a transaction is really open.
+static void PetTrainerInventoryCommit(LPOBJ lpObj)
+{
+	if (lpObj->pTransaction == 1)
+	{
+		gObjInventoryCommit(lpObj->m_Index);
+	}
+}
+
 CPetTrainerMix g_PetTrainerMix;
 
 #pragma pack (1)
@@ -393,7 +403,7 @@ BYTE CPetTrainerMix::Mix(LPOBJ lpObj, PMSG_REQ_PETTRAINER_MIX * lpMsg)
 
 		if (bSuccess == false)
 		{
-			gObjInventoryCommit(lpObj->m_Index);
+			PetTrainerInventoryCommit(lpObj);
 			g_Log.Add("[PetTrainerMix][%s] [%s][%s] Fail !!", szMix, lpObj->AccountID, lpObj->Name);
 			return PETTRAINER_RESULT_FAIL;
 		}
@@ -425,7 +435,7 @@ BYTE CPetTrainerMix::Mix(LPOBJ lpObj, PMSG_REQ_PETTRAINER_MIX * lpMsg)
 			ItemSerialCreateSend(lpObj->m_Index, ITEMCREATE_PET_TRAINER_MIX, 0, 0, lpMix->iResultItem, lpMix->iResultItemLevel, 0, 0, 0, 0, -1, 0, 0, 0, btSocket, 0);	// dump 14027B2DA: no loot index
 		}
 
-		gObjInventoryCommit(lpObj->m_Index);
+		PetTrainerInventoryCommit(lpObj);
 		g_Log.Add("[PetTrainerMix][%s] [%s][%s] Success !!", szMix, lpObj->AccountID, lpObj->Name);
 		return PETTRAINER_RESULT_SUCCESS;
 	}
@@ -505,7 +515,7 @@ BYTE CPetTrainerMix::Mix(LPOBJ lpObj, PMSG_REQ_PETTRAINER_MIX * lpMsg)
 	lpMain->Convert(lpMain->m_Type, lpMain->m_Option1, lpMain->m_Option2, lpMain->m_Option3, lpMain->m_NewOption, lpMain->m_SetOption,
 		lpMain->m_ItemOptionEx, lpMain->m_SocketOption, lpMain->m_BonusSocketOption, 0, CURRENT_DB_VERSION);
 	GSProtocol.GCInventoryItemOneSend(lpObj->m_Index, iMainPos);
-	gObjInventoryCommit(lpObj->m_Index);
+	PetTrainerInventoryCommit(lpObj);
 	return btResult;
 }
 
@@ -574,7 +584,7 @@ BYTE CPetTrainerMix::GuardianUpgradeMix(LPOBJ lpObj, PMSG_REQ_PETTRAINER_MIX * l
 		lpMain->m_Level = 0;
 		GSProtocol.GCInventoryItemOneSend(lpObj->m_Index, iMainPos);
 		this->DeleteMaterial(lpObj, lpMsg, lpMix->Material, "GuardianUpgradeMix");
-		gObjInventoryCommit(lpObj->m_Index);
+		PetTrainerInventoryCommit(lpObj);
 		g_Log.Add("[PetTrainerMix][GuardianUpgradeMix] [%s][%s] Fail !!", lpObj->AccountID, lpObj->Name);
 		return PETTRAINER_RESULT_FAIL;
 	}
@@ -597,7 +607,7 @@ BYTE CPetTrainerMix::GuardianUpgradeMix(LPOBJ lpObj, PMSG_REQ_PETTRAINER_MIX * l
 	this->DeleteMaterial(lpObj, lpMsg, lpMix->Material, "GuardianUpgradeMix");
 
 	ItemSerialCreateSend(lpObj->m_Index, ITEMCREATE_PET_TRAINER_MIX, 0, 0, iResultItem, lpMix->iResultItemLevel, 0, 0, 0, 0, -1, 0, 0, 0, btSocket, 0);	// dump 14027D9B6: no loot index
-	gObjInventoryCommit(lpObj->m_Index);
+	PetTrainerInventoryCommit(lpObj);
 	g_Log.Add("[PetTrainerMix][GuardianUpgradeMix] [%s][%s] Success !! Result (%d,%d)", lpObj->AccountID, lpObj->Name,
 		ITEM_GET_TYPE(iResultItem), ITEM_GET_INDEX(iResultItem));
 	return PETTRAINER_RESULT_SUCCESS;
@@ -680,7 +690,7 @@ BYTE CPetTrainerMix::PetUpgradeMix(LPOBJ lpObj, PMSG_REQ_PETTRAINER_MIX * lpMsg)
 	{
 		this->DeleteMainItem(lpObj, iMainPos, "PetItemUpgradeMix");
 		this->DeleteMaterial(lpObj, lpMsg, lpMix->Material, "PetItemUpgradeMix");
-		gObjInventoryCommit(lpObj->m_Index);
+		PetTrainerInventoryCommit(lpObj);
 		g_Log.Add("[PetTrainerMix][PetItemUpgradeMix] [%s][%s] Fail !!", lpObj->AccountID, lpObj->Name);
 		return PETTRAINER_RESULT_FAIL;
 	}
@@ -701,7 +711,7 @@ BYTE CPetTrainerMix::PetUpgradeMix(LPOBJ lpObj, PMSG_REQ_PETTRAINER_MIX * lpMsg)
 	this->DeleteMaterial(lpObj, lpMsg, lpMix->Material, "PetItemUpgradeMix");
 
 	PetItemSerialCreateSend(lpObj->m_Index, ITEMCREATE_PET_TRAINER_MIX, 0, 0, iResultItem, lpMix->iResultItemLevel, 0, btSkill, btLuck, btOption, -1, 0, 0);
-	gObjInventoryCommit(lpObj->m_Index);
+	PetTrainerInventoryCommit(lpObj);
 	g_Log.Add("[PetTrainerMix][PetItemUpgradeMix] [%s][%s] Success !! Result (%d,%d)", lpObj->AccountID, lpObj->Name,
 		ITEM_GET_TYPE(iResultItem), ITEM_GET_INDEX(iResultItem));
 	return PETTRAINER_RESULT_SUCCESS;

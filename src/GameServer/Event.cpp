@@ -198,7 +198,7 @@ void EGRecvChangeRena( PMSG_ANS_RESET_EVENTCHIP* aRecv)
 
 	if ( aRecv->bSUCCESS != FALSE )
 	{
-		lpObj->m_PlayerData->Money += lpObj->EventChipCount * 3000;
+		lpObj->m_PlayerData->Money = gObjAddCapped(lpObj->m_PlayerData->Money, lpObj->EventChipCount * 3000, MAX_ZEN);	// [AUDITFIX-9]
 		GSProtocol.GCMoneySend(aIndex, lpObj->m_PlayerData->Money);
 
 		g_Log.Add("[EventChip] [%s][%s] ChangeRena AddMoney(%d)",
@@ -299,7 +299,7 @@ void EGRecvChangeStones( PMSG_ANS_RESET_EVENTCHIP* aRecv)
 
 	if ( aRecv->bSUCCESS != FALSE )
 	{
-		lpObj->m_PlayerData->Money += lpObj->iStoneCount * 3000;
+		lpObj->m_PlayerData->Money = gObjAddCapped(lpObj->m_PlayerData->Money, lpObj->iStoneCount * 3000, MAX_ZEN);	// [AUDITFIX-9]
 		GSProtocol.GCMoneySend(aIndex, lpObj->m_PlayerData->Money);
 
 		g_Log.Add("[Stones] [%s][%s] ChangeRena AddMoney(%d)",
@@ -450,7 +450,7 @@ void EGRecv2AnvRegSerial( PMSG_ANS_2ANIV_SERIAL* aRecv)
 				}
 				break;
 			case 6:
-				gObj[aRecv->iINDEX].m_PlayerData->Money += 500000;
+				gObj[aRecv->iINDEX].m_PlayerData->Money = gObjAddCapped(gObj[aRecv->iINDEX].m_PlayerData->Money, 500000, MAX_ZEN);	// [AUDITFIX-9]
 				GSProtocol.GCMoneySend(aRecv->iINDEX, gObj[aRecv->iINDEX].m_PlayerData->Money);
 
 				if ( g_bRingEventItemTextLoad == FALSE )
@@ -459,7 +459,7 @@ void EGRecv2AnvRegSerial( PMSG_ANS_2ANIV_SERIAL* aRecv)
 				}
 				break;
 			case 7:
-				gObj[aRecv->iINDEX].m_PlayerData->Money += 50000;
+				gObj[aRecv->iINDEX].m_PlayerData->Money = gObjAddCapped(gObj[aRecv->iINDEX].m_PlayerData->Money, 50000, MAX_ZEN);	// [AUDITFIX-9]
 				GSProtocol.GCMoneySend(aRecv->iINDEX, gObj[aRecv->iINDEX].m_PlayerData->Money);
 
 				if ( g_bRingEventItemTextLoad == FALSE )
@@ -468,7 +468,7 @@ void EGRecv2AnvRegSerial( PMSG_ANS_2ANIV_SERIAL* aRecv)
 				}
 				break;
 			case 8:	case 9:	case 10:
-				gObj[aRecv->iINDEX].m_PlayerData->Money += 30000;
+				gObj[aRecv->iINDEX].m_PlayerData->Money = gObjAddCapped(gObj[aRecv->iINDEX].m_PlayerData->Money, 30000, MAX_ZEN);	// [AUDITFIX-9]
 				GSProtocol.GCMoneySend(aRecv->iINDEX, gObj[aRecv->iINDEX].m_PlayerData->Money);
 
 				if ( g_bRingEventItemTextLoad == FALSE )

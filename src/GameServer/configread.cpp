@@ -566,6 +566,19 @@ void CConfigread::ReadConfig()
 	this->data.common.NPCSpeakMerryChristmasChance = ReadCommon.ReadInt("General", "NPCSpeakMerryChristmas_Chance", 6);
 	this->data.common.NPCSpeakHappyNewYearChance = ReadCommon.ReadInt("General", "NPCSpeakHappyNewYear_Chance", 6);
 
+	// [SWITCHFIX] delay (ms) before the destination server asks the JoinServer for the character after a map server move (was a fixed 5000)
+	this->data.common.MapServerAuthDelay = ReadCommon.ReadInt("General", "MapServerAuthDelay", 5000);
+
+	if (this->data.common.MapServerAuthDelay < 500)
+	{
+		this->data.common.MapServerAuthDelay = 500;
+	}
+
+	else if (this->data.common.MapServerAuthDelay > 10000)
+	{
+		this->data.common.MapServerAuthDelay = 10000;
+	}
+
 	this->data.common.WelcomeMessage = ReadCommon.ReadInt("General", "WelcomeMessage", 1) != 0;	// S22: lang 678 (dump +0x26B)
 	this->data.common.EnterGameMessage = ReadCommon.ReadInt("General", "EnterGameMessageEnable", 1);
 
@@ -848,7 +861,20 @@ void CConfigread::ReadConfig()
 	this->ReadFlagItemOption();
 	this->ReadPluginSettings();
 
-	this->itemPrices.btItemSellPriceDivisor = ReadItemPrices.ReadInt("Value", "ItemSellPriceDivisor", 3);
+	// [CRASHFIX] the divisor is a BYTE and the sell price is divided by it (zzzitem.cpp, protocol.cpp): read it as int and clamp to 1..255 so 0 or 256 cannot divide by zero
+	int iSellPriceDivisor = ReadItemPrices.ReadInt("Value", "ItemSellPriceDivisor", 3);
+
+	if (iSellPriceDivisor < 1)
+	{
+		iSellPriceDivisor = 1;
+	}
+
+	else if (iSellPriceDivisor > 255)
+	{
+		iSellPriceDivisor = 255;
+	}
+
+	this->itemPrices.btItemSellPriceDivisor = (BYTE)iSellPriceDivisor;
 	this->itemPrices.iJewelOfBlessPrice = ReadItemPrices.ReadInt("Value", "JewelOfBlessPrice", 9000000);
 	this->itemPrices.iJewelOfSoulPrice = ReadItemPrices.ReadInt("Value", "JewelOfSoulPrice", 6000000);
 	this->itemPrices.iJewelOfChaosPrice = ReadItemPrices.ReadInt("Value", "JewelOfChaosPrice", 810000);
@@ -1151,6 +1177,11 @@ void CConfigread::ReadCalcCharacter()
 		this->calc.ShieldGageConstA[i] = ReadCalChar.ReadInt("ShieldGage", szTemp, 12);
 		sprintf(szTemp, "%sShieldGageConstB", GetCharacterClassName(i, true));
 		this->calc.ShieldGageConstB[i] = ReadCalChar.ReadInt("ShieldGage", szTemp, 30);
+
+		if (this->calc.ShieldGageConstB[i] < 1)	// [CRASHFIX] divisor of (Level * Level) in ObjCalCharacter.cpp
+		{
+			this->calc.ShieldGageConstB[i] = 30;
+		}
 	}
 
 	this->calc.PvMDamageRate_DarkSpirit = ReadCalChar.ReadFloat("DarkSpirit", "PvMDamageRate", 100.0f);
@@ -1404,6 +1435,11 @@ void CConfigread::ReadPKSettings()
 	pugi::xml_node main = file.child("PlayerKillSystem");
 
 	this->pk.iPKPointDeductionDivisor = main.attribute("PointDeductionDivisor").as_int();
+
+	if (this->pk.iPKPointDeductionDivisor < 1)	// [CRASHFIX] divisor of the PK time in user.cpp, a missing attribute reads 0
+	{
+		this->pk.iPKPointDeductionDivisor = 1;
+	}
 	this->pk.iPKPointIncForMurderer = main.attribute("MurdererPointIncrease").as_int();
 	this->pk.bPkLevelIncreaseOff = main.attribute("DisablePKLevelIncrease").as_bool();
 	this->pk.bPkPenaltyDisable = main.attribute("DisablePenalty").as_bool();

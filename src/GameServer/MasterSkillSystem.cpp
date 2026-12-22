@@ -154,7 +154,7 @@ bool CMasterLevelSystem::MasterLevelUp(LPOBJ lpObj, UINT64 addexp, int iMonsterT
 
 	if (g_ConfigRead.calc.RuudPerML > 0)
 	{
-		lpObj->m_PlayerData->Ruud += g_ConfigRead.calc.RuudPerML;
+		lpObj->m_PlayerData->Ruud = gObjAddCapped(lpObj->m_PlayerData->Ruud, g_ConfigRead.calc.RuudPerML, MAX_RUUD_CAP);	// [AUDITFIX-9]
 		GSProtocol.GCSendRuud(lpObj->m_Index, lpObj->m_PlayerData->Ruud, g_ConfigRead.calc.RuudPerML, true);
 	}
 

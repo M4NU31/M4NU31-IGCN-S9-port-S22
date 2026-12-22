@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <Project DefaultTargets="Build" ToolsVersion="14.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup Label="ProjectConfigurations">
     <ProjectConfiguration Include="Debug|x64">
@@ -223,6 +223,7 @@
     <ClCompile Include="AcheronGuardianEvent.cpp" />
     <ClCompile Include="AntiSwear.cpp" />
     <ClCompile Include="ArcaBattle.cpp" />
+    <ClCompile Include="DiscordLink.cpp" />	<!-- DISCORDLINK -->
     <ClCompile Include="AttackEvent.cpp">
       <PreprocessorDefinitions Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">GAMESERVER_UPDATE=2201;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <PreprocessorDefinitions Condition="'$(Configuration)|$(Platform)'=='Release|x64'">GAMESERVER_UPDATE=2201;%(PreprocessorDefinitions)</PreprocessorDefinitions>
@@ -905,6 +906,7 @@
     <ClInclude Include="AcheronGuardianEvent.h" />
     <ClInclude Include="AntiSwear.h" />
     <ClInclude Include="ArcaBattle.h" />
+    <ClInclude Include="DiscordLink.h" />	<!-- DISCORDLINK -->
     <ClInclude Include="AttackEvent.h" />
     <ClInclude Include="Bag.h" />
     <ClInclude Include="BagManager.h" />

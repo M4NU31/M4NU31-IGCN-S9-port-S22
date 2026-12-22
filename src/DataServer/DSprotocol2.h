@@ -1104,6 +1104,15 @@ struct SDHP_REQ_ARCA_MAPSVR	// C1:F8:3E (14001DF70), 41, 47, F0 (btValue: proc s
 };
 static_assert(sizeof(SDHP_REQ_ARCA_MAPSVR) == 8, "SDHP_REQ_ARCA_MAPSVR size");
 
+struct SDHP_ARCA_GM_COMMAND	// ARCACMD: C1:F8:56 GS -> DS, C1:F8:57 DS -> GS
+{
+	PBMSG_HEAD2 h;			// 0
+	WORD wMapSvrNum;		// 4
+	BYTE btCmd;				// 6
+	BYTE btState;			// 7
+};
+static_assert(sizeof(SDHP_ARCA_GM_COMMAND) == 8, "SDHP_ARCA_GM_COMMAND size");
+
 struct SDHP_ANS_ARCA_PROC_STATE	// C1:F8:40 / C1:F8:F1 (Acheron play)
 {
 	PBMSG_HEAD2 h;			// 0

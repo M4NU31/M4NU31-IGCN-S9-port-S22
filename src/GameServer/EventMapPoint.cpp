@@ -1351,26 +1351,40 @@ void CEventMapPoint::DGAnsEventMapInfo(SDHP_EVENTMAP_INFO * lpMsg)
 }
 
 // dump 1403EA4B0: C2 FD:00 with the notice of every language to the ExDataServer
+static void BuildEventMapNotice(SDHP_EVENTMAP_NOTICE * pMsg, BYTE btType, NOTICE_LANG * lpNotice, BYTE btAction)
+{
+	memset(pMsg, 0, sizeof(*pMsg));
+	PHeadSubSetW((LPBYTE)pMsg, 0xFD, 0x00, sizeof(*pMsg));
+	pMsg->btType = btType;
+	pMsg->btAction = btAction;
+
+	if (lpNotice != NULL)
+	{
+		pMsg->Notice.btType = lpNotice->btType;
+
+		for (int i = 0; i < MAX_NOTICE_LANG; i++)
+		{
+			memcpy(pMsg->Notice.szNotice[i], lpNotice->szNotice[i], sizeof(pMsg->Notice.szNotice[i]));
+		}
+	}
+}
+
 void CEventMapPoint::GDSendEventMapNotice(BYTE btType, NOTICE_LANG * lpNotice, BYTE btAction)
 {
 	SDHP_EVENTMAP_NOTICE pMsg;
 
-	memset(&pMsg, 0, sizeof(pMsg));
-	PHeadSubSetW((LPBYTE)&pMsg, 0xFD, 0x00, sizeof(pMsg));
-	pMsg.btType = btType;
-	pMsg.btAction = btAction;
-
-	if (lpNotice != NULL)
-	{
-		pMsg.Notice.btType = lpNotice->btType;
-
-		for (int i = 0; i < MAX_NOTICE_LANG; i++)
-		{
-			memcpy(pMsg.Notice.szNotice[i], lpNotice->szNotice[i], sizeof(pMsg.Notice.szNotice[i]));
-		}
-	}
-
+	BuildEventMapNotice(&pMsg, btType, lpNotice, btAction);
 	wsExDbCli.DataSend((char *)&pMsg, sizeof(pMsg));
+}
+
+// Chaos Castle runs its own countdown on every game server that has it (Regular and Market in the event table), so the group
+// relay showed each notice twice to the players of each server. This shows it to this server's players only (no DataServer round trip).
+void CEventMapPoint::LocalEventMapNotice(BYTE btType, NOTICE_LANG * lpNotice, BYTE btAction)
+{
+	SDHP_EVENTMAP_NOTICE pMsg;
+
+	BuildEventMapNotice(&pMsg, btType, lpNotice, btAction);
+	this->DGAnsEventMapNotice(&pMsg);
 }
 
 // the notice of the user language as a type 0 notice (dump 1403EA6BA: 14064CD60 with the text at +0x15 + LangID * 256)

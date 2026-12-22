@@ -770,6 +770,15 @@ void DataServerProtocolCore(BYTE protoNum, unsigned char* aRecv, int aLen)
 						case 0x40:
 							DGReqArcaBattleProcMultiCast((_tagPMSG_ANS_AB_PROC_STATE_DS *)aRecv);
 							break;
+						case 0x57:	// ARCACMD: GM command relayed by the DataServer, only the Arca GameServer runs it
+							if (g_ArcaBattle.IsArcaBattleServer())
+							{
+								_tagPMSG_ARCA_GM_COMMAND_DS * lpGm = (_tagPMSG_ARCA_GM_COMMAND_DS *)aRecv;
+								char szGmResult[160] = { 0 };
+								g_ArcaBattle.GmCommand(lpGm->btCmd, lpGm->btState, szGmResult, sizeof(szGmResult));
+								g_Log.Add("[ArcaBattle][GM] Relayed command %d %d: %s", lpGm->btCmd, lpGm->btState, szGmResult);
+							}
+							break;
 						case 0x42:
 							GDAnsJoinMemberUnder((_tagPMSG_ANS_AB_JOIN_MEMBER_UNDER_DS *)aRecv);
 							break;

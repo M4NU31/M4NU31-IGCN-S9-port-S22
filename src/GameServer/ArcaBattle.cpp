@@ -2,6 +2,7 @@
 // ArcaBattle.cpp
 #include "StdAfx.h"
 #include "ArcaBattle.h"
+#include "AcheronGuardianEvent.h"	// ARCACMD
 #include "user.h"
 #include "LargeRand.h"
 #include "TLog.h"
@@ -114,15 +115,32 @@ BOOL CArcaBattle::GetBootyRewardItem(int iBootyCnt, _tagARCA_BATTLE_BOOTY_REWARD
 		return 2;
 	}
 
-	DWORD iRewardRand = GetLargeRand() % 1000000;
+	// [TROPHYFIX] the loop used iMaxCnt (the trophy count range, 10..100) over stBootyReward[20]; it must walk the loaded reward rows
+	// (iBootyRewardCnt). The roll is made against the real sum of the rows, so rows skipped at load (items missing in ItemList)
+	// renormalise by themselves instead of leaving a gap that picked row 0
+	int iRewardCnt = ( pBootMix.iBootyRewardCnt > 20 ) ? 20 : pBootMix.iBootyRewardCnt;
+	DWORD iTotalRate = 0;
+
+	for (int RateCnt = 0; RateCnt < iRewardCnt; RateCnt++ )
+	{
+		iTotalRate += pBootMix.stBootyReward[RateCnt].iRate;
+	}
+
+	if ( iTotalRate == 0 )
+	{
+		g_Log.Add("[ArcaBattle][BootyExchange] Error GetBootyRewardItem() no reward rows for combination level %d", pBootMix.iItemLink);	// [TROPHYFIX]
+		return FALSE;
+	}
+
+	DWORD iRewardRand = GetLargeRand() % iTotalRate;	// [TROPHYFIX] was % 1000000
 	DWORD iSumRate = 0;
 	int iRewardItem = 0;
 
-	for (int RateCnt = 0; RateCnt < pBootMix.iMaxCnt; RateCnt++ )
+	for (int RateCnt = 0; RateCnt < iRewardCnt; RateCnt++ )
 	{
 		iSumRate += pBootMix.stBootyReward[RateCnt].iRate;
 
-		if ( iRewardRand <= iSumRate )
+		if ( iRewardRand < iSumRate )	// [TROPHYFIX] was <=
 		{
 			iRewardItem = RateCnt;
 			break;
@@ -554,6 +572,153 @@ void CArcaBattle::SetState(int iAB_State)
 		}
 	}
 }
+// ARCACMD: GM commands for testing Arca War.
+// btCmd 0 = /arcastart: from SYNC (1) or CLOSED (2) jump to MASTER_REG (3) with the normal MasterRegTime, then the normal
+//           cycle follows (member registration, ready, party, playing, result, channel close, back to sync).
+// btCmd 1 = /arcastate <n>: enter state n (1..10) as if the previous state had just ended, with the ArcaBattle.xml time of n.
+// Only the Arca GameServer runs the state machine; the other GameServers only mirror the state (DGReqArcaBattleProcMultiCast),
+// so a command typed elsewhere is relayed by the DataServer (C1:F8:56 -> C1:F8:57) and executed here.
+// Returns 1 when done, 0 when refused. szResult gets a text for the GM (only shown when the GM is on this server).
+int CArcaBattle::GmCommand(BYTE btCmd, BYTE btState, char * szResult, int iResultSize)
+{
+	int iCur = this->m_iAB_State;
+	int iTarget;
+	int iAEState = g_AcheronGuardianEvent.GetProcState();
+
+	if (btCmd == 0)
+	{
+		iTarget = ARCA_STATE_MASTER_REG;
+
+		if (this->m_bDoEvent == false || iCur == 0)
+		{
+			sprintf_s(szResult, iResultSize, "[ArcaWar] Arca War is disabled on this server (ArcaBattle.xml Enable / event table)");
+			return 0;
+		}
+
+		if (iCur != ARCA_STATE_SYNC && iCur != ARCA_STATE_CLOSED)
+		{
+			sprintf_s(szResult, iResultSize, "[ArcaWar] Already running (state %d). Use /arcastate to change it or wait for the end", iCur);
+			return 0;
+		}
+	}
+	else
+	{
+		iTarget = btState;
+
+		if (iTarget < ARCA_STATE_SYNC || iTarget > ARCA_STATE_END)
+		{
+			sprintf_s(szResult, iResultSize, "[ArcaWar] Usage: /arcastate <1..10>");
+			return 0;
+		}
+
+		if (iTarget != ARCA_STATE_SYNC && (this->m_bDoEvent == false || iCur == 0))
+		{
+			sprintf_s(szResult, iResultSize, "[ArcaWar] Arca War is disabled on this server (ArcaBattle.xml Enable / event table)");
+			return 0;
+		}
+	}
+
+	// Acheron Guardian active = ready / playing / end / channel close (3..6). Its state 2 is only the countdown to its
+	// start time of today, so an Arca test earlier that day is still allowed while Acheron has not started.
+	if (iTarget >= ARCA_STATE_CLOSED && iAEState >= 3 && iAEState <= 6)
+	{
+		sprintf_s(szResult, iResultSize, "[ArcaWar] Acheron Guardian is active (state %d): Arca War cannot start now", iAEState);
+		g_Log.AddC(TColor::Red, "[ArcaBattle][GM] Command refused: Acheron Guardian is active (state %d)", iAEState);
+		return 0;
+	}
+
+	if (btCmd == 0)
+	{
+		// same steps as the end of ProcStateClosed
+		this->GDReqDeleteArcaBattleInfo();
+		this->ReqRemoveRewardBuffWinningGuild();
+		this->GDReqAllGuildMarkCnt();
+	}
+	else if (iTarget == ARCA_STATE_PLAYING && iCur != ARCA_STATE_PLAYING)
+	{
+		this->SetObelisk();
+		this->GDReqArcaBattleAllJoinUser();
+		this->m_i64_AB_10TICK_COUNT = GetTickCount64();
+	}
+
+	switch (iTarget)
+	{
+		case ARCA_STATE_CLOSED:
+			this->m_i64_AB_REMAIN_MSEC = -100;	// no schedule: stays closed until /arcastart or /arcastate
+			break;
+		case ARCA_STATE_MASTER_REG:
+			this->m_i64_AB_REMAIN_MSEC = 60000LL * this->m_iAB_MasterRegMin;
+			break;
+		case ARCA_STATE_MEMBER_REG:
+			this->m_i64_AB_REMAIN_MSEC = 60000LL * this->m_iAB_RegTimeMin;
+			break;
+		case ARCA_STATE_READY:
+			this->m_i64_AB_REMAIN_MSEC = 60000LL * this->m_iAB_WaitTimeMin;
+			break;
+		case ARCA_STATE_MAKE_PARTY:
+			this->m_i64_AB_REMAIN_MSEC = 60000LL * this->m_iAB_WaitPartyTimeMin;
+			break;
+		case ARCA_STATE_PLAYING:
+			this->m_iAB_PlayNotifyTimeMin = 3;
+			this->m_i64_AB_REMAIN_MSEC = 60000LL * this->m_iAB_PlayTimeMin;
+			break;
+		case ARCA_STATE_RESULT:
+			this->m_i64_AB_REMAIN_MSEC = 30000;
+			break;
+		case ARCA_STATE_CHANNEL_CLOSE:
+			this->m_i64_AB_REMAIN_MSEC = 60000LL * this->m_iAB_ChannelTimeMin;
+			break;
+		default:	// SYNC, END
+			this->m_i64_AB_REMAIN_MSEC = 0;
+			break;
+	}
+
+	this->m_iAB_NOTIFY_COUNT = (int)(this->m_i64_AB_REMAIN_MSEC / 60000);
+	this->m_i64_AB_TICK_COUNT = GetTickCount64();
+	this->m_i64_AB_TICK_COUNT_2 = GetTickCount64();
+	this->SetState(iTarget);
+	this->GDReqArcaBattleProcMultiCast(iTarget);
+
+	if (btCmd == 0)
+	{
+		this->SendMapServerGroupMsgLang(587);	// master registration notice, as at the end of ProcStateClosed
+	}
+
+	g_Log.AddC(TColor::Blue, "[ArcaBattle][GM] %s: state %d -> %d", btCmd == 0 ? "/arcastart" : "/arcastate", iCur, iTarget);
+	sprintf_s(szResult, iResultSize, "[ArcaWar] State %d -> %d", iCur, iTarget);
+	return 1;
+}
+
+void CArcaBattle::GDReqArcaGmCommand(BYTE btCmd, BYTE btState)
+{
+	_tagPMSG_ARCA_GM_COMMAND_DS pMsg;
+
+	pMsg.h.c = 0xC1;
+	pMsg.h.size = sizeof(pMsg);
+	pMsg.h.headcode = 0xF8;
+	pMsg.h.subcode = 0x56;
+	pMsg.wMapSvrNum = g_MapServerManager.GetMapSvrGroup();
+	pMsg.btCmd = btCmd;
+	pMsg.btState = btState;
+	wsDataCli.DataSend((char*)&pMsg, sizeof(pMsg));
+}
+
+void CArcaBattle::GmCommandRequest(BYTE btCmd, BYTE btState, int aIndex)
+{
+	char szResult[160] = { 0 };
+
+	if (this->IsArcaBattleServer())
+	{
+		this->GmCommand(btCmd, btState, szResult, sizeof(szResult));
+		MsgOutput(aIndex, "%s", szResult);
+		return;
+	}
+
+	this->GDReqArcaGmCommand(btCmd, btState);
+	g_Log.Add("[ArcaBattle][GM] %s %d sent to the Arca GameServer through the DataServer [%s][%s]", btCmd == 0 ? "/arcastart" : "/arcastate", btState, gObj[aIndex].AccountID, gObj[aIndex].Name);
+	MsgOutput(aIndex, "[ArcaWar] Command sent to the Arca server (its result is in the Arca GameServer log)");
+}
+
 void CArcaBattle::SetDataLoadWinGuild(int bReqABWinGuildInfo)
 {
 	this->m_bReqABWinGuildInfo = bReqABWinGuildInfo;
@@ -3055,8 +3220,16 @@ void CArcaBattle::CGReqMarkRegButtonClick(OBJECTSTRUCT *lpObj)
 
 	if (iValidItemCount < 1 || iInvalidItemCount != 0 || iItemPos == -1)
 	{
-		g_Log.Add("[ArcaBattle][Mark] - Can Not be Reg Mark [%s][%s] CharClass[%d] ItemNum[%d] ItemName[%s]",
-			lpObj->AccountID, lpObj->Name, lpObj->Class, lpObj->pChaosBox[iItemPos].m_Type, ItemAttribute[lpObj->pChaosBox[iItemPos].m_Type].Name);
+		// STAB1 fix: iItemPos is -1 when the chaos box is empty (client packet): pChaosBox[-1] and ItemAttribute[garbage] were read
+		if (iItemPos >= 0 && iItemPos < CHAOS_BOX_SIZE)
+		{
+			g_Log.Add("[ArcaBattle][Mark] - Can Not be Reg Mark [%s][%s] CharClass[%d] ItemNum[%d] ItemName[%s]",
+				lpObj->AccountID, lpObj->Name, lpObj->Class, lpObj->pChaosBox[iItemPos].m_Type, ItemAttribute[lpObj->pChaosBox[iItemPos].m_Type].Name);
+		}
+		else
+		{
+			g_Log.Add("[ArcaBattle][Mark] - Can Not be Reg Mark [%s][%s] CharClass[%d] Empty box", lpObj->AccountID, lpObj->Name, lpObj->Class);
+		}
 
 		pMsg.Result = CB_ARCA_MARK_REG_ERROR;
 		IOCP.DataSend(lpObj->m_Index, (LPBYTE)&pMsg, pMsg.h.size);
@@ -3458,8 +3631,18 @@ void CArcaBattle::BootyExchange(OBJECTSTRUCT *lpObj)
 
 	if (iValidItemCount < 1 || iInvalidItemCount != 0 || iItemPos == -1)
 	{
-		g_Log.Add("[ArcaBattle][BootyExchange] - Can Not be Exchanged [%s][%s] CharClass[%d] ItemNum[%d] ItemName[%s]",
-			lpObj->AccountID, lpObj->Name, lpObj->Class, lpObj->pChaosBox[iItemPos].m_Type, ItemAttribute[lpObj->pChaosBox[iItemPos].m_Type].Name);
+		// [CRASHFIX] iItemPos is -1 when the box is empty: pChaosBox[-1] and ItemAttribute[garbage] were read for the log line
+		if (iItemPos >= 0 && iItemPos < CHAOS_BOX_SIZE)
+		{
+			g_Log.Add("[ArcaBattle][BootyExchange] - Can Not be Exchanged [%s][%s] CharClass[%d] ItemNum[%d] ItemName[%s]",
+				lpObj->AccountID, lpObj->Name, lpObj->Class, lpObj->pChaosBox[iItemPos].m_Type, ItemAttribute[lpObj->pChaosBox[iItemPos].m_Type].Name);
+		}
+
+		else
+		{
+			g_Log.Add("[ArcaBattle][BootyExchange] - Can Not be Exchanged, empty chaos box [%s][%s] CharClass[%d]", lpObj->AccountID, lpObj->Name, lpObj->Class);
+		}
+
 		pMsg.Result = CB_ERROR;
 		IOCP.DataSend(lpObj->m_Index, (LPBYTE)&pMsg, pMsg.h.size);
 
@@ -3508,6 +3691,22 @@ void CArcaBattle::BootyExchange(OBJECTSTRUCT *lpObj)
 	}
 
 	int itype = ITEMGET(stRewardItemInfo.iItemType, stRewardItemInfo.iItemIndex);
+
+	// [TROPHYFIX] ItemSerialCreateSend drops an unknown item without any answer (DSProtocol.cpp ItemCreateEx), so the client waited for
+	// the mix result forever and ChaosLock stayed on. Answer an error, unlock and leave the trophies in the box: nothing is committed
+	// and bIsChaosMixCompleted = false makes a later close / disconnect roll the inventory back to the trophies
+	if ( IsItem(itype) == FALSE )
+	{
+		g_Log.Add("[ArcaBattle][BootyExchange] Error - reward item does not exist in ItemList [%s][%s] Cat[%d] Index[%d] Level[%d] BootyCnt[%d] - mix cancelled, trophies kept",
+			lpObj->AccountID, lpObj->Name, stRewardItemInfo.iItemType, stRewardItemInfo.iItemIndex, stRewardItemInfo.iItemLevel, iItemCnt);
+
+		pMsg.Result = CB_ERROR;
+		lpObj->bIsChaosMixCompleted = false;
+		lpObj->ChaosLock = FALSE;
+		IOCP.DataSend(lpObj->m_Index, (LPBYTE)&pMsg, pMsg.h.size);
+		return;
+	}
+
 	ItemSerialCreateSend(lpObj->m_Index, -1, 0, 0, itype, stRewardItemInfo.iItemLevel, stRewardItemInfo.iDurab, 0, 0, 0, lpObj->m_Index, 0, 0, 0, 0, 0);
 
 	g_Log.Add("[ArcaBattle][BootyExchange] - Exchange End [%s][%s] ItemName[%s] ItemNum[%d] Level[%d] Dur[%d] skill[%d] luck[%d] option[%d] ExOpt[%d] SetOption[%d] BootyCnt[%d]",
@@ -3851,7 +4050,7 @@ bool CArcaBattle::LoadScriptArcaBattle(char *lpszFileName)
 	pugi::xml_node activeday = main.child("ActiveDay");
 
 	int iDay = 0;
-	for (pugi::xml_attribute day = activeday.first_attribute(); day; day = day.next_attribute())
+	for (pugi::xml_attribute day = activeday.first_attribute(); day && iDay < 7; day = day.next_attribute())	// STAB1 fix: more than 7 ActiveDay attributes overflowed m_iAB_DayOfWeekCycle[7]
 	{
 		this->m_iAB_DayOfWeekCycle[iDay] = day.as_int();
 		iDay++;
@@ -4075,6 +4274,13 @@ int CArcaBattle::LoadScriptBootyMix(char *lpszFileName)
 
 	for(pugi::xml_node reward = rewardsettings.child("Reward"); reward; reward = reward.next_sibling())
 	{
+		if ( this->m_iBootyMixCnt >= MAX_ARCA_BATTLE_BOOTY_MIX_INFO )	// [TROPHYFIX]
+		{
+			g_Log.Add("[ArcaBattle][BootyExchange] %s - too many Reward rows (max %d), the rest is ignored", lpszFileName, MAX_ARCA_BATTLE_BOOTY_MIX_INFO);
+			break;
+		}
+
+		this->m_stBootyMix[this->m_iBootyMixCnt].iBootyRewardCnt = 0;	// [TROPHYFIX] a reload (GameMain.cpp:1929) kept counting on top of the old rows
 		this->m_stBootyMix[this->m_iBootyMixCnt].iItemLink = reward.attribute("Index").as_int();
 		this->m_stBootyMix[this->m_iBootyMixCnt].iMinCnt = reward.attribute("MinCount").as_int();
 		this->m_stBootyMix[this->m_iBootyMixCnt].iMaxCnt = reward.attribute("MaxCount").as_int();
@@ -4094,10 +4300,34 @@ int CArcaBattle::LoadScriptBootyMix(char *lpszFileName)
 			g_Log.MsgBox("[ArcaBattle] BootyMix %s File Load Error - BootyMixCnt Over", lpszFileName);
 			break;
 		}
+
+		if ( Level < 1 )	// [TROPHYFIX]
+		{
+			continue;
+		}
 		
 		int iCount = 0;
+		int iSkipped = 0;	// [TROPHYFIX]
+		int iSkippedRate = 0;
+		int iLoadedRate = 0;
+
 		for(pugi::xml_node item = combination.child("Item"); item; item = item.next_sibling())
 		{
+			// [TROPHYFIX] skip the rows whose item does not exist in ItemList (or that do not fit the 20 slots); the roll in
+			// GetBootyRewardItem uses the sum of the loaded rows, so the rest is renormalised
+			int iRowType = ITEMGET(item.attribute("Cat").as_int(), item.attribute("Index").as_int());
+
+			if ( iCount >= 20 || IsItem(iRowType) == FALSE )
+			{
+				g_Log.Add("[ArcaBattle][BootyExchange] %s Level %d - row skipped (%s): Cat[%d] Index[%d] Level[%d] Probability[%d]",
+					lpszFileName, Level, (iCount >= 20) ? "more than 20 rows" : "item not in ItemList",
+					item.attribute("Cat").as_int(), item.attribute("Index").as_int(), item.attribute("Level").as_int(), item.attribute("Probability").as_int());
+				iSkipped++;
+				iSkippedRate += item.attribute("Probability").as_int();
+				continue;
+			}
+
+			iLoadedRate += item.attribute("Probability").as_int();
 			this->m_stBootyMix[Level-1].stBootyReward[iCount].iItemType = item.attribute("Cat").as_int();
 			this->m_stBootyMix[Level-1].stBootyReward[iCount].iItemIndex = item.attribute("Index").as_int();
 			this->m_stBootyMix[Level-1].stBootyReward[iCount].iItemLevel = item.attribute("Level").as_int();
@@ -4106,6 +4336,12 @@ int CArcaBattle::LoadScriptBootyMix(char *lpszFileName)
 			this->m_stBootyMix[Level-1].stBootyReward[iCount].iItemLink = Level;
 			this->m_stBootyMix[Level-1].iBootyRewardCnt++;
 			iCount++;
+		}
+
+		if ( iSkipped > 0 || iLoadedRate != 1000000 )	// [TROPHYFIX]
+		{
+			g_Log.Add("[ArcaBattle][BootyExchange] Level %d: %d rows loaded, %d skipped (rate %d), loaded rate sum %d (should be 1000000, the roll is normalised to the loaded sum)",
+				Level, iCount, iSkipped, iSkippedRate, iLoadedRate);
 		}
 	}
 

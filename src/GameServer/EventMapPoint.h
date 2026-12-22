@@ -241,7 +241,8 @@ public:
 
 	// event states / notices of the group (dump 1403E9330 / 1403E9460 / 1403E9690 / 1403E93C0 / 1403EA4B0 / 1403EA560)
 	void GDSendEventMapInfo(BYTE btType, BYTE btState);	// FD:FE
-	void GDSendEventMapNotice(BYTE btType, struct NOTICE_LANG * lpNotice, BYTE btAction);	// FD:00
+	void GDSendEventMapNotice(BYTE btType, struct NOTICE_LANG * lpNotice, BYTE btAction);	// FD:00 (every game server of the group)
+	void LocalEventMapNotice(BYTE btType, struct NOTICE_LANG * lpNotice, BYTE btAction);	// the same notice for the players of this game server only
 	void DGAnsEventMapInfo(SDHP_EVENTMAP_INFO * lpMsg);
 	void DGAnsEventMapNotice(SDHP_EVENTMAP_NOTICE * lpMsg);
 	bool CanSeeEventState(int iMapNumber, BYTE btType);

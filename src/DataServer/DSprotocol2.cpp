@@ -476,6 +476,18 @@ bool CDataServerProtocol::ProtocolCore2(int aIndex, BYTE HeadCode, LPBYTE aRecv,
 				case 0x3E:
 					this->GDReqArcaBattleProcMultiCast(aIndex, (SDHP_REQ_ARCA_MAPSVR *)aRecv);
 					break;
+				case 0x56:	// ARCACMD: GM Arca command from any GS -> every GS of its map server group as C1:F8:57 (the Arca GS runs it)
+					{
+						SDHP_ARCA_GM_COMMAND pGm;
+						SDHP_ARCA_GM_COMMAND * lpGm = (SDHP_ARCA_GM_COMMAND *)aRecv;
+						PHeadSubSetB((LPBYTE)&pGm, 0xF8, 0x57, sizeof(pGm));
+						pGm.wMapSvrNum = lpGm->wMapSvrNum;
+						pGm.btCmd = lpGm->btCmd;
+						pGm.btState = lpGm->btState;
+						g_Log.Add(LOG_MAIN, "[ArcaBattle][GM] Command %d %d relayed (group %d)", lpGm->btCmd, lpGm->btState, lpGm->wMapSvrNum);
+						DS2SendToMapSvrGroup(aIndex, (LPBYTE)&pGm, sizeof(pGm), lpGm->wMapSvrNum);
+					}
+					break;
 				case 0x3F:
 					this->GDReqArcaBattleProcState(aIndex);
 					break;

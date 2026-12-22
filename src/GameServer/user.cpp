@@ -2518,8 +2518,8 @@ bool gObjSetCharacter(LPBYTE lpdata, int aIndex)
 	lpObj->m_PlayerData->LevelUpPoint = lpMsg->LevelUpPoint;
 	lpObj->m_PlayerData->DbClass = lpMsg->Class;
 	lpObj->Class = lpMsg->Class >> 4;
-	// S22 DbClass: class << 4 | evolution bits (1 = 2nd, 3 = 3rd, 7 = 4th, 15 = 5th); ChangeUP keeps the 9.5 meaning (evolution level 0..4)
-	lpObj->m_PlayerData->ChangeUP = ((lpMsg->Class & 0x01) != 0) + ((lpMsg->Class & 0x02) != 0) + ((lpMsg->Class & 0x04) != 0) + ((lpMsg->Class & 0x08) != 0);
+	// S22 DbClass: class << 4 | evolution bits (1 = 2nd, 3 = 3rd, 7 = 4th, 15 = 5th; 2 / 6 / 14 for Dark Lord, Magic Gladiator, Rage Fighter, Grow Lancer); ChangeUP keeps the 9.5 meaning (evolution level 0..4, 3rd class = 2 for every class)
+	lpObj->m_PlayerData->ChangeUP = gObjGetChangeUpFromDbClass(lpMsg->Class);
 
 	szCharName[MAX_ACCOUNT_LEN] = 0;
 	memcpy(szCharName, lpMsg->Name, MAX_ACCOUNT_LEN);
@@ -7155,7 +7155,7 @@ bool gObjLevelUp(LPOBJ lpObj, UINT64 addexp, int iMonsterType, const char * szEv
 
 	if (g_ConfigRead.calc.RuudPerLevel > 0)
 	{
-		lpObj->m_PlayerData->Ruud += g_ConfigRead.calc.RuudPerLevel;
+		lpObj->m_PlayerData->Ruud = gObjAddCapped(lpObj->m_PlayerData->Ruud, g_ConfigRead.calc.RuudPerLevel, MAX_RUUD_CAP);	// [AUDITFIX-9]
 		GSProtocol.GCSendRuud(lpObj->m_Index, lpObj->m_PlayerData->Ruud, g_ConfigRead.calc.RuudPerLevel, true);
 	}
 
@@ -8846,7 +8846,7 @@ void gObjPkDownTimeCheck(LPOBJ lpObj, int TargetLevel)
 
 	if (TargetLevel >= 2)
 	{
-		lpObj->m_PK_Time += TargetLevel / g_ConfigRead.pk.iPKPointDeductionDivisor;
+		lpObj->m_PK_Time += TargetLevel / max(1, g_ConfigRead.pk.iPKPointDeductionDivisor);	// [CRASHFIX] also clamped at load; guards a PlayerKillSystem.xml that failed to load
 	}
 
 	else
@@ -12963,13 +12963,25 @@ BOOL gObjInventoryTrans(int aIndex)
 
 	if ( gObj[aIndex].m_lpMagicBack == NULL )	// only the users have the skill backup (gObjInit)
 	{
-		g_Log.Add("error : %s %d", __FILE__, __LINE__);
-		return FALSE;
+		// MUB-39: a bot (monster slot) has no skill backup, skip the copy instead of failing the whole transaction
+		if ( gObj[aIndex].m_PlayerData == NULL || gObj[aIndex].m_PlayerData->ISBOT == false )
+		{
+			g_Log.Add("error : %s %d", __FILE__, __LINE__);
+			return FALSE;
+		}
+	}
+	else
+	{
+		for ( int n=0;n<gObj[aIndex].m_iMagicSize;n++)
+		{
+			gObj[aIndex].m_lpMagicBack[n] = gObj[aIndex].Magic[n];
+		}
 	}
 
-	for ( int n=0;n<gObj[aIndex].m_iMagicSize;n++)
+	if ( gObj[aIndex].Inventory1 == NULL || gObj[aIndex].Inventory2 == NULL || gObj[aIndex].InventoryMap1 == NULL || gObj[aIndex].InventoryMap2 == NULL )
 	{
-		gObj[aIndex].m_lpMagicBack[n] = gObj[aIndex].Magic[n];
+		g_Log.Add("error : %s %d", __FILE__, __LINE__);
+		return FALSE;
 	}
 
 	for (int n=0;n<INVENTORY_SIZE;n++)
@@ -12977,13 +12989,20 @@ BOOL gObjInventoryTrans(int aIndex)
 		gObj[aIndex].Inventory2[n] = gObj[aIndex].Inventory1[n];
 	}
 	
-	for (int n = 0; n < EVENT_INVENTORY_SIZE; n++)
+	if ( gObj[aIndex].pEventInventory1 != NULL && gObj[aIndex].pEventInventory2 != NULL )
 	{
-		gObj[aIndex].pEventInventory2[n] = gObj[aIndex].pEventInventory1[n];
+		for (int n = 0; n < EVENT_INVENTORY_SIZE; n++)
+		{
+			gObj[aIndex].pEventInventory2[n] = gObj[aIndex].pEventInventory1[n];
+		}
 	}
 
 	memcpy(gObj[aIndex].InventoryMap2, gObj[aIndex].InventoryMap1, INVENTORY_MAP_SIZE); 
-	memcpy(gObj[aIndex].pEventInventoryMap2, gObj[aIndex].pEventInventoryMap1, EVENT_INVENTORY_MAP_SIZE);
+
+	if ( gObj[aIndex].pEventInventoryMap1 != NULL && gObj[aIndex].pEventInventoryMap2 != NULL )
+	{
+		memcpy(gObj[aIndex].pEventInventoryMap2, gObj[aIndex].pEventInventoryMap1, EVENT_INVENTORY_MAP_SIZE);
+	}
 
 	gObj[aIndex].InventoryCount2 = gObj[aIndex].InventoryCount1;
 	gObjSetInventory2Pointer(&gObj[aIndex]);
@@ -13059,19 +13078,28 @@ int gObjInventoryRollback(int aIndex)
 		return false;
 	}
 
-	for(int n = 0; n < gObj[aIndex].m_iMagicSize; n++)
+	if ( gObj[aIndex].m_lpMagicBack != NULL )	// MUB-39: no skill backup on objects that never made one (bots in a monster slot)
 	{
-		gObj[aIndex].Magic[n] = gObj[aIndex].m_lpMagicBack[n];
+		for(int n = 0; n < gObj[aIndex].m_iMagicSize; n++)
+		{
+			gObj[aIndex].Magic[n] = gObj[aIndex].m_lpMagicBack[n];
+		}
 	}
 
-	for(int n = 0; n < INVENTORY_SIZE; n++)
+	if ( gObj[aIndex].Inventory2 != NULL )
 	{
-		gObj[aIndex].Inventory2[n].Clear();
+		for(int n = 0; n < INVENTORY_SIZE; n++)
+		{
+			gObj[aIndex].Inventory2[n].Clear();
+		}
 	}
 
-	for (int n = 0; n < EVENT_INVENTORY_SIZE; n++)
+	if ( gObj[aIndex].pEventInventory2 != NULL )
 	{
-		gObj[aIndex].pEventInventory2[n].Clear();
+		for (int n = 0; n < EVENT_INVENTORY_SIZE; n++)
+		{
+			gObj[aIndex].pEventInventory2[n].Clear();
+		}
 	}
 
 	gObjSetInventory1Pointer(&gObj[aIndex]);
@@ -14622,7 +14650,7 @@ BYTE gObjWarehouseInsertItemPos(int aIndex, CItem item, int pos, int source)
 
 BYTE gObjInventoryInsertItemPos(int aIndex, CItem item, int pos, BOOL RequestCheck)
 {
-	if (pos < 0 || pos > INVENTORY_SIZE)	//236 from 6.2
+	if (pos < 0 || pos >= INVENTORY_SIZE)	// [AUDITFIX-5]	//236 from 6.2
 	{
 		return -1;
 	}
@@ -16794,7 +16822,7 @@ BYTE gObjTradeInventoryMove(LPOBJ lpObj, BYTE source, BYTE target)
 {
 	int iwidth, iheight;
 	UINT64 s_num;
-	if(source > TRADE_BOX_SIZE)
+	if(source >= TRADE_BOX_SIZE)	// [AUDITFIX-1]
 	{
 		g_Log.Add("error : %s %d",__FILE__,__LINE__);
 		return -1;
@@ -16957,7 +16985,7 @@ BYTE gObjInventoryTradeMove(LPOBJ lpObj, BYTE source, BYTE target)
 	int h,w,iwidth,iheight,blank;
 	UINT64 s_num;
 
-	if(source > MAIN_INVENTORY_SIZE)
+	if(source > MAIN_INVENTORY_SIZE - 1)	// [AUDITFIX-10]
 	{
 		g_Log.Add("error : %s %d",__FILE__,__LINE__);
 		return -1;
@@ -17200,7 +17228,7 @@ BYTE gObjTradeTradeMove(LPOBJ lpObj, BYTE source, BYTE target)
 	BYTE TempTradeMap[TRADE_BOX_MAP_SIZE];
 	int blank;
 
-	if(source > TRADE_BOX_SIZE)
+	if(source >= TRADE_BOX_SIZE)	// [AUDITFIX-1]
 	{
 		g_Log.Add("error : %s %d",__FILE__,__LINE__);
 		return -1;
@@ -17801,6 +17829,17 @@ void gObjTradeOkButton(int aIndex)
 		return;
 	}
 
+	// [AUDITFIX-6] a side that can not cover the zen it put in the trade: cancel both sides (items rolled back, money resent) instead of clamping to 0
+	if(gObj[aIndex].m_PlayerData->Money < gObj[aIndex].TradeMoney || gObj[number].m_PlayerData->Money < gObj[number].TradeMoney)
+	{
+		result = 0;
+		gObjTradeCancel(aIndex);
+		gObjTradeCancel(number);
+		GSProtocol.CGTradeResult(aIndex,result);
+		GSProtocol.CGTradeResult(number,result);
+		return;
+	}
+
 	if(result == 1)
 	{
 		TradeitemInventoryPut(aIndex);
@@ -17970,6 +18009,28 @@ BYTE LevelSmallConvert(int level)
 
 
 
+// Evolution flags of the CharSet (bits 0..3 = DbClass & 0x0F, the same bits as the C1 A3 class change packet and the character list).
+// They are the stored bits and not a cumulative ChangeUP: a Dark Lord / Magic Gladiator / Rage Fighter / Grow Lancer of the 3rd class has
+// the bit 0x02 only (2 / 6 / 14), so ChangeUP thresholds sent 0x01 and the client lost the 3rd class after a map change.
+// Bots have no DbClass: they keep the cumulative flags of their ChangeUP (up to iMaxStage flags).
+// For the classes with the bits 1 / 3 / 7 / 15 both give the same flags.
+static WORD gObjGetCharSetEvolutionFlags(LPOBJ lpObj, int iMaxStage)
+{
+	if ( lpObj->m_PlayerData->ISBOT == false )
+	{
+		return (WORD)(lpObj->m_PlayerData->DbClass & ((1 << iMaxStage) - 1));
+	}
+
+	WORD wFlags = 0;
+
+	if ( lpObj->m_PlayerData->ChangeUP >= 1 )	wFlags |= CHARSET_FLAG_CHANGEUP1;
+	if ( lpObj->m_PlayerData->ChangeUP >= 2 )	wFlags |= CHARSET_FLAG_CHANGEUP2;
+	if ( lpObj->m_PlayerData->ChangeUP >= 3 )	wFlags |= CHARSET_FLAG_CHANGEUP3;
+	if ( iMaxStage >= 4 && lpObj->m_PlayerData->ChangeUP >= 4 )	wFlags |= CHARSET_FLAG_CHANGEUP4;
+
+	return wFlags;
+}
+
 // S22 - dump 1406815C0 (23-byte CharSet, see CS_S22_* in user.h)
 void gObjMakePreviewCharSet(int aIndex)
 {
@@ -17988,12 +18049,7 @@ void gObjMakePreviewCharSet(int aIndex)
 	// Class + ChangeUp flags
 	CharSet[CHARSET_CLASS] = (BYTE)lpObj->Class;
 
-	WORD wFlags = 0;
-
-	if ( lpObj->m_PlayerData->ChangeUP >= 1 )	wFlags |= CHARSET_FLAG_CHANGEUP1;
-	if ( lpObj->m_PlayerData->ChangeUP >= 2 )	wFlags |= CHARSET_FLAG_CHANGEUP2;
-	if ( lpObj->m_PlayerData->ChangeUP >= 3 )	wFlags |= CHARSET_FLAG_CHANGEUP3;
-	if ( lpObj->m_PlayerData->ChangeUP >= 4 )	wFlags |= CHARSET_FLAG_CHANGEUP4;
+	WORD wFlags = gObjGetCharSetEvolutionFlags(lpObj, 4);
 
 	if ( lpObj->m_ActionNumber == 0x80 )
 	{
@@ -18430,11 +18486,7 @@ void gObjConvertCharSet(LPOBJ lpObj, const BYTE* lpOldCharSet)
 
 	CharSet[CHARSET_CLASS] = (BYTE)lpObj->Class;
 
-	WORD wFlags = 0;
-
-	if ( lpObj->m_PlayerData->ChangeUP >= 1 )	wFlags |= CHARSET_FLAG_CHANGEUP1;
-	if ( lpObj->m_PlayerData->ChangeUP >= 2 )	wFlags |= CHARSET_FLAG_CHANGEUP2;
-	if ( lpObj->m_PlayerData->ChangeUP >= 3 )	wFlags |= CHARSET_FLAG_CHANGEUP3;
+	WORD wFlags = gObjGetCharSetEvolutionFlags(lpObj, 3);
 
 	*(WORD*)&CharSet[CHARSET_FLAGS] = wFlags;
 
@@ -30189,7 +30241,7 @@ BYTE gObjEventInventoryTradeMove(LPOBJ lpObj, BYTE source, BYTE target)
 		return -1;
 	}
 
-	if (source > EVENT_INVENTORY_SIZE)
+	if (source >= EVENT_INVENTORY_SIZE)	// [AUDITFIX-1]
 	{
 		g_Log.Add("error : %s %d", __FILE__, __LINE__);
 		return -1;
@@ -30271,13 +30323,13 @@ BYTE gObjTradeEventInventoryMove(LPOBJ lpObj, BYTE source, BYTE target)
 	UINT64 s_num;
 	BYTE itembuf[13];
 
-	if (source > TRADE_BOX_SIZE)
+	if (source >= TRADE_BOX_SIZE)	// [AUDITFIX-1]
 	{
 		g_Log.Add("error : %s %d", __FILE__, __LINE__);
 		return -1;
 	}
 
-	if (target > EVENT_INVENTORY_SIZE)
+	if (target >= EVENT_INVENTORY_SIZE)	// [AUDITFIX-1]
 	{
 		g_Log.Add("error : %s %d", __FILE__, __LINE__);
 		return -1;
@@ -30816,12 +30868,12 @@ BOOL IsNotApplyJewelToItems(WORD sItemType, BOOL bSetItem, int iJewelType, bool 
 
 BOOL UseBundleOfBlessJewel(LPOBJ lpObj, int source, int target)
 {
-	if (source < 0 || source > MAIN_INVENTORY_SIZE)
+	if (source < 0 || source > MAIN_INVENTORY_SIZE - 1)	// [AUDITFIX-10]
 	{
 		return FALSE;
 	}
 
-	if (target < 0 || target > MAIN_INVENTORY_SIZE)
+	if (target < 0 || target > MAIN_INVENTORY_SIZE - 1)	// [AUDITFIX-10]
 	{
 		return FALSE;
 	}

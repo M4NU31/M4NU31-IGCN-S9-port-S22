@@ -298,6 +298,41 @@ int CBotSystem::AddBot(_sBOT_SETTINGS pBot)
 	{
 		lpBotObj->Trade = new CItem[TRADE_BOX_SIZE];
 		lpBotObj->TradeMap = new BYTE[TRADE_BOX_MAP_SIZE];
+
+		// MUB-39: a bot lives in a monster slot, so its inventories / event inventories and maps point to the shared pTempInventory
+		// and its skill backup (m_lpMagicBack) is NULL (gObjInit). gObjInventoryTrans (CGTradeResponseRecv) needs private copies,
+		// otherwise it fails and leaves the player stuck with pTransaction == 1. The bot gear is not stored here (m_Items / charset).
+		lpBotObj->Inventory1 = new CItem[INVENTORY_SIZE];
+		lpBotObj->Inventory2 = new CItem[INVENTORY_SIZE];
+		lpBotObj->InventoryMap1 = new BYTE[INVENTORY_MAP_SIZE];
+		lpBotObj->InventoryMap2 = new BYTE[INVENTORY_MAP_SIZE];
+		lpBotObj->pEventInventory1 = new CItem[EVENT_INVENTORY_SIZE];
+		lpBotObj->pEventInventory2 = new CItem[EVENT_INVENTORY_SIZE];
+		lpBotObj->pEventInventoryMap1 = new BYTE[EVENT_INVENTORY_MAP_SIZE];
+		lpBotObj->pEventInventoryMap2 = new BYTE[EVENT_INVENTORY_MAP_SIZE];
+		lpBotObj->m_lpMagicBack = new CMagicInf[MAGIC_SIZE];
+
+		for (int n = 0; n < INVENTORY_SIZE; n++)
+		{
+			lpBotObj->Inventory1[n].Clear();
+			lpBotObj->Inventory2[n].Clear();
+		}
+
+		for (int n = 0; n < EVENT_INVENTORY_SIZE; n++)
+		{
+			lpBotObj->pEventInventory1[n].Clear();
+			lpBotObj->pEventInventory2[n].Clear();
+		}
+
+		memset(lpBotObj->InventoryMap1, (BYTE)-1, INVENTORY_MAP_SIZE);
+		memset(lpBotObj->InventoryMap2, (BYTE)-1, INVENTORY_MAP_SIZE);
+		memset(lpBotObj->pEventInventoryMap1, (BYTE)-1, EVENT_INVENTORY_MAP_SIZE);
+		memset(lpBotObj->pEventInventoryMap2, (BYTE)-1, EVENT_INVENTORY_MAP_SIZE);
+
+		lpBotObj->InventoryCount1 = 0;
+		lpBotObj->InventoryCount2 = 0;
+		gObjSetInventory1Pointer(lpBotObj);
+		gObjSetEventInventory1Pointer(lpBotObj);
 	}
 	if (pBot.btType == BOT_SHOP)
 	{

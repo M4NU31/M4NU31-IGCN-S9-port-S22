@@ -2472,7 +2472,7 @@ static int LuaCoin_Add(lua_State * L)
 			break;
 
 		case LUA_COIN_RUUD:
-			lpObj->m_PlayerData->Ruud += iAmount;
+			lpObj->m_PlayerData->Ruud = gObjAddCapped(lpObj->m_PlayerData->Ruud, iAmount, MAX_RUUD_CAP);	// [AUDITFIX-9]
 			GSProtocol.GCSendRuud(lpObj->m_Index, lpObj->m_PlayerData->Ruud, iAmount, 0);
 			bResult = true;
 			break;

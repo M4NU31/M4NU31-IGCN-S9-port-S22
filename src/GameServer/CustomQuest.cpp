@@ -660,13 +660,13 @@ void CCustomQuest::Reward(int aIndex, CUSTOM_QUEST_REWARD * lpReward)
 
 	if (lpReward->iRuud > 0)
 	{
-		lpUser->Ruud += lpReward->iRuud;
+		lpUser->Ruud = gObjAddCapped(lpUser->Ruud, lpReward->iRuud, MAX_RUUD_CAP);	// [AUDITFIX-9]
 		GSProtocol.GCSendRuud(aIndex, lpUser->Ruud, lpReward->iRuud, true);
 	}
 
 	if (lpReward->iZen > 0)
 	{
-		lpUser->Money += lpReward->iZen;
+		lpUser->Money = gObjAddCapped(lpUser->Money, lpReward->iZen, MAX_ZEN);	// [AUDITFIX-9]
 		GSProtocol.GCMoneySend(aIndex, lpUser->Money);
 	}
 

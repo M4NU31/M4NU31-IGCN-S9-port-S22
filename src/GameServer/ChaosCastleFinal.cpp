@@ -2779,7 +2779,7 @@ void ChaosCastleFinal::CCF_Start_Fail_So_RollBack()
 			{
 				int iFIRST_MONEY = gObj[this->m_stCCFData.m_UserData[i].m_nIndex].m_PlayerData->Money;
 				int iPAYBACK_MONEY = g_nCCF_EnterFee[nCCF_Type];
-				gObj[this->m_stCCFData.m_UserData[i].m_nIndex].m_PlayerData->Money += iPAYBACK_MONEY;
+				gObj[this->m_stCCFData.m_UserData[i].m_nIndex].m_PlayerData->Money = gObjAddCapped(gObj[this->m_stCCFData.m_UserData[i].m_nIndex].m_PlayerData->Money, iPAYBACK_MONEY, MAX_ZEN);	// [AUDITFIX-9]
 				int iNOW_MONEY = gObj[this->m_stCCFData.m_UserData[i].m_nIndex].m_PlayerData->Money;
 
 				GSProtocol.GCMoneySend(this->m_stCCFData.m_UserData[i].m_nIndex, gObj[this->m_stCCFData.m_UserData[i].m_nIndex].m_PlayerData->Money);

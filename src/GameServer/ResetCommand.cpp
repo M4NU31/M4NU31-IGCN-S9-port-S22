@@ -352,7 +352,7 @@ void CResetCommand::GiveResetRewards(LPOBJ lpObj, LPSTR szFunction)
 	{
 		int iRuud = (bSilver == true) ? this->m_Config.iRewardRuudAmountSilver : this->m_Config.iRewardRuudAmount;
 
-		lpObj->m_PlayerData->Ruud += iRuud;
+		lpObj->m_PlayerData->Ruud = gObjAddCapped(lpObj->m_PlayerData->Ruud, iRuud, MAX_RUUD_CAP);	// [AUDITFIX-9]
 		GSProtocol.GCSendRuud(lpObj->m_Index, lpObj->m_PlayerData->Ruud, iRuud, true);
 	}
 }
@@ -856,7 +856,7 @@ bool CResetCommand::DoGrandReset(int aIndex)
 
 	if (Cfg.iGrandResetRewardRuud > 0)
 	{
-		lpObj->m_PlayerData->Ruud += Cfg.iGrandResetRewardRuud;
+		lpObj->m_PlayerData->Ruud = gObjAddCapped(lpObj->m_PlayerData->Ruud, Cfg.iGrandResetRewardRuud, MAX_RUUD_CAP);	// [AUDITFIX-9]
 		GSProtocol.GCSendRuud(aIndex, lpObj->m_PlayerData->Ruud, Cfg.iGrandResetRewardRuud, true);
 	}
 
@@ -1028,7 +1028,7 @@ bool CResetCommand::DoGrandResetNexus(int aIndex)
 		case NEXUS_REWARD_ENERGY:		lpObj->m_PlayerData->Energy += iValue;	break;
 		case NEXUS_REWARD_BONUSCOIN:
 			cManager.CoinAdd(aIndex, 1, iValue, "CGMMng::DoGrandResetNexus", 794);
-			lpObj->m_PlayerData->Ruud += iValue;
+			lpObj->m_PlayerData->Ruud = gObjAddCapped(lpObj->m_PlayerData->Ruud, iValue, MAX_RUUD_CAP);	// [AUDITFIX-9]
 			GSProtocol.GCSendRuud(aIndex, lpObj->m_PlayerData->Ruud, iValue, true);
 			break;
 	}

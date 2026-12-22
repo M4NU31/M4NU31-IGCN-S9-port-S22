@@ -38,6 +38,7 @@ void CSProtocolCore(BYTE protoNum, BYTE *aRecv, int aLen, int aIndex)
 	switch ( protoNum )
 	{
 		case CS_HEAD_VERSION_CHECK:
+			if ( aLen < (int)sizeof(PMSG_CLIENTVERSION) ) break;	// PHASE2 SEC-2: short packets read past the packet
 			SCSendAutoUpdateData(aIndex, (PMSG_CLIENTVERSION *)aRecv);
 			break;
 
@@ -50,9 +51,11 @@ void CSProtocolCore(BYTE protoNum, BYTE *aRecv, int aLen, int aIndex)
 			break;
 
 		case CS_HEAD_SERVER:
+			if ( aLen < 4 ) break;	// PHASE2 SEC-2
 			switch ( aRecv[3] )
 			{
 				case CS_SERVER_SELECT:
+					if ( aLen < (int)sizeof(PMSG_SERVER_SELECT) ) break;	// PHASE2 SEC-2
 					SCSendServerInfo(aIndex, (PMSG_SERVER_SELECT *)aRecv);
 					break;
 
@@ -70,6 +73,7 @@ void UDPProtocolCore(BYTE hCode, LPBYTE aRecv, int aLen)
 	switch ( hCode )
 	{
 		case 0x01:
+			if ( aLen < (int)sizeof(PMSG_SERVERINFO) ) break;	// PHASE2 SEC-2: short / truncated datagrams
 			UDPSetServerInfo((PMSG_SERVERINFO *)aRecv);
 			break;
 	}

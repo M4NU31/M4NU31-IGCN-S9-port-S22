@@ -473,7 +473,7 @@ void CChaosCastle::ProcState_Closed(int iChaosCastleIndex)
 				{
 					NOTICE_LANG pNoticeLang;
 					TNotice::MakeNoticeLangID(&pNoticeLang, 0, 126, this->m_stChaosCastleData[iChaosCastleIndex].m_iCC_NOTIFY_COUNT+1);
-					g_EventMapPoint.GDSendEventMapNotice(EVENTMAP_STATE_CHAOSCASTLE, &pNoticeLang, 0);	// dump 14036368A: the group shows it
+					g_EventMapPoint.LocalEventMapNotice(EVENTMAP_STATE_CHAOSCASTLE, &pNoticeLang, 0);	// dump 14036368A: the players of this server (each server counts down on its own)
 				}
 			}
 
@@ -483,7 +483,7 @@ void CChaosCastle::ProcState_Closed(int iChaosCastleIndex)
 
 				if ( iChaosCastleIndex == 0 )	// dump 1403636E1: the group shows the countdown (C1 92 type 10), the entry closes
 				{
-					g_EventMapPoint.GDSendEventMapNotice(EVENTMAP_STATE_CHAOSCASTLE, NULL, 2);
+					g_EventMapPoint.LocalEventMapNotice(EVENTMAP_STATE_CHAOSCASTLE, NULL, 2);
 					g_EventMapPoint.GDSendEventMapInfo(EVENTMAP_STATE_CHAOSCASTLE, EVENTMAP_STATE_CLOSED);
 				}
 			}
@@ -3205,7 +3205,7 @@ void CChaosCastle::PlayFailedRollBack(int iChaosCastleIndex)
 			{
 				int iFIRST_MONEY = gObj[this->m_stChaosCastleData[iChaosCastleIndex].m_UserData[i].m_iIndex].m_PlayerData->Money;
 				int iPAYBACK_MONEY = g_iChaosCastle_EnterCost[iChaosCastleIndex] + g_iChaosCastle_GuardSetValue[iChaosCastleIndex];
-				gObj[this->m_stChaosCastleData[iChaosCastleIndex].m_UserData[i].m_iIndex].m_PlayerData->Money += g_iChaosCastle_EnterCost[iChaosCastleIndex] + g_iChaosCastle_GuardSetValue[iChaosCastleIndex];
+				gObj[this->m_stChaosCastleData[iChaosCastleIndex].m_UserData[i].m_iIndex].m_PlayerData->Money = gObjAddCapped(gObj[this->m_stChaosCastleData[iChaosCastleIndex].m_UserData[i].m_iIndex].m_PlayerData->Money, iPAYBACK_MONEY, MAX_ZEN);	// [AUDITFIX-9]
 				int iNOW_MONEY = gObj[this->m_stChaosCastleData[iChaosCastleIndex].m_UserData[i].m_iIndex].m_PlayerData->Money;
 
 				GSProtocol.GCMoneySend(this->m_stChaosCastleData[iChaosCastleIndex].m_UserData[i].m_iIndex, gObj[this->m_stChaosCastleData[iChaosCastleIndex].m_UserData[i].m_iIndex].m_PlayerData->Money);

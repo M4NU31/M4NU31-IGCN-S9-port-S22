@@ -1,0 +1,4 @@
+// DiscordBot resources: the ChatServer icon (yellow ConnectServer icon).
+#include "resource.h"
+
+IDI_DISCORDBOT	ICON	"DiscordBot.ico"
